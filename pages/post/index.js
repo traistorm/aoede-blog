@@ -15,6 +15,7 @@ export default function Post({}) {
     const [posts, setPosts] = useState([]);
     const [isFirstPage, setIsFirstPage] = useState(true)
     const [isLastPage, setIsLastPage] = useState(false)
+    const [isLoading, setIsLoading] = useState(true)
     useEffect(() => {
         if (router.query.page) {
             getPosts(router.query.page, sizePerPage).then((res) => {
@@ -24,8 +25,9 @@ export default function Post({}) {
                 // Check end page
                 setIsFirstPage(router.query.page == 0);
                 setIsLastPage(res.data.length < sizePerPage);
+                setIsLoading(false);
             }, (err) => {
-
+                setIsLoading(false);
             })
         } else {
             // Get page 0
@@ -36,8 +38,9 @@ export default function Post({}) {
                 // Check end page
                 setIsFirstPage(true);
                 setIsLastPage(res.data.length < sizePerPage);
+                setIsLoading(false);
             }, (err) => {
-
+                setIsLoading(false);
             })
         }
     }, [router.query.page]); // Chỉ chạy khi tham số trang thay đổi
@@ -52,30 +55,50 @@ export default function Post({}) {
                         Read what you like here!
                     </p>
                 </div>
-                <Suspense
-                    key={page}
-                    fallback={<Loading />}>
-                    <>
-                        {posts && posts?.length === 0 && (
-                            <div className="flex h-40 items-center justify-center">
+                {posts && posts?.length === 0 && (
+                    <div className="flex h-40 items-center justify-center">
                                 <span className="text-lg text-gray-500">
                                     End of the result!
                                 </span>
-                            </div>
-                        )}
-                        <div className="mt-10 grid gap-10 md:grid-cols-2 lg:gap-10 xl:grid-cols-3">
-                            {posts.map(post => (
-                                <PostList key={post.id} post={post} aspect="square" />
-                            ))}
-                        </div>
-                        <Pagination
-                            page={page}
-                            setPage={setPage}
-                            isFirstPage={isFirstPage}
-                            isLastPage={isLastPage}
-                        />
-                    </>
-                </Suspense>
+                    </div>
+                )}
+                <div className="mt-10 grid gap-10 md:grid-cols-2 lg:gap-10 xl:grid-cols-3">
+                    {
+                        isLoading ? (
+                            Array.from({ length: 9 }).map((_, index) => (
+                                <div
+                                    key={index}
+                                    className="group cursor-pointer overflow-hidden rounded-md bg-gray-100 dark:bg-gray-800"
+                                >
+                                    <div className="overflow-hidden rounded-md bg-gray-100 transition-all animate-pulse dark:bg-gray-800">
+                                        <div className="h-64 w-full bg-gray-300 dark:bg-gray-700" />
+                                        <div className="p-4 space-y-3">
+                                            <div className="h-6 bg-gray-300 dark:bg-gray-700 w-3/4 rounded" />
+                                            <div className="h-4 bg-gray-300 dark:bg-gray-700 w-1/2 rounded" />
+                                            <div className="h-4 bg-gray-300 dark:bg-gray-700 w-2/3 rounded" />
+                                            <div className="flex items-center space-x-3">
+                                                <div className="h-5 w-5 rounded-full bg-gray-300 dark:bg-gray-700" />
+                                                <div className="h-4 w-20 bg-gray-300 dark:bg-gray-700 rounded" />
+                                                <span className="text-xs text-gray-300 dark:text-gray-600">&bull;</span>
+                                                <div className="h-4 w-16 bg-gray-300 dark:bg-gray-700 rounded" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))
+                        ) : (
+                            posts.map(post => (
+                                <PostList key={post.id} post={post} aspect="square" isLoading={isLoading} />
+                            ))
+                        )
+                    }
+                </div>
+                <Pagination
+                    page={page}
+                    setPage={setPage}
+                    isFirstPage={isFirstPage}
+                    isLastPage={isLastPage}
+                />
             </Container>
         </>
     );

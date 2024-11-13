@@ -22,7 +22,7 @@ const initDataFrom = {
         thumbnailImage: ''
     },
     rules: {
-        title: { required: true, minLength: 20, maxLength: 100, pattern: {value: /^[a-zA-Z0-9]+$/, message: "The title field contains only letters and numbers"} },
+        title: { required: true, minLength: 20, maxLength: 100, pattern: {value: /^[a-zA-Z0-9 ]+$/, message: "The title field contains only letters and numbers"} },
         description: { required: true, minLength: 20, maxLength: 100 },
         content: { required: true, minLength: 100, maxLength: 2000 },
         categories: { required: true },

@@ -6,7 +6,7 @@ import CategoryLabel from "./category";
 import {formatDatePattern} from "../utils/dateUtils";
 import {useEffect, useState} from "react";
 
-export default function PostList({post, aspect, minimal, pathPrefix, preloadImage, fontSize, fontWeight}) {
+export default function PostList({post, aspect, minimal, pathPrefix, preloadImage, fontSize, fontWeight, isLoading}) {
     const [authorShow, setAuthorShow] = useState({});
     useEffect(() => {
         if (post) {

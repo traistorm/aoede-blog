@@ -14,6 +14,7 @@ export default function Home({user}) {
     const [hasMorePost, setHasMorePost] = useState(true);
     const [postPage, setPostPage] = useState(0)
     const [posts, setPosts] = useState([])
+    const [isLoading, setIsLoading] = useState(true);
     useEffect(() => {
         getPosts(postPage, sizePerPage).then((res) => {
             setPosts(prevState => [...prevState, ...res.data])
@@ -21,20 +22,86 @@ export default function Home({user}) {
                 // Load 10 post per Call API
                 setHasMorePost(false);
             }
+            setIsLoading(false);
         }, (err) => {
-
+            setIsLoading(false);
         })
     }, [postPage]);
     return (
         <>
-            {posts && (
+            {isLoading ? (
                 <Container>
                     <div className="mb-10">
                         <p className="playpen-sans-font text-center text-xl font-semibold tracking-tight dark:text-white lg:text-2xl lg:leading-snug">
                             Hello!! Hope you find something interesting here...
                         </p>
                     </div>
-                    <div className="grid gap-10 md:grid-cols-2 lg:gap-10 ">
+                    {/* First skeleton grid for landscape */}
+                    <div className="grid gap-10 md:grid-cols-2 lg:gap-10">
+                        {Array.from({length: 2}).map((_, index) => (
+                            <div
+                                key={index}
+                                className="animate-pulse group cursor-pointer overflow-hidden rounded-md bg-gray-100 dark:bg-gray-800"
+                            >
+                                <div className="h-64 w-full bg-gray-300 dark:bg-gray-700"/>
+                                <div className="p-4 space-y-3">
+                                    <div className="h-6 bg-gray-300 dark:bg-gray-700 w-3/4 rounded"/>
+                                    <div className="h-4 bg-gray-300 dark:bg-gray-700 w-1/2 rounded"/>
+                                    <div className="h-4 bg-gray-300 dark:bg-gray-700 w-2/3 rounded"/>
+                                    <div className="flex items-center space-x-3">
+                                        <div className="h-5 w-5 rounded-full bg-gray-300 dark:bg-gray-700"/>
+                                        <div className="h-4 w-20 bg-gray-300 dark:bg-gray-700 rounded"/>
+                                        <span className="text-xs text-gray-300 dark:text-gray-600">
+                                    &bull;
+                                </span>
+                                        <div className="h-4 w-16 bg-gray-300 dark:bg-gray-700 rounded"/>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                    {/* Second skeleton grid for square */}
+                    <div className="mt-10 grid gap-10 md:grid-cols-2 lg:gap-10 xl:grid-cols-3">
+                        {Array.from({length: 12}).map((_, index) => (
+                            <div
+                                key={index}
+                                className="animate-pulse group cursor-pointer overflow-hidden rounded-md bg-gray-100 dark:bg-gray-800"
+                            >
+                                <div className="h-64 w-full bg-gray-300 dark:bg-gray-700"/>
+                                <div className="p-4 space-y-3">
+                                    <div className="h-6 bg-gray-300 dark:bg-gray-700 w-3/4 rounded"/>
+                                    <div className="h-4 bg-gray-300 dark:bg-gray-700 w-1/2 rounded"/>
+                                    <div className="h-4 bg-gray-300 dark:bg-gray-700 w-2/3 rounded"/>
+                                    <div className="flex items-center space-x-3">
+                                        <div className="h-5 w-5 rounded-full bg-gray-300 dark:bg-gray-700"/>
+                                        <div className="h-4 w-20 bg-gray-300 dark:bg-gray-700 rounded"/>
+                                        <span className="text-xs text-gray-300 dark:text-gray-600">
+                                    &bull;
+                                </span>
+                                        <div className="h-4 w-16 bg-gray-300 dark:bg-gray-700 rounded"/>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                    {/* View all posts link skeleton */}
+                    <div className="mt-10 flex justify-center">
+                        <Link
+                            href="#"
+                            className="relative inline-flex items-center gap-1 rounded-md border border-gray-300 bg-white px-3 py-2 pl-4 text-sm font-medium text-gray-500 hover:bg-gray-50 focus:z-20 disabled:pointer-events-none disabled:opacity-40 dark:border-gray-500 dark:bg-gray-800 dark:text-gray-300">
+                            <span>View all Posts</span>
+                        </Link>
+                    </div>
+                </Container>
+            ) : (
+                <Container>
+                    <div className="mb-10">
+                        <p className="playpen-sans-font text-center text-xl font-semibold tracking-tight dark:text-white lg:text-2xl lg:leading-snug">
+                            Hello!! Hope you find something interesting here...
+                        </p>
+                    </div>
+                    {/* First grid for landscape */}
+                    <div className="grid gap-10 md:grid-cols-2 lg:gap-10">
                         {posts.slice(0, 2).map(post => (
                             <PostList
                                 key={post.id}
@@ -44,11 +111,13 @@ export default function Home({user}) {
                             />
                         ))}
                     </div>
-                    <div className="mt-10 grid gap-10 md:grid-cols-2 lg:gap-10 xl:grid-cols-3 ">
+                    {/* Second grid for square */}
+                    <div className="mt-10 grid gap-10 md:grid-cols-2 lg:gap-10 xl:grid-cols-3">
                         {posts.slice(2, 14).map(post => (
                             <PostList key={post.id} post={post} aspect="square" />
                         ))}
                     </div>
+                    {/* View all posts link */}
                     <div className="mt-10 flex justify-center">
                         <Link
                             href="/post"
