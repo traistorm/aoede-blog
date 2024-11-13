@@ -12,7 +12,7 @@ import {useTranslation} from "react-i18next";
 import {useRouter} from "next/router";
 
 export default function Navbar(props) {
-  const { t, i18n } = useTranslation('success');
+  const { translation, i18n } = useTranslation('success');
   const user = useSelector(state => state.user);
   const router = useRouter()
   const leftMenu = [
@@ -27,10 +27,6 @@ export default function Navbar(props) {
   ];
 
   const rightMenu = [
-    /*{
-      label: "About",
-      href: "/about"
-    },*/
     {
       label: "Contact",
       href: "/contact"
@@ -44,18 +40,7 @@ export default function Navbar(props) {
         { title: "switchLanguage", path: '' },
         { title: "Logout", path: "/" },
       ],
-    },
-    /*{
-      label: "Pro Version",
-      href: "https://stablo-pro.web3templates.com/",
-      external: true,
-      badge: "new"
-    },
-    {
-      label: "Download",
-      href: "https://web3templates.com/templates/stablo-minimal-blog-website-template",
-      external: true
-    }*/
+    }
   ];
 
   const mobileMenu = [...leftMenu, ...rightMenu];
@@ -82,8 +67,8 @@ export default function Navbar(props) {
                           items={item.children}
                           user={user}
                           i18n={i18n}
-                          translation={t}
                           logout={logout}
+                          translation={translation}
                         />
                       ) : (
                         <Link
@@ -153,8 +138,8 @@ export default function Navbar(props) {
                           items={item.children}
                           user={user}
                           i18n={i18n}
-                          translation={t}
                           logout={logout}
+                          translation={translation}
                         />
                       ) /*: item.label === 'Login' && user ? (
                           <Dropdown>
@@ -209,8 +194,8 @@ export default function Navbar(props) {
                           mobile={true}
                           user={user}
                           i18n={i18n}
-                          translation={t}
                           logout={logout}
+                          translation={translation}
                         />
                       ) : item.label === 'Login' && user ? (
                           <Link
@@ -255,7 +240,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                     <>
                       {menu.label === 'Login' && user && !mobile ? (
                           <Menu.Button className="outline-none transition-all focus:outline-none">
-                            <div className="px-5 cursor-pointer transition-all hover:scale-110">
+                            <div className="px-5 cursor-pointer transform transition duration-300 hover:scale-125">
                               <Image
                                   src={"https://m.media-amazon.com/images/I/71+17bVYHxL._AC_UF1000,1000_QL80_.jpg"}
                                   alt={"avatar"}

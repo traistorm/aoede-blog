@@ -12,6 +12,7 @@ i18n
     .init({
         fallbackLng: 'en', // Ngôn ngữ mặc định nếu không tìm thấy ngôn ngữ phù hợp
         supportedLngs: ['en', 'vi'], // Các ngôn ngữ được hỗ trợ
+        ns: ['translation', 'error', 'success'], // Các namespace được sử dụng
         interpolation: {
             escapeValue: false, // Tắt việc escape cho các ký tự đặc biệt
         },

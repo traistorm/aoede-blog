@@ -8,19 +8,13 @@ import DefaultLayout from "../../layout/defaultlayout/default.layout";
 import About from "../about";
 import { useRouter } from 'next/router'
 
-export const dynamic = "force-dynamic";
-
-export const runtime = "edge";
-
 export default function Post({}) {
     const router = useRouter()
-
     const [page, setPage] = useState(0);
     const [sizePerPage, setSizePerPage] = useState(9);
     const [posts, setPosts] = useState([]);
     const [isFirstPage, setIsFirstPage] = useState(true)
     const [isLastPage, setIsLastPage] = useState(false)
-
     useEffect(() => {
         if (router.query.page) {
             getPosts(router.query.page, sizePerPage).then((res) => {

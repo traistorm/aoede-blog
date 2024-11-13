@@ -2,7 +2,6 @@ import Image from "next/image";
 import { myLoader } from "../utils/all";
 import VercelLogo from "../public/img/vercel.svg";
 import Container from "./container";
-import ThemeSwitch from "./themeSwitch";
 import {useTheme} from "next-themes";
 import {useEffect, useState} from "react";
 
@@ -19,9 +18,9 @@ export default function Footer(props) {
   return (
     <Container className="flex justify-between items-center mt-10 border-t border-gray-100 dark:border-gray-800">
         <div className="flex space-x-3">
-            <i className="bi bi-github text-xl lg:text-2xl cursor-pointer"></i>
-            <i className="bi bi-youtube text-xl lg:text-2xl cursor-pointer"></i>
-            <i className="bi bi-discord text-xl lg:text-2xl cursor-pointer"></i>
+            <i className="bi bi-github text-xl lg:text-2xl cursor-pointer transform transition duration-300 hover:scale-125"></i>
+            <i className="bi bi-youtube text-xl lg:text-2xl cursor-pointer transform transition duration-300 hover:scale-125"></i>
+            <i className="bi bi-discord text-xl lg:text-2xl cursor-pointer transform transition duration-300 hover:scale-125"></i>
         </div>
         <div className="text-center text-base lg:text-xl font-bold jacques-francois-shadow-regular-font">
         {/*Copyright © {new Date().getFullYear()} {props?.copyright}. All
@@ -41,7 +40,7 @@ export default function Footer(props) {
                     viewBox="0 0 24 24"
                     strokeWidth="1.5"
                     stroke="#ff6a00"
-                    className="size-6 cursor-pointer sun-icon"
+                    className="size-6 cursor-pointer sun-icon transform transition duration-300 hover:scale-125"
                 >
                     <path
                         strokeLinecap="round"
@@ -57,7 +56,7 @@ export default function Footer(props) {
                     viewBox="0 0 24 24"
                     strokeWidth="1.5"
                     stroke="#00bfff"
-                    className="size-6 cursor-pointer moon-icon"
+                    className="size-6 cursor-pointer moon-icon transition duration-300 hover:scale-125"
                 >
                     <path
                         strokeLinecap="round"

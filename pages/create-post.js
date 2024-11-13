@@ -8,7 +8,6 @@ import 'react-quill/dist/quill.snow.css';
 import useFormValidate from "../hook/useFormValidate";
 //import Select from 'react-select'
 import Dropdown from "../components/ui/dropdown";
-import {useTheme} from "next-themes";
 import {createPost, getCategoryCombobox} from "../api/blogs.api";
 import UploadImage from "../components/ui/upload-image";
 import {useRouter} from "next/router";
@@ -83,7 +82,9 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
         <Container>
             <ContainerPage>
                 <div className="text-center mb-5">
-                    <p className="playpen-sans-font text-center text-xl font-semibold tracking-tight dark:text-white lg:text-2xl lg:leading-snug">Create your post here!</p>
+                    <p className="playpen-sans-font text-center text-xl font-semibold tracking-tight dark:text-white lg:text-2xl lg:leading-snug">
+                        Your Space to Create a Blog Post Begins Here!
+                    </p>
                 </div>
                 <div className="mb-5">
                     <label htmlFor="email_address" className="sr-only">
@@ -92,7 +93,7 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
                     <input
                         id="title"
                         type="text"
-                        placeholder="Title"
+                        placeholder="Enter the title of the post"
                         value={values.title}
                         {...register('title', 'input', initDataFrom.rules.title)}
                         className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
@@ -114,7 +115,7 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
                     <input
                         id="description"
                         type="text"
-                        placeholder="description"
+                        placeholder="Enter a brief description for the post.."
                         value={values.description}
                         {...register('description', 'input', { required: true, minLength: 20, maxLength: 100 })}
                         className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
@@ -135,7 +136,7 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
                         setSelectedOptions={setSelectedCategories}
                         errors={errors}
                         options={categoryOptions}
-                        placeholder={"Select"}
+                        placeholder={"Select a post category"}
                         onChange={(selectedOptions) => {
                             const event = {
                                 target: { name: 'categories', value: selectedOptions || [] },
@@ -188,11 +189,10 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
                     <UploadImage
                         setAlertDataFunction={setAlertDataFunction}
                         value={values.thumbnailImage}
-                        placeholder="Upload thumbnail"
+                        placeholder="Choose a thumbnail"
                         error={errors.thumbnailImage}
                         field={"thumbnailImageUrl"}
                         setValues={setValues}
-                        error={errors}
                         onChange={(value) => {
                             // Gọi onChange từ register
                             const event = {
@@ -218,7 +218,7 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
                 </div>
                 <div className="mb-5 custom-quill-editor">
                     <ReactQuill
-                        placeholder="Typing conent here..."
+                        placeholder="Enter the content of the post here..."
                         id="content"
                         value={values.content}
                         onChange={(value) => {
