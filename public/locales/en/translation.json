@@ -1,5 +1,10 @@
 {
   "SignUp": {
     "PasswordNotMatch": "Passwords do not match"
+  },
+  "form": {
+    "requiredField": "This field is required",
+    "minLength": "Must be at least ${variable} characters",
+    "maxLength": "Must be at most ${variable} characters"
   }
 }

@@ -240,7 +240,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                     <>
                       {menu.label === 'Login' && user && !mobile ? (
                           <Menu.Button className="outline-none transition-all focus:outline-none">
-                            <div className="px-5 cursor-pointer transform transition duration-300 hover:scale-125">
+                            <div className="px-5 cursor-pointer transform transition duration-300 hover:scale-110">
                               <Image
                                   src={"https://m.media-amazon.com/images/I/71+17bVYHxL._AC_UF1000,1000_QL80_.jpg"}
                                   alt={"avatar"}

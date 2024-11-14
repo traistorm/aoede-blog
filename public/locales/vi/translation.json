@@ -1,5 +1,9 @@
 {
   "SignUp": {
     "PasswordNotMatch": "Mật khẩu không khớp"
+  },
+  "form": {
+    "requiredField": "Trường này là bắt buộc",
+    "maxLength": "Must be at least ${variable} characters"
   }
 }

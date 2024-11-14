@@ -11,6 +11,7 @@ import Dropdown from "../components/ui/dropdown";
 import {createPost, getCategoryCombobox} from "../api/blogs.api";
 import UploadImage from "../components/ui/upload-image";
 import {useRouter} from "next/router";
+import {useApiContext} from "../provider/apiContext";
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
 const initDataFrom = {
@@ -41,6 +42,7 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
     const router = useRouter();
     const [categoryOptions, setCategoryOptions] = useState([])
     const [selectedCategories, setSelectedCategories] = useState([]);
+    const { callApi, toggleApiCall } = useApiContext();
     const {
         values,
         errors,
@@ -70,13 +72,18 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
             categoryIds: category_ids,
             thumbnailImageUrl: values.thumbnailImageUrl
         }
+        toggleApiCall(true);
         createPost(postData).then((res) => {
             setAlertDataFunction("createSuccess", "Post created successfully");
             router.push("/post/" + res.title.replace(/\s+/g, '-').toLowerCase())
+            toggleApiCall(false);
         }, (err) => {
             handleErrorFunction(err);
+            toggleApiCall(false);
         })
     }
+
+    // toggleApiCall(true);
 
     return (
         <Container>
@@ -254,7 +261,7 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
                     className={`py-4 font-semibold text-white transition-colors rounded-md pl-5 pr-5 pt-2 pb-2 
                     ${!isValid() ? 'bg-gray-400 ' : 'bg-gray-900 hover:bg-gray-800'} 
                     focus:outline-none focus:ring-offset-2 focus:ring focus:ring-gray-200 
-                    dark:bg-white dark:text-black ${!isValid() ? 'dark:bg-gray-600' : ''}`}>
+                    dark:text-black ${!isValid() ? 'dark:bg-gray-600' : 'dark:bg-white '}`}>
                     Post
                 </button>
             </ContainerPage>

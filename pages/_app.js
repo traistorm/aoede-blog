@@ -11,7 +11,9 @@ import {checkLogin} from "../api/user.api";
 import {useUser} from "../hook/user";
 import {setUser} from "../redux/action";
 import { I18nextProvider } from 'react-i18next';
-import i18n from '../i18n'; // Import file cấu hình i18n
+import i18n from '../i18n';
+import GradientCircularProgress from "../components/loading/GradientCircularProgress";
+import {ApiProvider, useApiContext} from "../provider/apiContext"; // Import file cấu hình i18n
 
 export default function App({ Component, pageProps }) {
     const router = useRouter()
@@ -59,9 +61,30 @@ export default function App({ Component, pageProps }) {
                         <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@100..900&family=Playpen+Sans:wght@100..800&display=swap" rel="stylesheet" />
                         <link href="https://fonts.googleapis.com/css2?family=Jacques+Francois+Shadow&display=swap" rel="stylesheet" />
                     </Head>
-                    {getLayout(<Component {...pageProps} />)}
+                    <ApiProvider>
+                        <MainLayout>
+                            {getLayout(<Component {...pageProps} />)}
+                        </MainLayout>
+                    </ApiProvider>
                 </Provider>
             </ThemeProvider>
         </I18nextProvider>
     )
+}
+
+const MainLayout = ({children }) => {
+    const { callApi } = useApiContext();  // Lấy trạng thái callApi từ context
+
+    return (
+        <div className="relative">
+            {callApi ? (
+                <div className="absolute inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
+                    <GradientCircularProgress size={20} />
+                </div>
+            ) : null}
+
+            {/* Nội dung chính của ứng dụng */}
+            {children}
+        </div>
+    );
 }

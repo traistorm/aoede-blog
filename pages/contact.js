@@ -10,18 +10,37 @@ import {
 } from "@heroicons/react/24/outline";
 import DefaultLayout from "../layout/defaultlayout/default.layout";
 import Home from "./index";
+import useFormValidate from "../hook/useFormValidate";
+import ContainerPage from "../components/container-page";
+
+const initDataFrom = {
+    value: {
+        name: '',
+        email: '',
+        content: "",
+    },
+    rules: {
+        name: { required: true, minLength: 5, maxLength: 50 },
+        email: { required: true, minLength: 5, maxLength: 50 },
+        content: { required: true, minLength: 50, maxLength: 2000 }
+    },
+    types: {
+        name: 'input',
+        email: 'input', // Thêm description nếu bạn cần loại này
+        content: 'input'
+    },
+};
+
 export default function Contact({ settings }) {
     const {
+        values,
+        errors,
         register,
         handleSubmit,
-        reset,
-        watch,
-        control,
-        setValue,
-        formState: { errors, isSubmitSuccessful, isSubmitting }
-    } = useForm({
-        mode: "onTouched"
-    });
+        isValid,
+        setValues
+    } = useFormValidate(initDataFrom);
+
     const [isSuccess, setIsSuccess] = useState(false);
     const [message, setMessage] = useState(false);
     // Please update the Access Key in the Sanity CMS - Site Congig Page
@@ -46,126 +65,123 @@ export default function Contact({ settings }) {
 
     return (
         <Container>
-            <h1 className="mt-2 mb-3 text-3xl font-semibold tracking-tight text-center lg:leading-snug text-brand-primary lg:text-4xl dark:text-white">
-                We’d Love to Hear From You
-            </h1>
-            <div className="text-center">
-                <p className="text-lg">Let us know how we can help you</p>
-            </div>
-
-            <div className="grid my-10 md:grid-cols-2">
-                <div className="my-10">
-                    <h2 className="text-2xl font-semibold dark:text-white">
-                        Connect with Us
-                    </h2>
-                    <p className="max-w-sm mt-5">
-                        Have a question or need assistance? Feel free to reach out through the form, email, or phone.
-                    </p>
-
-                    <div className="mt-5">
-                        <div className="flex items-center mt-2 space-x-2 text-dark-600 dark:text-gray-400">
-                            <HeartIcon className="w-4 h-4" />
-                            <span>Let's connect and keep the conversation going!</span>
-                        </div>
-                        {settings?.email && (
-                            <div className="flex items-center mt-2 space-x-2 text-dark-600 dark:text-gray-400">
-                                <EnvelopeIcon className="w-4 h-4" />
-                                <a href={`mailto:${settings.email}`}>
-                                    {settings.email}
-                                </a>
-                            </div>
-                        )}
-                        {settings?.phone && (
-                            <div className="flex items-center mt-2 space-x-2 text-dark-600 dark:text-gray-400">
-                                <PhoneIcon className="w-4 h-4" />
-                                <a href={`tel:${settings.phone}`}>{settings.phone}</a>
-                            </div>
-                        )}
-                    </div>
+            <ContainerPage>
+                <h1 className="mt-2 mb-3 text-3xl font-semibold tracking-tight text-center lg:leading-snug text-brand-primary lg:text-4xl dark:text-white">
+                    We’d Love to Hear From You
+                </h1>
+                <div className="text-center">
+                    <p className="text-lg">Let us know how we can help you</p>
                 </div>
-                <div>
-                    <form onSubmit={handleSubmit(onSubmit)} className="my-10">
-                        <input
+
+                <div className="grid my-10 md:grid-cols-2">
+                    <div className="my-10">
+                        <h2 className="text-2xl font-semibold dark:text-white">
+                            Connect with Us
+                        </h2>
+                        <p className="max-w-sm mt-5">
+                            Have a question or need assistance? Feel free to reach out through the form, email, or
+                            phone.
+                        </p>
+
+                        <div className="mt-5">
+                            <div className="flex items-center mt-2 space-x-2 text-dark-600 dark:text-gray-400">
+                                <HeartIcon className="w-4 h-4"/>
+                                <span>Let's connect and keep the conversation going!</span>
+                            </div>
+                            {settings?.email && (
+                                <div className="flex items-center mt-2 space-x-2 text-dark-600 dark:text-gray-400">
+                                    <EnvelopeIcon className="w-4 h-4"/>
+                                    <a href={`mailto:${settings.email}`}>
+                                        {settings.email}
+                                    </a>
+                                </div>
+                            )}
+                            {settings?.phone && (
+                                <div className="flex items-center mt-2 space-x-2 text-dark-600 dark:text-gray-400">
+                                    <PhoneIcon className="w-4 h-4"/>
+                                    <a href={`tel:${settings.phone}`}>{settings.phone}</a>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                    <div>
+                        <form onSubmit={handleSubmit(onSubmit)} className="my-10">
+                            {/*<input
                             type="checkbox"
                             id=""
-                            className="hidden"
-                            style={{ display: "none" }}
-                            {...register("botcheck")}></input>
+                            value={values.name}
+                            {...register('name', 'input', initDataFrom.rules.name)}
+                            className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
+                                errors.name
+                                    ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
+                                    : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
+                            }`}*/}
 
-                        <div className="mb-5">
-                            <input
-                                type="text"
-                                placeholder="Your Name"
-                                autoComplete="false"
-                                className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900   focus:ring-4  ${
-                                    errors.name
-                                        ? "border-red-600 focus:border-red-600 ring-red-100 dark:ring-0"
-                                        : "border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0"
-                                }`}
-                                {...register("name", {
-                                    required: "Full name is required",
-                                    maxLength: 80
-                                })}
-                            />
-                            {errors.name && (
-                                <div className="mt-1 text-red-600">
-                                    <small>{errors.name.message}</small>
-                                </div>
-                            )}
-                        </div>
+                            <div className="mb-5">
+                                <input
+                                    type="text"
+                                    placeholder="Your Name"
+                                    value={values.name}
+                                    {...register('name', 'input', initDataFrom.rules.name)}
+                                    className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
+                                        errors.name
+                                            ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
+                                            : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
+                                    }`}
+                                />
+                                {errors.name && (
+                                    <div className="mt-1 text-red-600">
+                                        <small>{errors.name}</small>
+                                    </div>
+                                )}
+                            </div>
 
-                        <div className="mb-5">
-                            <label htmlFor="email_address" className="sr-only">
-                                Email Address
-                            </label>
-                            <input
-                                id="email_address"
-                                type="email"
-                                placeholder="Your Email"
-                                name="email"
-                                autoComplete="false"
-                                className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900   focus:ring-4  ${
-                                    errors.email
-                                        ? "border-red-600 focus:border-red-600 ring-red-100 dark:ring-0"
-                                        : "border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0"
-                                }`}
-                                {...register("email", {
-                                    required: "Enter your email",
-                                    pattern: {
-                                        value: /^\S+@\S+$/i,
-                                        message: "Please enter a valid email"
-                                    }
-                                })}
-                            />
-                            {errors.email && (
-                                <div className="mt-1 text-red-600">
-                                    <small>{errors.email.message}</small>
-                                </div>
-                            )}
-                        </div>
+                            <div className="mb-5">
+                                <label htmlFor="email_address" className="sr-only">
+                                    Email Address
+                                </label>
+                                <input
+                                    id="email_address"
+                                    type="email"
+                                    placeholder="Your Email"
+                                    name="email"
+                                    value={values.email}
+                                    {...register('email', 'input', initDataFrom.rules.email)}
+                                    className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
+                                        errors.email
+                                            ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
+                                            : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
+                                    }`}
+                                />
+                                {errors.email && (
+                                    <div className="mt-1 text-red-600">
+                                        <small>{errors.email}</small>
+                                    </div>
+                                )}
+                            </div>
 
-                        <div className="mb-3">
+                            <div className="mb-3">
                             <textarea
-                              name="message"
-                              placeholder="How can we help?"
-                              className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white dark:placeholder:text-gray-200 dark:bg-gray-900   rounded-md outline-none  h-36 focus:ring-4  ${
-                                  errors.message
-                                      ? "border-red-600 focus:border-red-600 ring-red-100 dark:ring-0"
-                                      : "border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0"
-                              }`}
-                              {...register("message", {
-                                  required: "Enter your Message"
-                              })}
+                                name="message"
+                                placeholder="How can we help?"
+                                value={values.content}
+                                {...register('content', 'input', initDataFrom.rules.content)}
+                                className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
+                                    errors.content
+                                        ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
+                                        : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
+                                }`}
                             />
-                            {errors.message && (
-                                <div className="mt-1 text-red-600">
-                                    {" "}
-                                    <small>{errors.message.message}</small>
-                                </div>
-                            )}
-                        </div>
+                                {errors.content && (
+                                    <div className="mt-1 text-red-600">
+                                        {" "}
+                                        <small>{errors.content}</small>
+                                    </div>
+                                )}
+                            </div>
 
-                        <button
+                            {/*<button
+                            disabled={!isValid()}
                             type="submit"
                             className="w-full py-4 font-semibold text-white transition-colors bg-gray-900 rounded-md hover:bg-gray-800 focus:outline-none focus:ring-offset-2 focus:ring focus:ring-gray-200 px-7 dark:bg-white dark:text-black ">
                             {isSubmitting ? (
@@ -189,10 +205,10 @@ export default function Contact({ settings }) {
                             ) : (
                                 "Send"
                             )}
-                        </button>
-                    </form>
+                        </button>*/}
+                        </form>
 
-                    {isSubmitSuccessful && isSuccess && (
+                        {/*{isSubmitSuccessful && isSuccess && (
                         <div className="mt-3 text-sm text-center text-green-500">
                             {message || "Success. Message sent successfully"}
                         </div>
@@ -201,9 +217,10 @@ export default function Contact({ settings }) {
                         <div className="mt-3 text-sm text-center text-red-500">
                             {message || "Something went wrong. Please try later."}
                         </div>
-                    )}
+                    )}*/}
+                    </div>
                 </div>
-            </div>
+            </ContainerPage>
         </Container>
     );
 }

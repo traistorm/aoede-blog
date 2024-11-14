@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {uploadFile} from "../../api/file.api";
 import GradientCircularProgress from "../loading/GradientCircularProgress"
+import {useTheme} from "next-themes";
 
 interface UploadImageProps {
     value?: string
@@ -25,6 +26,7 @@ const UploadImage: React.FC<UploadImageProps> = ({error, onChange, onFocus, plac
     const [preview, setPreview] = useState<string | null>(null);
     const [isHovered, setIsHovered] = useState(false);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const { theme, setTheme } = useTheme()
 
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files ? e.target.files[0] : null;
@@ -116,7 +118,7 @@ const UploadImage: React.FC<UploadImageProps> = ({error, onChange, onFocus, plac
                                 fill="none"
                                 viewBox="0 0 24 24"
                                 strokeWidth="1.5"
-                                stroke="currentColor"
+                                stroke="#000000"
                                 className="w-8 h-8 mb-2"
                             >
                                 <path
@@ -128,11 +130,13 @@ const UploadImage: React.FC<UploadImageProps> = ({error, onChange, onFocus, plac
                         )}
                         {/* Nút Upload Image */}
                         {
-                            uploadingImage? (
-                                <span className="text-sm font-bold text-center">Uploading</span>
-                            ) : (
-                                <span className="text-sm font-bold text-center">{placeholder}</span>
-                            )
+                            <span
+                                className={`text-sm font-bold text-center ${
+                                    uploadingImage ? 'text-black' : 'text-black dark:text-black'
+                                }`}
+                            >
+                                {uploadingImage ? 'Uploading' : placeholder}
+                            </span>
                         }
                     </label>
                 </div>

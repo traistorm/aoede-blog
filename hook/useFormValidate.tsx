@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import {useTranslation} from "react-i18next";
 
 type InputType = 'input' | 'input-react-quill' | 'react-select' | 'dropdown' | 'image';
 type Rule = {
@@ -12,39 +13,40 @@ type Rule = {
 };
 
 const useFormValidate = (initialData) => {
+    const { t, i18n } = useTranslation('translation');
     const [types, setTypes] = useState(initialData.types);
     const [values, setValues] = useState(initialData.value);
     const [errors, setErrors] = useState({});
     const [rulesData, setRulesData] = useState(initialData.rules);
     const [isFirstFocus, setIsFirstFocus] = useState({});
-
+    //console.log(t('form.requiredField'))
     const validate = (name, value, rules) => {
         const newErrors = { ...errors };
         // Kiểm tra điều kiện required
         if (types[name] === "input-react-quill") {
             if (rules.required && value === "<p><br></p>") {
-                newErrors[name] = 'This field is required';
+                newErrors[name] = t('form.requiredField');
             } else {
                 newErrors[name] = null;
             }
         } else if (types[name] === "dropdown") {
             if (rules.required && Array.isArray(value) && value.length === 0) {
-                newErrors[name] = 'This field is required';
+                newErrors[name] = t('form.requiredField');
             } else {
                 newErrors[name] = null;
             }
         } else {
             if (rules.required && !value) {
-                newErrors[name] = 'This field is required';
+                newErrors[name] = t('form.requiredField');
             } else {
                 newErrors[name] = null;
             }
         }
         if (newErrors[name] == null) {
             if (rules.minLength && value.length < rules.minLength) {
-                newErrors[name] = `Must be at least ${rules.minLength} characters`;
+                newErrors[name] = t('form.minLength').replace("${variable}", rules.minLength);
             } else if (rules.maxLength && value.length > rules.maxLength) {
-                newErrors[name] = `Must be at most ${rules.maxLength} characters`;
+                newErrors[name] = t('form.maxLength').replace("${variable}", rules.maxLength);
             } else if (rules.pattern?.value && !rules.pattern?.value.test(value)) {
                 newErrors[name] = rules.pattern.message;
             } else {
