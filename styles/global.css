@@ -79,6 +79,39 @@ input::-ms-clear {
   transition: opacity 2s ease-in-out; /* Thời gian biến mất */
 }
 
+/* Định nghĩa lớp cho đường gạch chân */
+.active-link {
+  position: relative;
+}
+
+.active-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px; /* Khoảng cách giữa text và gạch chân */
+  width: 100%;
+  height: 2px; /* Độ dày của gạch chân */
+  background-color: #3b82f6; /* Màu của gạch chân */
+}
+
+/* Định dạng cho dấu chấm bên trái của mục menu đang chọn */
+.mobile-active-link {
+  position: relative;
+  padding-left: 15px; /* Tạo khoảng cách giữa dấu chấm và văn bản */
+}
+
+.mobile-active-link::before {
+  content: "";
+  position: absolute;
+  left: 5px; /* Vị trí dấu chấm ở bên trái */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px; /* Độ rộng của dấu chấm */
+  height: 6px; /* Chiều cao của dấu chấm */
+  background-color: #3b82f6; /* Màu sắc của dấu chấm */
+  border-radius: 50%; /* Tạo dấu chấm tròn */
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

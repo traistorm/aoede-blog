@@ -50,6 +50,16 @@ export default function Navbar(props) {
     router.push("/login")
   }
 
+  const isActiveLink = (item) => {
+    if (router.pathname === item.href) {
+      return true;
+    }
+    if (item.children && item.children.length > 0) {
+      return item.children.some((child) => router.pathname === child.href);
+    }
+    return false;
+  };
+
   return (
     <Container>
       <nav>
@@ -74,7 +84,9 @@ export default function Navbar(props) {
                         <Link
                           href={item.href}
                           key={`${item.label}${index}`}
-                          className="px-5 py-2 text-base font-medium text-gray-600 hover:text-blue-500 dark:text-gray-400"
+                          className={`px-5 py-2 text-base font-medium text-gray-600 hover:text-blue-500 dark:text-gray-400 ${
+                              router.pathname === item.href ? "active-link" : ""
+                          }`}
                           target={item.external ? "_blank" : ""}
                           rel={item.external ? "noopener" : ""}>
                           {item.label}
@@ -167,7 +179,9 @@ export default function Navbar(props) {
                         <Link
                           href={item.href}
                           key={`${item.label}${index}`}
-                          className="px-5 py-2 text-base font-medium text-gray-600 hover:text-blue-500 dark:text-gray-400"
+                          className={`px-5 py-2 text-base font-medium text-gray-600 hover:text-blue-500 dark:text-gray-400 ${
+                              router.pathname === item.href ? "active-link" : ""
+                          }`}
                           target={item.external ? "_blank" : ""}
                           rel={item.external ? "noopener" : ""}>
                           <span> {item.label}</span>
@@ -201,16 +215,21 @@ export default function Navbar(props) {
                           <Link
                               href={item.href}
                               key={`${item.label}${index}`}
-                              className="w-full px-5 py-2 text-base font-medium text-gray-600 hover:text-blue-500 dark:text-gray-400"
+                              className={`w-full px-5 py-2 text-base font-medium text-gray-600 hover:text-blue-500 dark:text-gray-400 ${
+                                  isActiveLink(item) ? "mobile-active-link" : ""
+                              }`}
                               target={item.external ? "_blank" : ""}
-                              rel={item.external ? "noopener" : ""}>
-                            Profile
+                              rel={item.external ? "noopener" : ""}
+                          >
+                            {item.label}
                           </Link>
                       ) : (
                         <Link
                           href={item.href}
                           key={`${item.label}${index}`}
-                          className="w-full px-5 py-2 text-base font-medium text-gray-600 hover:text-blue-500 dark:text-gray-400"
+                          className={`w-full px-5 py-2 text-base font-medium text-gray-600 hover:text-blue-500 dark:text-gray-400 
+                          ${router.pathname === item.href ? "mobile-active-link" : ""}
+                          `}
                           target={item.external ? "_blank" : ""}
                           rel={item.external ? "noopener" : ""}>
                           {item.label}
