@@ -44,7 +44,7 @@ export default function Home({user}) {
                 <Container>
                     <div className="mb-10">
                         <p className="playpen-sans-font text-center text-xl font-semibold tracking-tight dark:text-white lg:text-2xl lg:leading-snug">
-                            Hello!! Hope you find something interesting here...
+                            {tTranslation('blog.description.home.helloHopeYouFindSomethingInteresting')}
                         </p>
                     </div>
                     {/* First skeleton grid for landscape */}
@@ -100,7 +100,7 @@ export default function Home({user}) {
                         <Link
                             href="#"
                             className="relative inline-flex items-center gap-1 rounded-md border border-gray-300 bg-white px-3 py-2 pl-4 text-sm font-medium text-gray-500 hover:bg-gray-50 focus:z-20 disabled:pointer-events-none disabled:opacity-40 dark:border-gray-500 dark:bg-gray-800 dark:text-gray-300">
-                            <span>{tTranslation('post.footer.viewOtherPosts')}</span>
+                            <span>{tTranslation('blog.footer.viewOtherPosts')}</span>
                         </Link>
                     </div>
                 </Container>
@@ -108,7 +108,7 @@ export default function Home({user}) {
                 <Container>
                     <div className="mb-10">
                         <p className="playpen-sans-font text-center text-xl font-semibold tracking-tight dark:text-white lg:text-2xl lg:leading-snug">
-                            Hello!! Hope you find something interesting here...
+                            {tTranslation('blog.description.home.helloHopeYouFindSomethingInteresting')}
                         </p>
                     </div>
                     {/* First grid for landscape */}
@@ -133,7 +133,7 @@ export default function Home({user}) {
                         <Link
                             href="/post"
                             className="relative inline-flex items-center gap-1 rounded-md border border-gray-300 bg-white px-3 py-2 pl-4 text-sm font-medium text-gray-500 hover:bg-gray-50 focus:z-20 disabled:pointer-events-none disabled:opacity-40 dark:border-gray-500 dark:bg-gray-800 dark:text-gray-300">
-                            <span>{tTranslation('post.footer.viewOtherPosts')}</span>
+                            <span>{tTranslation('blog.footer.viewOtherPosts')}</span>
                         </Link>
                     </div>
                 </Container>

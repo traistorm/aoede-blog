@@ -22,15 +22,15 @@
     },
     "description": {
       "blog": {
-        "tacticsSkillsAndMore": "Chiến thuật, kỹ năng và nhiều hơn nữa...",
-        "readWhatYouLikeHere": "Đọc những gì bạn muốn tại đây!"
+        "tacticsSkillsAndMore": "Tìm vài chiến thuật và kỹ năng hay ho tại đây...",
+        "readWhatYouLikeHere": "Hãy đọc bất cứ thứ gì bạn muốn"
       },
       "home": {
-        "helloHopeYouFindSomethingInteresting": "Xin chào!! Hy vọng bạn tìm thấy thứ gì đó hữu ích ở đây..."
+        "helloHopeYouFindSomethingInteresting": "Hey!! Hy vọng có thứ gì hữu ích ở đây..."
       },
       "contact": {
-        "weWouldLoveToHearFromYou": "Chúng tôi rất vui để nghe từ bạn",
-        "letUsKnowHowWeCanHelpYou": "Hãy cho chúng tôi biết có thể giúp gì"
+        "weWouldLoveToHearFromYou": "Nói tôi nghe thứ gì đó!",
+        "letUsKnowHowWeCanHelpYou": "Cho tôi biết tôi có thể giúp gì"
       }
     }
   }
