@@ -7,9 +7,11 @@ import Link from "next/link";
 import {useEffect, useState} from "react";
 import {getPosts} from "../api/blogs.api";
 import PostList from "../components/postlist";
+import {useTranslation} from "react-i18next";
 const cx = classNames.bind(styles)
 
 export default function Home({user}) {
+    const { t: tTranslation } = useTranslation();
     const [sizePerPage, setSizePerPage] = useState(10)
     const [hasMorePost, setHasMorePost] = useState(true);
     const [postPage, setPostPage] = useState(0)
@@ -27,6 +29,15 @@ export default function Home({user}) {
             setIsLoading(false);
         })
     }, [postPage]);
+
+    const [isHydrated, setIsHydrated] = useState(false);
+    useEffect(() => {
+        setIsHydrated(true); // Đặt `isHydrated` thành true sau khi component render trên client
+    }, []);
+
+    if (!isHydrated) {
+        return null; // Hoặc có thể trả về một loading spinner
+    }
     return (
         <>
             {isLoading ? (
@@ -89,7 +100,7 @@ export default function Home({user}) {
                         <Link
                             href="#"
                             className="relative inline-flex items-center gap-1 rounded-md border border-gray-300 bg-white px-3 py-2 pl-4 text-sm font-medium text-gray-500 hover:bg-gray-50 focus:z-20 disabled:pointer-events-none disabled:opacity-40 dark:border-gray-500 dark:bg-gray-800 dark:text-gray-300">
-                            <span>View all Posts</span>
+                            <span>{tTranslation('post.footer.viewOtherPosts')}</span>
                         </Link>
                     </div>
                 </Container>
@@ -122,7 +133,7 @@ export default function Home({user}) {
                         <Link
                             href="/post"
                             className="relative inline-flex items-center gap-1 rounded-md border border-gray-300 bg-white px-3 py-2 pl-4 text-sm font-medium text-gray-500 hover:bg-gray-50 focus:z-20 disabled:pointer-events-none disabled:opacity-40 dark:border-gray-500 dark:bg-gray-800 dark:text-gray-300">
-                            <span>View all Posts</span>
+                            <span>{tTranslation('post.footer.viewOtherPosts')}</span>
                         </Link>
                     </div>
                 </Container>

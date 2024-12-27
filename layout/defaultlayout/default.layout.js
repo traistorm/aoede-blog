@@ -11,6 +11,7 @@ import {setUser} from "../../redux/action";
 import {useDispatch} from "react-redux";
 import {Alert, Stack} from "@mui/material";
 import {useTranslation} from "react-i18next";
+import i18n from "../../i18n";
 const cx = classNames.bind(styles)
 
 export default function DefaultLayout({children}) {

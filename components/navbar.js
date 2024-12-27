@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import {Fragment, useEffect, useState} from "react";
 import { Menu, Transition, Disclosure } from "@headlessui/react";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,37 +8,49 @@ import { myLoader } from "../utils/all";
 import Container from "./container";
 import {Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, Button} from "@nextui-org/react";
 import {useSelector} from "react-redux";
-import {useTranslation} from "react-i18next";
 import {useRouter} from "next/router";
+import {useTranslation} from "react-i18next";
 
-export default function Navbar(props) {
-  const { translation, i18n } = useTranslation('success');
+export default function Navbar({}) {
+  const { t: tTranslation, i18n } = useTranslation();
+  const { t: tSuccess } = useTranslation('success');
   const user = useSelector(state => state.user);
   const router = useRouter()
+
+  const [isHydrated, setIsHydrated] = useState(false);
+
+  useEffect(() => {
+    setIsHydrated(true); // Đặt `isHydrated` thành true sau khi component render trên client
+  }, []);
+
+  if (!isHydrated) {
+    return null; // Hoặc có thể trả về một loading spinner
+  }
+
   const leftMenu = [
     {
-      label: "Home",
+      label: tTranslation('blog.navbar.home'),
       href: "/",
     },
     {
-      label: "Posts",
+      label: tTranslation('blog.navbar.post'),
       href: "/post"
     }
   ];
 
   const rightMenu = [
     {
-      label: "Contact",
+      label: tTranslation('blog.navbar.contact'),
       href: "/contact"
     },
     {
-      label: "Login",
+      label: tTranslation('blog.navbar.login'),
       href: "/login",
       children: [
         { title: user?.fullName, path: `/author/${user?.id}` },
-        ...(user?.isAdmin ? [{ title: 'Create post', path: `/create-post` }] : []),
+        ...(user?.isAdmin ? [{ title: tTranslation('blog.navbar.createPost'), path: `/create-post` }] : []),
         { title: "switchLanguage", path: '' },
-        { title: "Logout", path: "/" },
+        { title: tTranslation('blog.navbar.logout'), path: "/" },
       ],
     }
   ];
@@ -78,7 +90,7 @@ export default function Navbar(props) {
                           user={user}
                           i18n={i18n}
                           logout={logout}
-                          translation={translation}
+                          translation={tTranslation}
                         />
                       ) : (
                         <Link
@@ -151,7 +163,7 @@ export default function Navbar(props) {
                           user={user}
                           i18n={i18n}
                           logout={logout}
-                          translation={translation}
+                          translation={tTranslation}
                         />
                       ) /*: item.label === 'Login' && user ? (
                           <Dropdown>
@@ -209,7 +221,7 @@ export default function Navbar(props) {
                           user={user}
                           i18n={i18n}
                           logout={logout}
-                          translation={translation}
+                          translation={tTranslation}
                         />
                       ) : item.label === 'Login' && user ? (
                           <Link
@@ -257,7 +269,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                   className={cx("relative text-left", mobile && "w-full")}>
                 {({ open }) => (
                     <>
-                      {menu.label === 'Login' && user && !mobile ? (
+                      {menu.label === translation('blog.navbar.login') && user && !mobile ? (
                           <Menu.Button className="outline-none transition-all focus:outline-none">
                             <div className="px-5 cursor-pointer transform transition duration-300 hover:scale-110">
                               <Image
@@ -352,7 +364,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                   )
                                                 }}
                                               </Menu.Item>
-                                            ) : item.title === 'Logout'? (
+                                            ) : item.title === translation('blog.navbar.logout')? (
                                                 <Menu.Item as="div" key={`${item.title}${index}`}>
                                                   {({active}) => (
                                                       <div
@@ -442,7 +454,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                   )
                                                 }}
                                               </Menu.Item>
-                                          ) : item.title === 'Logout'? (
+                                          ) : item.title === translation('blog.navbar.logout')? (
                                               <Menu.Item as="div" key={`${item.title}${index}`}>
                                                 {({active}) => (
                                                     <div

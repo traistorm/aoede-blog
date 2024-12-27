@@ -13,7 +13,6 @@ const cx = classNames.bind(styles)
 
 export default function Login({setAlertDataFunction, handleErrorFunction}) {
     //const { user, loading } = useUser();
-    const { t } = useTranslation();
     const router = useRouter();
     const dispatch = useDispatch();
     const user = useSelector(state => state.user);

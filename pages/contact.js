@@ -1,6 +1,5 @@
 import Container from "../components/container";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
+import {useEffect, useState} from "react";
 import useWeb3Forms from "@web3forms/react";
 import {
     MapPinIcon,
@@ -9,9 +8,9 @@ import {
     HeartIcon
 } from "@heroicons/react/24/outline";
 import DefaultLayout from "../layout/defaultlayout/default.layout";
-import Home from "./index";
 import useFormValidate from "../hook/useFormValidate";
 import ContainerPage from "../components/container-page";
+import {useTranslation} from "react-i18next";
 
 const initDataFrom = {
     value: {
@@ -32,6 +31,9 @@ const initDataFrom = {
 };
 
 export default function Contact({ settings }) {
+    const { t: tTranslation } = useTranslation();
+    /*const { t, i18n } = useTranslation('translation');
+    console.log(t)*/
     const {
         values,
         errors,
@@ -63,14 +65,25 @@ export default function Contact({ settings }) {
         }
     });
 
+    const [isHydrated, setIsHydrated] = useState(false);
+    useEffect(() => {
+        setIsHydrated(true); // Đặt `isHydrated` thành true sau khi component render trên client
+    }, []);
+
+    if (!isHydrated) {
+        return null; // Hoặc có thể trả về một loading spinner
+    }
+
     return (
         <Container>
             <ContainerPage>
                 <h1 className="mt-2 mb-3 text-3xl font-semibold tracking-tight text-center lg:leading-snug text-brand-primary lg:text-4xl dark:text-white">
-                    We’d Love to Hear From You
+                    {tTranslation('blog.description.contact.weWouldLoveToHearFromYou')}
                 </h1>
                 <div className="text-center">
-                    <p className="text-lg">Let us know how we can help you</p>
+                    <p className="text-lg">
+                        {tTranslation('blog.description.contact.letUsKnowHowWeCanHelpYou')}
+                    </p>
                 </div>
 
                 <div className="grid my-10 md:grid-cols-2">

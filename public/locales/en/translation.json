@@ -6,5 +6,33 @@
     "requiredField": "This field is required",
     "minLength": "Must be at least ${variable} characters",
     "maxLength": "Must be at most ${variable} characters"
+  },
+  "blog": {
+    "navbar": {
+      "home": "Home",
+      "post": "Posts",
+      "contact": "Contact",
+      "login": "Login",
+      "createPost": "Create post",
+      "logout": "Logout"
+    },
+    "footer": {
+      "previous": "Previous",
+      "next": "Next",
+      "viewOtherPosts": "View other posts"
+    },
+    "description": {
+      "blog": {
+        "tacticsSkillsAndMore": "Tactics, skills and more...",
+        "readWhatYouLikeHere": "Read what you like here!"
+      },
+      "home": {
+        "helloHopeYouFindSomethingInteresting": "Hello!! Hope you find something interesting here..."
+      },
+      "contact": {
+        "weWouldLoveToHearFromYou": "We’d Love to Hear From You",
+        "letUsKnowHowWeCanHelpYou": "Let us know how we can help you"
+      }
+    }
   }
 }

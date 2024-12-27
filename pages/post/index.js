@@ -7,8 +7,11 @@ import {getPosts} from "../../api/blogs.api";
 import DefaultLayout from "../../layout/defaultlayout/default.layout";
 import About from "../about";
 import { useRouter } from 'next/router'
+import {useTranslation} from "react-i18next";
 
 export default function Post({}) {
+    const { t: tTranslation } = useTranslation();
+
     const router = useRouter()
     const [page, setPage] = useState(0);
     const [sizePerPage, setSizePerPage] = useState(9);
@@ -44,15 +47,24 @@ export default function Post({}) {
             })
         }
     }, [router.query.page]); // Chỉ chạy khi tham số trang thay đổi
+
+    const [isHydrated, setIsHydrated] = useState(false);
+    useEffect(() => {
+        setIsHydrated(true); // Đặt `isHydrated` thành true sau khi component render trên client
+    }, []);
+
+    if (!isHydrated) {
+        return null; // Hoặc có thể trả về một loading spinner
+    }
     return (
         <>
             <Container className="relative">
                 <h1 className="playpen-sans-font text-center text-xl font-semibold tracking-tight dark:text-white lg:text-2xl lg:leading-snug">
-                    Tactics, skills and more...
+                    {tTranslation('blog.description.blog.tacticsSkillsAndMore')}
                 </h1>
                 <div className="text-center">
                     <p className="playpen-sans-font mt-2 text-lg">
-                        Read what you like here!
+                        {tTranslation('blog.description.blog.readWhatYouLikeHere')}
                     </p>
                 </div>
                 {posts && posts?.length === 0 && (

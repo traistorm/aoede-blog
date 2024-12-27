@@ -19,7 +19,7 @@ module.exports = {
                 gray: colors.neutral
             },
             fontFamily: {
-                // to change, update font in _document.js
+                // to change, update font in _document.js.js
                 sans: ["var(--font-inter)", ...defaultTheme.fontFamily.sans],
                 serif: ["var(--font-lora)", ...defaultTheme.fontFamily.serif],
                 stock: [defaultTheme.fontFamily.sans]

@@ -9,8 +9,10 @@ import {formatDatePattern} from "../../utils/dateUtils";
 import Image from "next/image";
 import { PortableText as PortableTextComponent } from "@portabletext/react";
 import AuthorCard from "../../components/authorCard";
+import {useTranslation} from "react-i18next";
 
 export default function PostDetail ({}) {
+    const { t: tTranslation } = useTranslation();
     const [post, setPost] = useState({})
     const router = useRouter();
     const [isLoading, setIsLoading] = useState(true);
@@ -25,6 +27,15 @@ export default function PostDetail ({}) {
             })
         }
     }, [router.query.slug]); // Chạy khi slug thay đổi
+
+    const [isHydrated, setIsHydrated] = useState(false);
+    useEffect(() => {
+        setIsHydrated(true); // Đặt `isHydrated` thành true sau khi component render trên client
+    }, []);
+
+    if (!isHydrated) {
+        return null; // Hoặc có thể trả về một loading spinner
+    }
     if (isLoading) {
         return (
             <>
@@ -164,7 +175,7 @@ export default function PostDetail ({}) {
                         <Link
                             href="/"
                             className="bg-brand-secondary/20 rounded-full px-5 py-2 text-sm text-blue-600 dark:text-blue-500 ">
-                            ← View all posts
+                            ← {tTranslation('blog.footer.viewOtherPosts')}
                         </Link>
                     </div>
                     {post.author && <AuthorCard author={post.author} />}

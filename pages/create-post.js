@@ -1,17 +1,16 @@
 import Container from "../components/container";
 import DefaultLayout from "../layout/defaultlayout/default.layout";
 import ContainerPage from "../components/container-page";
-import {Controller, useForm} from "react-hook-form";
 import {useEffect, useState} from "react";
 import dynamic from 'next/dynamic';
 import 'react-quill/dist/quill.snow.css';
 import useFormValidate from "../hook/useFormValidate";
-//import Select from 'react-select'
 import Dropdown from "../components/ui/dropdown";
 import {createPost, getCategoryCombobox} from "../api/blogs.api";
 import UploadImage from "../components/ui/upload-image";
 import {useRouter} from "next/router";
 import {useApiContext} from "../provider/apiContext";
+import {useTranslation} from "react-i18next";
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
 const initDataFrom = {
@@ -39,6 +38,7 @@ const initDataFrom = {
 };
 
 export default function CreatePost({setAlertDataFunction, handleErrorFunction}) {
+    const { t, i18n } = useTranslation('translation');
     const router = useRouter();
     const [categoryOptions, setCategoryOptions] = useState([])
     const [selectedCategories, setSelectedCategories] = useState([]);
