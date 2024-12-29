@@ -8,6 +8,7 @@ import {useEffect, useState} from "react";
 import {getPosts} from "../api/blogs.api";
 import PostList from "../components/postlist";
 import {useTranslation} from "react-i18next";
+import {countVisit} from "../api/visit.api";
 const cx = classNames.bind(styles)
 
 export default function Home({user}) {
@@ -27,6 +28,9 @@ export default function Home({user}) {
             setIsLoading(false);
         }, (err) => {
             setIsLoading(false);
+        })
+        countVisit().then((res) => {
+
         })
     }, [postPage]);
 

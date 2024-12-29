@@ -3,11 +3,12 @@ import Container from "../../components/container";
 import Loading from "../../components/loading";
 import Pagination from "../../components/pagination";
 import PostList from "../../components/postlist";
-import {getPosts} from "../../api/blogs.api";
+import {getCategoryCombobox, getPosts} from "../../api/blogs.api";
 import DefaultLayout from "../../layout/defaultlayout/default.layout";
 import About from "../about";
 import { useRouter } from 'next/router'
 import {useTranslation} from "react-i18next";
+import DropdownSearch from "../../components/ui/dropdown-search";
 
 export default function Post({}) {
     const { t: tTranslation } = useTranslation();
@@ -19,9 +20,33 @@ export default function Post({}) {
     const [isFirstPage, setIsFirstPage] = useState(true)
     const [isLastPage, setIsLastPage] = useState(false)
     const [isLoading, setIsLoading] = useState(true)
+
+    const [searchValue, setSearchValue] = useState('');
+    const [searchValueTemp, setSearchValueTemp] = useState('');
+
+    // Drop down
+    const [categoryOptions, setCategoryOptions] = useState([])
+    const [selectedOptions, setSelectedOptions] = useState([])
+
     useEffect(() => {
+        const handler = setTimeout(() => {
+            setSearchValue(searchValueTemp); // Cập nhật giá trị searchValue sau 200ms
+        }, 200);
+
+        // Xóa timeout nếu `searchValueTemp` thay đổi trước khi 200ms kết thúc
+        return () => {
+            clearTimeout(handler);
+        };
+    }, [searchValueTemp]);
+
+    useEffect(() => {
+        const selectedIds = [...new Set(
+            categoryOptions
+                .filter(option => selectedOptions.includes(option.label))
+                .map(option => option.value)
+        )];
         if (router.query.page) {
-            getPosts(router.query.page, sizePerPage).then((res) => {
+            getPosts(router.query.page, sizePerPage, searchValue, selectedIds).then((res) => {
                 setPosts(res.data)
                 setPage(parseInt(router.query.page, 10))
 
@@ -34,7 +59,7 @@ export default function Post({}) {
             })
         } else {
             // Get page 0
-            getPosts(0, sizePerPage).then((res) => {
+            getPosts(0, sizePerPage, searchValue, selectedIds).then((res) => {
                 setPosts(res.data)
                 setPage(0);
 
@@ -46,7 +71,20 @@ export default function Post({}) {
                 setIsLoading(false);
             })
         }
-    }, [router.query.page]); // Chỉ chạy khi tham số trang thay đổi
+
+    }, [router.query.page, selectedOptions, searchValue]); // Chỉ chạy khi tham số trang thay đổi
+
+    useEffect(() => {
+        // Get categories for search
+        getCategoryCombobox().then((res) => {
+            setCategoryOptions(res)
+        }, (err) => {
+        })
+    }, [])
+
+    const onSelectCategory = (selectedOptions) => {
+        // console.log(selectedOptions)
+    }
 
     const [isHydrated, setIsHydrated] = useState(false);
     useEffect(() => {
@@ -56,6 +94,7 @@ export default function Post({}) {
     if (!isHydrated) {
         return null; // Hoặc có thể trả về một loading spinner
     }
+
     return (
         <>
             <Container className="relative">
@@ -67,6 +106,30 @@ export default function Post({}) {
                         {tTranslation('blog.description.blog.readWhatYouLikeHere')}
                     </p>
                 </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                    <div className="flex space-x-2 col-span-2">
+                        <input
+                            id="search_value"
+                            type="text"
+                            placeholder="Find something..."
+                            name="email"
+                            onChange={e => setSearchValueTemp(e.target.value)}
+                            value={searchValueTemp}
+                            className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 
+      border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0`}
+                        />
+                        {/*<button
+                            onClick={searchPosts}
+                            className="cursor-pointer w-28 p-2 font-semibold text-white transition-colors bg-gray-900 rounded-md hover:bg-gray-800 focus:outline-none focus:ring-offset-2 focus:ring focus:ring-gray-200 px-7 dark:bg-white dark:text-black ">
+                            Search
+                        </button>*/}
+                    </div>
+                    <DropdownSearch onChange={onSelectCategory} options={categoryOptions} placeholder={"Select Category"}
+                                    selectedOptions={selectedOptions} setSelectedOptions={setSelectedOptions}/>
+                </div>
+                {/*<div className="grid grid-cols-1 md:grid-cols-4 gap-4 pt-2">
+
+                </div>*/}
                 {posts && posts?.length === 0 && (
                     <div className="flex h-40 items-center justify-center">
                                 <span className="text-lg text-gray-500">
@@ -75,24 +138,25 @@ export default function Post({}) {
                     </div>
                 )}
                 <div className="mt-10 grid gap-10 md:grid-cols-2 lg:gap-10 xl:grid-cols-3">
-                    {
+                {
                         isLoading ? (
-                            Array.from({ length: 9 }).map((_, index) => (
+                            Array.from({length: 9}).map((_, index) => (
                                 <div
                                     key={index}
                                     className="group cursor-pointer overflow-hidden rounded-md bg-gray-100 dark:bg-gray-800"
                                 >
-                                    <div className="overflow-hidden rounded-md bg-gray-100 transition-all animate-pulse dark:bg-gray-800">
-                                        <div className="h-64 w-full bg-gray-300 dark:bg-gray-700" />
+                                    <div
+                                        className="overflow-hidden rounded-md bg-gray-100 transition-all animate-pulse dark:bg-gray-800">
+                                        <div className="h-64 w-full bg-gray-300 dark:bg-gray-700"/>
                                         <div className="p-4 space-y-3">
-                                            <div className="h-6 bg-gray-300 dark:bg-gray-700 w-3/4 rounded" />
-                                            <div className="h-4 bg-gray-300 dark:bg-gray-700 w-1/2 rounded" />
-                                            <div className="h-4 bg-gray-300 dark:bg-gray-700 w-2/3 rounded" />
+                                            <div className="h-6 bg-gray-300 dark:bg-gray-700 w-3/4 rounded"/>
+                                            <div className="h-4 bg-gray-300 dark:bg-gray-700 w-1/2 rounded"/>
+                                            <div className="h-4 bg-gray-300 dark:bg-gray-700 w-2/3 rounded"/>
                                             <div className="flex items-center space-x-3">
-                                                <div className="h-5 w-5 rounded-full bg-gray-300 dark:bg-gray-700" />
-                                                <div className="h-4 w-20 bg-gray-300 dark:bg-gray-700 rounded" />
+                                                <div className="h-5 w-5 rounded-full bg-gray-300 dark:bg-gray-700"/>
+                                                <div className="h-4 w-20 bg-gray-300 dark:bg-gray-700 rounded"/>
                                                 <span className="text-xs text-gray-300 dark:text-gray-600">&bull;</span>
-                                                <div className="h-4 w-16 bg-gray-300 dark:bg-gray-700 rounded" />
+                                                <div className="h-4 w-16 bg-gray-300 dark:bg-gray-700 rounded"/>
                                             </div>
                                         </div>
                                     </div>
@@ -100,7 +164,7 @@ export default function Post({}) {
                             ))
                         ) : (
                             posts.map(post => (
-                                <PostList key={post.id} post={post} aspect="square" isLoading={isLoading} />
+                                <PostList key={post.id} post={post} aspect="square" isLoading={isLoading}/>
                             ))
                         )
                     }

@@ -10,12 +10,42 @@ import Image from "next/image";
 import { PortableText as PortableTextComponent } from "@portabletext/react";
 import AuthorCard from "../../components/authorCard";
 import {useTranslation} from "react-i18next";
+import useFormValidate from "../../hook/useFormValidate";
+import {createComment, getCommentsForPost} from "../../api/comment.api";
+import 'react-quill/dist/quill.snow.css';
+import dynamic from "next/dynamic";
+import {useSelector} from "react-redux";
+
+const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
+
+const initDataFrom = {
+    value: {
+        comment: ''
+    },
+    rules: {
+        comment: { required: true, minLength: 10, maxLength: 255 },
+    },
+    types: {
+        name: 'input',
+    },
+};
 
 export default function PostDetail ({}) {
+    const {
+        values,
+        errors,
+        register,
+        handleSubmit,
+        isValid,
+        setValues
+    } = useFormValidate(initDataFrom);
+
     const { t: tTranslation } = useTranslation();
     const [post, setPost] = useState({})
     const router = useRouter();
     const [isLoading, setIsLoading] = useState(true);
+    const [comments, setComments] = useState([])
+    const user = useSelector(state => state.user);
     useEffect(() => {
         if (router.query.slug) {
             // Get post when slug ready
@@ -27,11 +57,30 @@ export default function PostDetail ({}) {
             })
         }
     }, [router.query.slug]); // Chạy khi slug thay đổi
+    useEffect(() => {
+        if (post.id) {
+            getCommentsForPost(post.id).then(comments => {
+                setComments(comments);
+            })
+        }
+    }, [post]);
 
     const [isHydrated, setIsHydrated] = useState(false);
     useEffect(() => {
         setIsHydrated(true); // Đặt `isHydrated` thành true sau khi component render trên client
     }, []);
+
+    const submitComment = () => {
+        // Build comment
+        let comment = {
+            content: values.comment,
+            postId: post.id,
+            userId: user.id,
+        }
+        createComment(comment).then((res) => {
+
+        })
+    }
 
     if (!isHydrated) {
         return null; // Hoặc có thể trả về một loading spinner
@@ -105,7 +154,7 @@ export default function PostDetail ({}) {
             <Container className="!pt-0">
                 <div className="mx-auto max-w-screen-md ">
                     <div className="flex justify-center">
-                        <CategoryLabel categories={post.categories} />
+                        <CategoryLabel categories={post.categories}/>
                     </div>
 
                     <h1 className="text-brand-primary mb-3 mt-2 text-center text-3xl font-semibold tracking-tight dark:text-white lg:text-4xl lg:leading-snug">
@@ -168,18 +217,108 @@ export default function PostDetail ({}) {
                 <article className="mx-auto max-w-screen-md">
                     {
                         post?.content && (
-                            <div className="prose mx-auto my-3 dark:prose-invert prose-a:text-blue-600" dangerouslySetInnerHTML={{ __html: post.content }}></div>
+                            <div className="prose mx-auto my-3 dark:prose-invert prose-a:text-blue-600"
+                                 dangerouslySetInnerHTML={{__html: post.content}}></div>
                         )
                     }
                     <div className="mb-7 mt-7 flex justify-center">
                         <Link
-                            href="/"
+                            href="/post"
                             className="bg-brand-secondary/20 rounded-full px-5 py-2 text-sm text-blue-600 dark:text-blue-500 ">
                             ← {tTranslation('blog.footer.viewOtherPosts')}
                         </Link>
                     </div>
-                    {post.author && <AuthorCard author={post.author} />}
+                    {post.author && <AuthorCard author={post.author}/>}
                 </article>
+            </Container>
+            <div className="mx-auto max-w-screen-md border-t"></div>
+            <Container>
+                <div className="mx-auto max-w-screen-md space-y-5">
+                    {comments?.map((comment) => (
+                        <div className="flex gap-3">
+                            <Link href={`/author/${comment.fullName}`}>
+                                <img
+                                    src={comment.avatarUrl}
+                                    alt={comment.fullName}
+                                    className="rounded-full object-cover h-10 w-10"
+                                />
+                            </Link>
+                            <div>
+                                <div dangerouslySetInnerHTML={{__html: comment?.content}} className=""></div>
+                                <div className="text-gray-800 dark:text-gray-400 text-sm italic">
+                                    {formatDatePattern(comment?.created, "MMMM dd, yyyy HH:mm:ss")}
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </Container>
+            <Container>
+                {user? (
+                    <>
+                        <div className="mx-auto max-w-screen-md">
+                            {/*<input
+                            type="checkbox"
+                            id=""
+                            value={values.name}
+                            {...register('name', 'input', initDataFrom.rules.name)}
+                            className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
+                                errors.name
+                                    ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
+                                    : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
+                            }`}*/}
+
+                            <div className="mb-3 custom-quill-editor">
+                                <ReactQuill
+                                    placeholder="Share your thoughts..."
+                                    id="comment"
+                                    value={values.comment}
+                                    onChange={(value) => {
+                                        // Gọi onChange từ register
+                                        register('comment', 'input-react-quill', {
+                                            required: true,
+                                            minLength: 10,
+                                            maxLength: 2000
+                                        }).onChange({target: {value}});
+                                    }}
+                                    onFocus={() => register('comment', 'input-react-quill', {
+                                        required: true,
+                                        minLength: 10,
+                                        maxLength: 255
+                                    }).onFocus()} // Gọi onFocus
+                                    onBlur={() => register('comment', 'input-react-quill', {
+                                        required: true,
+                                        minLength: 10, maxLength: 255
+                                    }).onBlur()}   // Gọi onBlur
+                                    className={`border-2  ${
+                                        errors.comment ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0' :
+                                            'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
+                                    }`}
+                                />
+                                {errors.comment && (
+                                    <div className="mt-1 text-red-600">
+                                        <small>{errors.comment}</small>
+                                    </div>
+                                )}
+                            </div>
+                            <button
+                                onClick={submitComment}
+                                disabled={!isValid()}
+                                className={`cursor-pointer w-28 p-2 font-semibold text-white transition-colors bg-gray-900 rounded-md hover:bg-gray-800 focus:outline-none focus:ring-offset-2 focus:ring focus:ring-gray-200  dark:bg-white dark:text-black 
+                ${!isValid() ? 'opacity-50 cursor-not-allowed' : ''}`}>
+                                Submit
+                            </button>
+                        </div>
+                    </>
+                ) : (
+                    <>
+                        <div className="mx-auto max-w-screen-md">
+                            <Link href={`/login`} className="text-blue-600 underline hover:text-blue-800">
+                                Sign in to let us know what you think!
+                            </Link>
+                        </div>
+                    </>
+                )}
             </Container>
         </>
     )

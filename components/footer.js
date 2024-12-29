@@ -4,8 +4,13 @@ import VercelLogo from "../public/img/vercel.svg";
 import Container from "./container";
 import {useTheme} from "next-themes";
 import {useEffect, useState} from "react";
+import cx from "clsx";
+import {Menu} from "@headlessui/react";
+import {useTranslation} from "react-i18next";
+import Link from "next/link";
 
 export default function Footer(props) {
+    const { t: tTranslation, i18n } = useTranslation();
     const { theme, setTheme } = useTheme();
     const [mounted, setMounted] = useState(false);
 
@@ -17,15 +22,45 @@ export default function Footer(props) {
     if (!mounted) return null;
   return (
       <Container className="flex justify-between items-center mt-10 border-t border-gray-100 dark:border-gray-800">
-          <div className="flex space-x-3 flex-1 justify-start">
+          <div className="flex space-x-3 flex-1 justify-start items-center">
               <i className="bi bi-github text-xl lg:text-2xl cursor-pointer transform transition duration-300 hover:scale-125"></i>
               <i className="bi bi-youtube text-xl lg:text-2xl cursor-pointer transform transition duration-300 hover:scale-125"></i>
-              <i className="bi bi-discord text-xl lg:text-2xl cursor-pointer transform transition duration-300 hover:scale-125"></i>
+              <Link href="https://discord.gg/gDURTXUW84" target="_blank" className="bi bi-discord text-xl lg:text-2xl cursor-pointer transform transition duration-300 hover:scale-125"></Link>
           </div>
-          <div className="text-center text-base lg:text-xl font-bold jacques-francois-shadow-regular-font flex-1">
+          <div className="text-center items-center text-base lg:text-xl font-bold jacques-francois-shadow-regular-font flex-1">
               AOE DE DM
           </div>
-          <div className="flex flex-1 justify-end text-right">
+          <div className="flex flex-1 justify-end text-right items-center">
+              <div>
+                  {i18n.language === 'en' ? (
+                      <button
+                          className={cx(
+                              "flex justify-items-start items-center px-5 py-2 text-base lg:space-x-1 text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300",
+                          )}
+                          onClick={(e) => {
+                              const newLang = i18n.language === 'en' ? 'vi' : 'en';
+                              i18n.changeLanguage(newLang);
+                          }}
+                      >
+                          <Image src="/images/flags/uk.svg" alt="UK Flag" width={24} height={24} />
+                          <div>EN</div>
+                      </button>
+                  ) : (
+                      // Nếu ngôn ngữ hiện tại là tiếng Việt
+                      <button
+                          className={cx(
+                              "flex items-center space-x-1 px-5 py-2 text-base lg:space-x-1 text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300",
+                          )}
+                          onClick={(e) => {
+                              const newLang = i18n.language === 'en' ? 'vi' : 'en';
+                              i18n.changeLanguage(newLang);
+                          }}
+                      >
+                          <Image src="/images/flags/vn.svg" alt="VN Flag" width={24} height={24} />
+                          <div>VI</div>
+                      </button>
+                  )}
+              </div>
               {/* Nếu theme là light thì hiển thị mặt trời, ngược lại hiển thị mặt trăng */}
               <div>
                   {theme === 'light' ? (

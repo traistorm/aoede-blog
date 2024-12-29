@@ -2,7 +2,7 @@ import axios from "axios";
 import Cookies from "js-cookie";
 import axiosInstance from "./axiosInstance";
 
-export const getPosts = async (page, size) => {
+export const getPosts = async (page, size, titleSearch, categoryIds) => {
     const host = process.env.NEXT_PUBLIC_API_HOST;
     /*if (Cookies.get("token") !== undefined) {
         let headers = {
@@ -21,9 +21,17 @@ export const getPosts = async (page, size) => {
         },
         params: {},
     };
-    return axios.get(
-        host + "/api/post/get-post?page=" + page + "&size=" + size, headers
-    );
+    if (!categoryIds) {
+        categoryIds = [];
+    }
+    const params = new URLSearchParams();
+
+    params.append('page', page || 0);
+    if (size) params.append('size', size);
+    if (titleSearch) params.append('title', titleSearch);
+    if (categoryIds && categoryIds.length > 0) params.append('categoryIds', categoryIds.join(','));
+
+    return axios.get(`${host}/api/post/get-post?${params.toString()}`, headers);
 };
 
 export const getPostByTitle = async (title) => {
@@ -45,7 +53,6 @@ export const getCategoryCombobox = async () => {
         return response.data;
     } catch (error) {
         console.error('Error fetching data:', error);
-        throw error;
     }
 };
 
@@ -56,6 +63,5 @@ export const createPost = async (post) => {
         return response.data;
     } catch (error) {
         console.error('Error create post:', error);
-        throw error;
     }
 };

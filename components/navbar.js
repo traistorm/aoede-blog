@@ -49,7 +49,6 @@ export default function Navbar({}) {
       children: [
         { title: user?.fullName, path: `/author/${user?.id}` },
         ...(user?.isAdmin ? [{ title: tTranslation('blog.navbar.createPost'), path: `/create-post` }] : []),
-        { title: "switchLanguage", path: '' },
         { title: tTranslation('blog.navbar.logout'), path: "/" },
       ],
     }
@@ -196,7 +195,7 @@ export default function Navbar({}) {
                           }`}
                           target={item.external ? "_blank" : ""}
                           rel={item.external ? "noopener" : ""}>
-                          <span> {item.label}</span>
+                          <span className="whitespace-nowrap"> {item.label}</span>
                           {item.badge && (
                             <span className="ml-2 rounded bg-blue-100 px-2 py-0.5 text-xs font-semibold text-blue-600 dark:bg-cyan-200 dark:text-blue-800 ">
                               {item.badge}
