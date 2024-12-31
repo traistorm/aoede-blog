@@ -13,13 +13,13 @@ export default function CategoryLabel({categories, nomargin = false}) {
     <div className="flex gap-3">
       {categoriesShow?.length &&
           categoriesShow.slice(0).map((category, index) => (
-          <Link
+          <div
             href={`/category/`}
             key={index}>
             <Label nomargin={nomargin} color={category.color}>
               {category.name}
             </Label>
-          </Link>
+          </div>
         ))}
     </div>
   );

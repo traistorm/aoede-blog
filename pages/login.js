@@ -13,6 +13,7 @@ const cx = classNames.bind(styles)
 
 export default function Login({setAlertDataFunction, handleErrorFunction}) {
     //const { user, loading } = useUser();
+    const { t: tTranslation } = useTranslation();
     const router = useRouter();
     const dispatch = useDispatch();
     const user = useSelector(state => state.user);
@@ -22,13 +23,136 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
     const [password, setPassword] = useState("");
 
     const onChangeUsername = (e) => {
-        setUsername(e.target.value);
+        let value = e.target.value;
+        setUsername(value);
+        if (errorsLogin !== "") {
+            if (value !== "") {
+                setErrorsLogin("");
+            }
+        }
+
+        if (justSignUpSuccess) {
+            setJustSignUpSuccess(false);
+        }
     }
     const onChangePassword = (e) => {
-        setPassword(e.target.value);
+        let value = e.target.value;
+        setPassword(value);
+        if (errorsLogin !== "") {
+            if (value !== "") {
+                setErrorsLogin("");
+            }
+        }
+
+        if (justSignUpSuccess) {
+            setJustSignUpSuccess(false);
+        }
     }
 
-    //
+    // Sign up
+    const [usernameSignUp, setUsernameSignUp] = useState("");
+    const [passwordSignUp, setPasswordSignUp] = useState("");
+    const [passwordReSignUp, setPasswordReSignUp] = useState("");
+    const [isMatchPassword, setIsMatchPassword] = useState(true);
+    const [errorsSignUp, setErrorsSignUp] = useState("");
+    const [errorsLogin, setErrorsLogin] = useState("");
+    const [justSignUpSuccess, setJustSignUpSuccess] = useState(false);
+
+    const onChangeUsernameSignUp = (e) => {
+        let newUsernameSignUp = e.target.value.trim();
+        setUsernameSignUp(newUsernameSignUp);
+        if (newUsernameSignUp.length < 5) {
+            setErrorsSignUp(tTranslation("SignUp.UsernameMin5Characters"));
+        } else {
+            setErrorsSignUp("");
+        }
+    }
+    const onChangePasswordSignUp = (e) => {
+        let newPasswordSignUp = e.target.value;
+        setPasswordSignUp(newPasswordSignUp);
+        let errorValue = "";
+
+        // Check password match
+        if (newPasswordSignUp === undefined || newPasswordSignUp === "") {
+            errorValue = "";
+        } else {
+            if (newPasswordSignUp !== passwordReSignUp) {
+                errorValue = tTranslation(`SignUp.PasswordNotMatch`);
+            } else {
+                errorValue = "";
+            }
+        }
+
+        // Check regex for password strength
+        const passwordRegex = /^(?=.*[A-Z])(?=.*[!@#$%^&*])(?=.{8,})/;
+        if (errorValue === "") {
+            if (!passwordRegex.test(newPasswordSignUp)) {
+                errorValue = tTranslation(`SignUp.PasswordWeak`); // Thêm thông báo phù hợp
+            }
+        }
+
+        setErrorsSignUp(errorValue);
+    }
+    const onChangePasswordReSignUp = (e) => {
+        let newPasswordReSignUp = e.target.value;
+        setPasswordReSignUp(newPasswordReSignUp);
+        let errorValue = "";
+
+        // Check password match
+        if (passwordSignUp === undefined || passwordSignUp === "") {
+            errorValue = "";
+        } else {
+            if (passwordSignUp !== newPasswordReSignUp) {
+                errorValue = tTranslation(`SignUp.PasswordNotMatch`);
+            } else {
+                errorValue = "";
+            }
+        }
+
+        setErrorsSignUp(errorValue);
+    };
+
+    const validateLoginInfo = () => {
+        if (username === undefined || username === "") {
+            setErrorsLogin(tTranslation("Login.MissingLoginInfo"));
+            return false;
+        }
+
+        if (password === undefined || password === "") {
+            setErrorsLogin(tTranslation("Login.MissingLoginInfo"));
+            return false;
+        }
+    }
+
+    const validateSignUpInfo = () => {
+        // Validate username
+        if (usernameSignUp === undefined || usernameSignUp === "") {
+            setErrorsSignUp(tTranslation("SignUp.MissingSignUpInfo"));
+            return false;
+        } else if (usernameSignUp.length < 5) {
+            setErrorsSignUp(tTranslation("SignUp.UsernameMin5Characters"));
+            return false;
+        }
+
+        // Check password match
+        if (passwordSignUp === undefined || passwordSignUp === "") {
+            setErrorsSignUp(tTranslation("SignUp.MissingSignUpInfo"));
+        } else {
+            if (passwordSignUp !== passwordReSignUp) {
+                setErrorsSignUp(tTranslation(`SignUp.PasswordNotMatch`));
+                return false;
+            }
+        }
+
+        // Check regex for password strength
+        const passwordRegex = /^(?=.*[A-Z])(?=.*[!@#$%^&*])(?=.{8,})/;
+        if (!passwordRegex.test(passwordSignUp)) {
+            setErrorsSignUp(tTranslation(`SignUp.PasswordWeak`)); // Thêm thông báo phù hợp
+            return false;
+        }
+        setErrorsSignUp("");
+        return true;
+    }
 
     const [isLoginPanel, setIsLoginPanel] = useState(true);
 
@@ -53,6 +177,9 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
     }, []);
 
     const onLogin = () => {
+        if (!validateLoginInfo()) {
+            return;
+        }
         login(username, password).then((res) => {
             // Save token
             dispatch(setUser(res.data));
@@ -64,14 +191,41 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
     }
 
     const onSignUp = () => {
-        signUp(username, password).then((res) => {
-
+        if (!validateSignUpInfo()) {
+            return;
+        }
+        signUp(usernameSignUp, passwordSignUp).then((res) => {
+            setAlertDataFunction("success", tTranslation("SignUp.signUpSuccess"));
+            setIsLoginPanel(true);
+            clearSignUpForm();
         }, (err) => {
             handleErrorFunction(err.response.data)
         })
     }
+
+    const clearSignUpForm = () => {
+        setUsernameSignUp("");
+        setPasswordSignUp("");
+        setPasswordReSignUp("");
+        setErrorsSignUp("");
+    }
+
+    const [isHydrated, setIsHydrated] = useState(false);
+    useEffect(() => {
+        setIsHydrated(true); // Đặt `isHydrated` thành true sau khi component render trên client
+    }, []);
+
+    if (!isHydrated) {
+        return null; // Hoặc có thể trả về một loading spinner
+    }
     return (
         <>
+            {/*<div>
+                <div className="loading-container">
+                    <div className="loading-icon"></div>
+                    <p>Loading Your App...</p>
+                </div>
+            </div>*/}
             <section className={cx("bg-gray-100 min-h-screen flex box-border justify-center items-center", "bg-login")}>
                 <div className="m-5 bg-gray-200 rounded-2xl flex max-w-3xl p-5 items-center">
                     {
@@ -127,8 +281,20 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
                                             />
                                         </svg>
                                     </div>
-                                    <button onClick={onLogin} className="bg-[#002D74] text-white py-2 rounded-xl hover:scale-105 duration-300 hover:bg-[#206ab1] font-medium" type="submit">Login</button>
+                                    <button
+                                        onClick={onLogin}
+                                        className={`bg-[#002D74] text-white py-2 rounded-xl  
+                                        ${errorsLogin !== "" ? 'bg-gray-400 ' : 'hover:scale-105 duration-300 hover:bg-[#206ab1] font-medium'}`}
+                                        type="submit">
+                                        Login
+                                    </button>
                                 </div>
+                                {errorsLogin !== "" && (
+                                    <div className="text-red-600 italic mt-2">{errorsLogin}</div>
+                                )}
+                                {justSignUpSuccess && (
+                                    <div className="text-green-500 italic mt-2">{tTranslation("SignUp.JustSignUpSuccess")}</div>
+                                )}
                                 {/*<div className="mt-6 items-center text-gray-100">
                             <hr className="border-gray-300" />
                             <p className="text-center text-sm">OR</p>
@@ -148,20 +314,27 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
 
                                 <div className="mt-4 text-sm flex justify-between items-center container-mr">
                                     <p className="mr-3 md:mr-0">If you don't have an account...</p>
-                                    <button onClick={() => {setIsLoginPanel(false)}} className="hover:border register text-white bg-[#002D74] hover:border-gray-400 rounded-xl py-2 px-5 hover:scale-110 hover:bg-[#002c7424] font-semibold duration-300">Register</button>
+                                    <button
+                                        onClick={() => {setIsLoginPanel(false)}}
+                                        className="hover:border register text-white bg-[#002D74] hover:border-gray-400 rounded-xl py-2 px-5 hover:scale-110 hover:bg-[#002c7424] font-semibold duration-300">Register</button>
                                 </div>
                             </div>
                         ) : (
                             <div className="md:w-1/2 px-8">
                                 <h2 className="font-bold text-3xl text-[#002D74]">Sign up</h2>
-                                <p className="text-sm mt-4 text-[#002D74]">Sign up for an account here to post, comment
-                                    and more.</p>
+                                <p className="text-sm mt-4 text-[#002D74]">Sign up for an account here to post, comment and more.</p>
 
                                 <div className="flex flex-col gap-4">
-                                    <input className="p-2 mt-8 rounded-xl border" type="text" name="username"
-                                           placeholder="Username"/>
+                                    <input
+                                        value={usernameSignUp}
+                                        onChange={onChangeUsernameSignUp}
+                                        className="p-2 mt-8 rounded-xl border"
+                                        type="text" name="username"
+                                        placeholder="Username"/>
                                     <div className="relative">
                                         <input
+                                            value={passwordSignUp}
+                                            onChange={onChangePasswordSignUp}
                                             className="p-2 rounded-xl border w-full"
                                             type={showPasswordSignUp ? 'text' : 'password'}
                                             name="password"
@@ -205,6 +378,8 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
                                     </div>
                                     <div className="relative">
                                         <input
+                                            value={passwordReSignUp}
+                                            onChange={onChangePasswordReSignUp}
                                             className="p-2 rounded-xl border w-full"
                                             type={showPasswordReEnterSignUp ? 'text' : 'password'}
                                             name="password"
@@ -246,10 +421,14 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
                                             />
                                         </svg>
                                     </div>
-                                    <div className="text-red-600">{t(`SignUp.PasswordNotMatch`)}</div>
+                                    {errorsSignUp !== "" && (
+                                        <div className="text-red-600">{errorsSignUp}</div>
+                                    )}
                                     <button
+                                        disabled={errorsSignUp !== ""}
                                         onClick={onSignUp}
-                                        className="bg-[#002D74] text-white py-2 rounded-xl hover:scale-105 duration-300 hover:bg-[#206ab1] font-medium"
+                                        className={`bg-[#002D74] text-white py-2 rounded-xl  
+                                        ${errorsSignUp !== "" ? 'bg-gray-400 ' : 'hover:scale-105 duration-300 hover:bg-[#206ab1] font-medium'}`}
                                         type="submit">Sign up
                                     </button>
                                 </div>

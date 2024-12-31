@@ -39,6 +39,7 @@ const initDataFrom = {
 
 export default function CreatePost({setAlertDataFunction, handleErrorFunction}) {
     const { t, i18n } = useTranslation('translation');
+    const [creatingNewPost, setCreatingNewPost] = useState(false);
     const router = useRouter();
     const [categoryOptions, setCategoryOptions] = useState([])
     const [selectedCategories, setSelectedCategories] = useState([]);
@@ -73,10 +74,12 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
             thumbnailImageUrl: values.thumbnailImageUrl
         }
         toggleApiCall(true);
+        setCreatingNewPost(true);
         createPost(postData).then((res) => {
             setAlertDataFunction("createSuccess", "Post created successfully");
             router.push("/post/" + res.title.replace(/\s+/g, '-').toLowerCase())
             toggleApiCall(false);
+            setCreatingNewPost(true);
         }, (err) => {
             handleErrorFunction(err);
             toggleApiCall(false);
@@ -143,7 +146,7 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
                         setSelectedOptions={setSelectedCategories}
                         errors={errors}
                         options={categoryOptions}
-                        placeholder={"Select a post category"}
+                        placeholder={"Select a article category"}
                         onChange={(selectedOptions) => {
                             const event = {
                                 target: { name: 'categories', value: selectedOptions || [] },
@@ -257,9 +260,9 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
                 </div>
                 <button
                     onClick={createNewPost}
-                    disabled={!isValid()}
+                    disabled={!isValid() || creatingNewPost}
                     className={`py-4 font-semibold text-white transition-colors rounded-md pl-5 pr-5 pt-2 pb-2 
-                    ${!isValid() ? 'bg-gray-400 ' : 'bg-gray-900 hover:bg-gray-800'} 
+                    ${!isValid() || creatingNewPost ? 'bg-gray-400 ' : 'bg-gray-900 hover:bg-gray-800'} 
                     focus:outline-none focus:ring-offset-2 focus:ring focus:ring-gray-200 
                     dark:text-black ${!isValid() ? 'dark:bg-gray-600' : 'dark:bg-white '}`}>
                     Post

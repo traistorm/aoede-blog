@@ -15,6 +15,8 @@ import {createComment, getCommentsForPost} from "../../api/comment.api";
 import 'react-quill/dist/quill.snow.css';
 import dynamic from "next/dynamic";
 import {useSelector} from "react-redux";
+import Head from "next/head";
+import { Tooltip } from 'react-tooltip'
 
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
@@ -31,24 +33,30 @@ const initDataFrom = {
 };
 
 export default function PostDetail ({}) {
+    const domain = process.env.NEXT_PUBLIC_DOMAIN;
     const {
         values,
         errors,
+        setErrors,
         register,
         handleSubmit,
         isValid,
-        setValues
+        setValues,
+        reloadForm
     } = useFormValidate(initDataFrom);
 
     const { t: tTranslation } = useTranslation();
     const [post, setPost] = useState({})
     const router = useRouter();
     const [isLoading, setIsLoading] = useState(true);
+    const [submittingComment, setSubmittingComment] = useState(false);
     const [comments, setComments] = useState([])
     const user = useSelector(state => state.user);
+    const [tooltipShareText, setTooltipShareText] = useState("Share this article");
+    const [tooltipReportText, setTooltipReportText] = useState("Report this article");
     useEffect(() => {
         if (router.query.slug) {
-            // Get post when slug ready
+            // Get article when slug ready
             getPostByTitle(router.query.slug).then((res) => {
                 setIsLoading(false);
                 setPost(res.data);
@@ -75,11 +83,28 @@ export default function PostDetail ({}) {
         let comment = {
             content: values.comment,
             postId: post.id,
-            userId: user.id,
+            userId: user.id
         }
+        setSubmittingComment(true);
         createComment(comment).then((res) => {
-
+            setSubmittingComment(false);
+            setComments(prevComments  => [...prevComments, res]);
+            reloadForm();
         })
+    }
+
+    const copyLinkThisPost = () => {
+        let postUrl = `${domain}/post/${router.query.slug}`
+        navigator.clipboard.writeText(postUrl).then(() => {
+            setTooltipShareText("Copied!");
+            setTimeout(() => {
+                setTooltipShareText("Share this article");
+            }, 2000);
+        });
+    }
+
+    const reportThisArticle = () => {
+
     }
 
     if (!isHydrated) {
@@ -88,8 +113,26 @@ export default function PostDetail ({}) {
     if (isLoading) {
         return (
             <>
+                <Head>
+                    <title>{post.title} - Age of Empires Blog</title>
+                    <meta name="description"
+                          content="Discover top-notch strategies, advanced skills, and tips to dominate Age of Empires (AoE). Build your empire and become a pro today!"/>
+                    <meta property="og:title" content="Age of Empires Blog - Strategies & Skills to Dominate AoE"/>
+                    <meta property="og:description"
+                          content="Comprehensive guides on Age of Empires (AoE) strategies, tips, and expert advice to enhance your gameplay and build the ultimate empire."/>
+                    <meta property="og:image" content="/images/bg-home.jpg.jpg"/>
+                    <meta property="og:url" content={`${domain}/article/${post.title}`}/>
+                    <meta property="og:type" content="website"/>
+                    <meta name="twitter:card" content="summary_large_image"/>
+                    <meta name="twitter:title" content="Age of Empires Blog - All About AoE Strategies"/>
+                    <meta name="twitter:description"
+                          content="Get expert tips and strategies to master Age of Empires (AoE) and dominate your opponents with ease."/>
+                    <meta name="twitter:image" content="/images/bg-home.jpg.jpg"/>
+                    <link rel="canonical" href={`${domain}/article/${post.title}`}/>
+                    <link rel="icon" href="/aoe-icon.ico"/>
+                </Head>
                 <Container className="!pt-0">
-                    <div className="mx-auto max-w-screen-md">
+                <div className="mx-auto max-w-screen-md">
                         {/* Skeleton cho Category Label */}
                         <div className="flex justify-center mb-2">
                             <div className="h-4 w-32 bg-gray-300 dark:bg-gray-700 rounded animate-pulse"></div>
@@ -151,8 +194,26 @@ export default function PostDetail ({}) {
     }
     return (
         <>
+            <Head>
+                <title>{post.title} - Age of Empires Blog</title>
+                <meta name="description"
+                      content="Discover top-notch strategies, advanced skills, and tips to dominate Age of Empires (AoE). Build your empire and become a pro today!"/>
+                <meta property="og:title" content="Age of Empires Blog - Strategies & Skills to Dominate AoE"/>
+                <meta property="og:description"
+                      content="Comprehensive guides on Age of Empires (AoE) strategies, tips, and expert advice to enhance your gameplay and build the ultimate empire."/>
+                <meta property="og:image" content="/images/bg-home.jpg.jpg"/>
+                <meta property="og:url" content="https://traistorm.io.vn"/>
+                <meta property="og:type" content="website"/>
+                <meta name="twitter:card" content="summary_large_image"/>
+                <meta name="twitter:title" content="Age of Empires Blog - All About AoE Strategies"/>
+                <meta name="twitter:description"
+                      content="Get expert tips and strategies to master Age of Empires (AoE) and dominate your opponents with ease."/>
+                <meta name="twitter:image" content="/images/bg-home.jpg.jpg"/>
+                <link rel="canonical" href="https://traistorm.io.vn"/>
+                <link rel="icon" href="/aoe-icon.ico"/>
+            </Head>
             <Container className="!pt-0">
-                <div className="mx-auto max-w-screen-md ">
+            <div className="mx-auto max-w-screen-md ">
                     <div className="flex justify-center">
                         <CategoryLabel categories={post.categories}/>
                     </div>
@@ -221,9 +282,28 @@ export default function PostDetail ({}) {
                                  dangerouslySetInnerHTML={{__html: post.content}}></div>
                         )
                     }
+                    <div className="prose mx-auto my-3 dark:prose-invert prose-a:text-blue-600 space-x-3">
+                        <i
+                            id={"share-icon"}
+                            onClick={copyLinkThisPost}
+                            className="bi bi-share cursor-pointer text-gray-600 hover:text-blue-500 transition-colors duration-300"
+                        ></i>
+                        <i
+                            id={"report-icon"}
+                            onClick={reportThisArticle}
+                            className="bi bi-flag cursor-pointer text-gray-600 hover:text-blue-500 transition-colors duration-300"
+                        ></i>
+                        <Tooltip anchorSelect="#share-icon" place="top">
+                            {tooltipShareText}
+                        </Tooltip>
+                        <Tooltip anchorSelect="#report-icon" place="top">
+                            {tooltipReportText}
+                        </Tooltip>
+                    </div>
+
                     <div className="mb-7 mt-7 flex justify-center">
                         <Link
-                            href="/post"
+                            href="/pages/article"
                             className="bg-brand-secondary/20 rounded-full px-5 py-2 text-sm text-blue-600 dark:text-blue-500 ">
                             ← {tTranslation('blog.footer.viewOtherPosts')}
                         </Link>
@@ -234,27 +314,38 @@ export default function PostDetail ({}) {
             <div className="mx-auto max-w-screen-md border-t"></div>
             <Container>
                 <div className="mx-auto max-w-screen-md space-y-5">
-                    {comments?.map((comment) => (
-                        <div className="flex gap-3">
-                            <Link href={`/author/${comment.fullName}`}>
-                                <img
-                                    src={comment.avatarUrl}
-                                    alt={comment.fullName}
-                                    className="rounded-full object-cover h-10 w-10"
-                                />
-                            </Link>
-                            <div>
-                                <div dangerouslySetInnerHTML={{__html: comment?.content}} className=""></div>
-                                <div className="text-gray-800 dark:text-gray-400 text-sm italic">
-                                    {formatDatePattern(comment?.created, "MMMM dd, yyyy HH:mm:ss")}
+                    {comments?.length > 0 ? (
+                        comments.map((comment) => (
+                            <div className="flex gap-3" key={comment.id}>
+                                <Link href={`/author/${comment.fullName}`}>
+                                    <img
+                                        src={comment.avatarUrl}
+                                        alt={comment.fullName}
+                                        className="rounded-full object-cover h-10 w-10"
+                                    />
+                                </Link>
+                                <div>
+                                    <div className="flex items-center gap-3">
+                                        <div>
+                                            <div>{comment.fullName}</div>
+                                        </div>
+                                        <div className="text-gray-800 dark:text-gray-400 text-sm italic">
+                                            {formatDatePattern(comment?.created, "MMMM dd, yyyy HH:mm:ss")}
+                                        </div>
+                                    </div>
+                                    <div dangerouslySetInnerHTML={{__html: comment?.content}} className=""></div>
                                 </div>
                             </div>
+                        ))
+                    ) : (
+                        <div className="text-gray-500 dark:text-gray-400 italic">
+                            No comments available yet.
                         </div>
-                    ))}
+                    )}
                 </div>
             </Container>
             <Container>
-                {user? (
+                {user ? (
                     <>
                         <div className="mx-auto max-w-screen-md">
                             {/*<input
@@ -269,7 +360,7 @@ export default function PostDetail ({}) {
                             }`}*/}
 
                             <div className="mb-3 custom-quill-editor">
-                                <ReactQuill
+                            <ReactQuill
                                     placeholder="Share your thoughts..."
                                     id="comment"
                                     value={values.comment}
@@ -303,9 +394,9 @@ export default function PostDetail ({}) {
                             </div>
                             <button
                                 onClick={submitComment}
-                                disabled={!isValid()}
+                                disabled={!isValid() || submittingComment}
                                 className={`cursor-pointer w-28 p-2 font-semibold text-white transition-colors bg-gray-900 rounded-md hover:bg-gray-800 focus:outline-none focus:ring-offset-2 focus:ring focus:ring-gray-200  dark:bg-white dark:text-black 
-                ${!isValid() ? 'opacity-50 cursor-not-allowed' : ''}`}>
+                ${!isValid() || submittingComment ? 'opacity-50 cursor-not-allowed' : ''}`}>
                                 Submit
                             </button>
                         </div>

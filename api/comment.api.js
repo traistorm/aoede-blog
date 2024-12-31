@@ -14,6 +14,6 @@ export const createComment = async (comment) => {
         const response = await axiosInstance.post('/api/comment', comment);
         return response.data;
     } catch (error) {
-        console.error('Error create post:', error);
+        console.error('Error create article:', error);
     }
 };

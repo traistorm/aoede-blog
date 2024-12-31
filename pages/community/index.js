@@ -5,7 +5,7 @@ import Head from "next/head";
 import DefaultLayout from "../../layout/defaultlayout/default.layout";
 const cx = classNames.bind(styles)
 export default function Community () {
-    // Detail post
+    // Detail article
     return (
         <>
             <Head>

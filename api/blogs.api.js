@@ -12,7 +12,7 @@ export const getPosts = async (page, size, titleSearch, categoryIds) => {
             params: {},
         };
         return axios.get(
-            host + "/api/post/get-post?type=" + type + "&page=" + page, headers
+            host + "/api/article/get-article?type=" + type + "&page=" + page, headers
         );
     }*/
     let headers = {
@@ -62,6 +62,6 @@ export const createPost = async (post) => {
         const response = await axiosInstance.post('/api/post', post);
         return response.data;
     } catch (error) {
-        console.error('Error create post:', error);
+        console.error('Error create article:', error);
     }
 };

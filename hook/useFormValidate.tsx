@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import {useEffect, useState} from 'react';
 import {useTranslation} from "react-i18next";
 
 type InputType = 'input' | 'input-react-quill' | 'react-select' | 'dropdown' | 'image';
@@ -19,6 +19,7 @@ const useFormValidate = (initialData) => {
     const [errors, setErrors] = useState({});
     const [rulesData, setRulesData] = useState(initialData.rules);
     const [isFirstFocus, setIsFirstFocus] = useState({});
+    const [isReloading, setIsReloading] = useState(false);
     //console.log(t('form.requiredField'))
     const validate = (name, value, rules) => {
         const newErrors = { ...errors };
@@ -58,6 +59,14 @@ const useFormValidate = (initialData) => {
 
     };
 
+    useEffect(() => {
+        if (isReloading) {
+            // Khi trạng thái reload form đang là true, bạn có thể đảm bảo không validate
+            setErrors({}); // Xóa lỗi trước khi reload
+            setIsReloading(false);
+        }
+    }, [isReloading]);
+
     const register = (name, type: InputType, rules: Rule) => ({
         name,
         value: values[name] || '',
@@ -82,14 +91,21 @@ const useFormValidate = (initialData) => {
             if (isFirstFocus[name] || type === 'image') {
                 validate(name, value, rules);
             }
-        },
-        onFocus: () => {
+
             if (!isFirstFocus[name]) {
                 setIsFirstFocus((prev) => ({ ...prev, [name]: true }));
                 if (types[name] === "dropdown") {
                     validate(name, values[name], rules);
                 }
             }
+        },
+        onFocus: () => {
+            /*if (!isFirstFocus[name]) {
+                setIsFirstFocus((prev) => ({ ...prev, [name]: true }));
+                if (types[name] === "dropdown") {
+                    validate(name, values[name], rules);
+                }
+            }*/
         },
         onBlur: () => {
             if (isFirstFocus[name]) {
@@ -141,13 +157,23 @@ const useFormValidate = (initialData) => {
         return true;
     };
 
+    const reloadForm = () => {
+        setValues({})
+        setIsFirstFocus({});
+        setErrors({})
+        setIsReloading(true);  // Đánh dấu form đang bị reset
+        // setIsReloading(false); // Đặt lại isReloading thành false sau khi xong
+    }
+
     return {
         values,
         errors,
+        setErrors,
         register,
         handleSubmit,
         isValid,
-        setValues
+        setValues,
+        reloadForm
     };
 };
 

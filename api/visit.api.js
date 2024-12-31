@@ -6,6 +6,6 @@ export const countVisit = async (token) => {
         const response = await axiosInstance.post('/api/visit/count-visit', {});
         return response.data;
     } catch (error) {
-        console.error('Error create post:', error);
+        console.error('Error create article:', error);
     }
 };

@@ -1,6 +1,14 @@
 {
   "SignUp": {
-    "PasswordNotMatch": "Mật khẩu không khớp"
+    "PasswordNotMatch": "Mật khẩu không khớp",
+    "signUpSuccess": "Đăng ký tài khoản thành công",
+    "PasswordWeak": "Oops! Mật khẩu chưa đủ tốt",
+    "UsernameMin5Characters": "Tên đăng nhập tối thiểu 5 ký tự",
+    "MissingSignUpInfo": "Chưa nhập đầy đủ thông tin đăng ký",
+    "JustSignUpSuccess": "Hãy đăng nhập để trải nghiệm"
+  },
+  "Login": {
+    "MissingLoginInfo": "Thiếu thông tin đăng nhập"
   },
   "form": {
     "requiredField": "Trường này là bắt buộc",
@@ -9,7 +17,7 @@
   "blog": {
     "navbar": {
       "home": "Trang chủ",
-      "post": "Bài viết",
+      "article": "Bài viết",
       "contact": "Liên hệ",
       "login": "Đăng nhập",
       "createPost": "Tạo bài viết",

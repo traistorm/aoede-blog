@@ -5,6 +5,7 @@ import {PhotoIcon} from "@heroicons/react/24/outline";
 import CategoryLabel from "./category";
 import {formatDatePattern} from "../utils/dateUtils";
 import {useEffect, useState} from "react";
+import images from "../public/images";
 
 export default function PostList({post, aspect, minimal, pathPrefix, preloadImage, fontSize, fontWeight, isLoading}) {
     const [authorShow, setAuthorShow] = useState({});
@@ -28,7 +29,7 @@ export default function PostList({post, aspect, minimal, pathPrefix, preloadImag
                                     ? "aspect-[5/4]"
                                     : "aspect-square"
                         )}
-                        href={`/post/${post.titleUrl}`}
+                        href={`/article/${post.titleUrl}`}
                     >
                         {post.thumbnailImageUrl ? (
                             <Image
@@ -65,7 +66,7 @@ export default function PostList({post, aspect, minimal, pathPrefix, preloadImag
                                     : "font-semibold leading-snug tracking-tight",
                                 "mt-2    dark:text-white"
                             )}>
-                            <Link href={`/post/${post.titleUrl}`}>
+                            <Link href={`/article/${post.titleUrl}`}>
                                 <span className="bg-gradient-to-r from-green-200 to-green-100 bg-[length:0px_10px] bg-left-bottom bg-no-repeat
                                 transition-[background-size] duration-500 hover:bg-[length:100%_3px] group-hover:bg-[length:100%_10px]
                                 dark:from-purple-800 dark:to-purple-900">
@@ -78,7 +79,7 @@ export default function PostList({post, aspect, minimal, pathPrefix, preloadImag
                             {post.excerpt && (
                                 <p className="mt-2 line-clamp-3 text-sm text-gray-500 dark:text-gray-400">
                                     <Link
-                                        href={`/post/${
+                                        href={`/article/${
                                             pathPrefix ? `${pathPrefix}/` : ""
                                         }${post.slug.current}`}>
                                         {post.excerpt}
@@ -88,11 +89,11 @@ export default function PostList({post, aspect, minimal, pathPrefix, preloadImag
                         </div>
 
                         <div className="mt-3 flex items-center space-x-3 text-gray-500 dark:text-gray-400">
-                            <Link href={`/author/${authorShow?.id}`}>
+                            <Link href={`/author/${authorShow?.username}`}>
                                 <div className="flex items-center gap-3">
                                     <div className="relative h-5 w-5 flex-shrink-0">
                                         <Image
-                                            src={authorShow?.avatarUrl}
+                                            src={authorShow?.avatarUrl || images.notFound}
                                             alt={post?.createdBy}
                                             className="rounded-full object-cover"
                                             fill

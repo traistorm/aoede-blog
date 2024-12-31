@@ -12,8 +12,9 @@ import {countVisit} from "../api/visit.api";
 const cx = classNames.bind(styles)
 
 export default function Home({user}) {
+    const domain = process.env.NEXT_PUBLIC_DOMAIN; // Lấy giá trị từ biến môi trường
     const { t: tTranslation } = useTranslation();
-    const [sizePerPage, setSizePerPage] = useState(10)
+    const [sizePerPage, setSizePerPage] = useState(12)
     const [hasMorePost, setHasMorePost] = useState(true);
     const [postPage, setPostPage] = useState(0)
     const [posts, setPosts] = useState([])
@@ -22,7 +23,7 @@ export default function Home({user}) {
         getPosts(postPage, sizePerPage).then((res) => {
             setPosts(prevState => [...prevState, ...res.data])
             if (res.data.length < 10) {
-                // Load 10 post per Call API
+                // Load 10 article per Call API
                 setHasMorePost(false);
             }
             setIsLoading(false);
@@ -44,9 +45,27 @@ export default function Home({user}) {
     }
     return (
         <>
+            <Head>
+                <title>Age of Empires Blog - Master Strategies & Skills in AoE</title>
+                <meta name="description"
+                      content="Discover top-notch strategies, advanced skills, and tips to dominate Age of Empires (AoE). Build your empire and become a pro today!"/>
+                <meta property="og:title" content="Age of Empires Blog - Strategies & Skills to Dominate AoE"/>
+                <meta property="og:description"
+                      content="Comprehensive guides on Age of Empires (AoE) strategies, tips, and expert advice to enhance your gameplay and build the ultimate empire."/>
+                <meta property="og:image" content="/images/bg-home.jpg.jpg"/>
+                <meta property="og:url" content={`${domain}`}/>
+                <meta property="og:type" content="website"/>
+                <meta name="twitter:card" content="summary_large_image"/>
+                <meta name="twitter:title" content="Age of Empires Blog - All About AoE Strategies"/>
+                <meta name="twitter:description"
+                      content="Get expert tips and strategies to master Age of Empires (AoE) and dominate your opponents with ease."/>
+                <meta name="twitter:image" content="/images/bg-home.jpg.jpg"/>
+                <link rel="canonical" href={`${domain}`}/>
+                <link rel="icon" href="/aoe-icon.ico"/>
+            </Head>
             {isLoading ? (
                 <Container>
-                    <div className="mb-10">
+                <div className="mb-10">
                         <p className="playpen-sans-font text-center text-xl font-semibold tracking-tight dark:text-white lg:text-2xl lg:leading-snug">
                             {tTranslation('blog.description.home.helloHopeYouFindSomethingInteresting')}
                         </p>
@@ -128,14 +147,14 @@ export default function Home({user}) {
                     </div>
                     {/* Second grid for square */}
                     <div className="mt-10 grid gap-10 md:grid-cols-2 lg:gap-10 xl:grid-cols-3">
-                        {posts.slice(2, 14).map(post => (
+                        {posts.slice(2, 11).map(post => (
                             <PostList key={post.id} post={post} aspect="square" />
                         ))}
                     </div>
                     {/* View all posts link */}
                     <div className="mt-10 flex justify-center">
                         <Link
-                            href="/post"
+                            href="/pages/article"
                             className="relative inline-flex items-center gap-1 rounded-md border border-gray-300 bg-white px-3 py-2 pl-4 text-sm font-medium text-gray-500 hover:bg-gray-50 focus:z-20 disabled:pointer-events-none disabled:opacity-40 dark:border-gray-500 dark:bg-gray-800 dark:text-gray-300">
                             <span>{tTranslation('blog.footer.viewOtherPosts')}</span>
                         </Link>

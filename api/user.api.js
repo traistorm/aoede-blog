@@ -23,7 +23,7 @@ export const signUp = async (username, password) => {
         const response = await axiosInstance.post('/api/user/sign-up', signUpDTO);
         return response.data;
     } catch (error) {
-        console.error('Error create post:', error);
+        console.error('Error create article:', error);
         throw error;
     }
 };
@@ -45,6 +45,14 @@ export const getProfile = async (profileId) => {
         return response.data;
     } catch (error) {
         console.error('Error fetching data:', error);
-        throw error;
+    }
+};
+
+export const getProfileByUsername = async (username) => {
+    try {
+        const response = await axiosInstance.get('/api/user/get-profile-by-username?username=' + username);
+        return response.data;
+    } catch (error) {
+        console.error('Error fetching data:', error);
     }
 };

@@ -112,6 +112,36 @@ input::-ms-clear {
   border-radius: 50%; /* Tạo dấu chấm tròn */
 }
 
+.loading-container {
+  text-align: center;
+}
+
+.loading-icon {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(45deg, #7b61ff, #40c8ff);
+  border-radius: 10px;
+  animation: rotate 1.5s infinite cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.2);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+p {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #a0a0a0;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

@@ -9,8 +9,10 @@ import About from "../about";
 import { useRouter } from 'next/router'
 import {useTranslation} from "react-i18next";
 import DropdownSearch from "../../components/ui/dropdown-search";
+import Head from "next/head";
 
 export default function Post({}) {
+    const domain = process.env.NEXT_PUBLIC_DOMAIN;
     const { t: tTranslation } = useTranslation();
 
     const router = useRouter()
@@ -97,6 +99,24 @@ export default function Post({}) {
 
     return (
         <>
+            <Head>
+                <title>Age of Empires Blog - Master Strategies & Skills in AoE</title>
+                <meta name="description"
+                      content="Discover top-notch strategies, advanced skills, and tips to dominate Age of Empires (AoE). Build your empire and become a pro today!"/>
+                <meta property="og:title" content="Age of Empires Blog - Strategies & Skills to Dominate AoE"/>
+                <meta property="og:description"
+                      content="Comprehensive guides on Age of Empires (AoE) strategies, tips, and expert advice to enhance your gameplay and build the ultimate empire."/>
+                <meta property="og:image" content="/images/bg-home.jpg.jpg"/>
+                <meta property="og:url" content={`${domain}/article`}/>
+                <meta property="og:type" content="website"/>
+                <meta name="twitter:card" content="summary_large_image"/>
+                <meta name="twitter:title" content="Age of Empires Blog - All About AoE Strategies"/>
+                <meta name="twitter:description"
+                      content="Get expert tips and strategies to master Age of Empires (AoE) and dominate your opponents with ease."/>
+                <meta name="twitter:image" content="/images/bg-home.jpg.jpg"/>
+                <link rel="canonical" href={`${domain}/article`}/>
+                <link rel="icon" href="/aoe-icon.ico"/>
+            </Head>
             <Container className="relative">
                 <h1 className="playpen-sans-font text-center text-xl font-semibold tracking-tight dark:text-white lg:text-2xl lg:leading-snug">
                     {tTranslation('blog.description.blog.tacticsSkillsAndMore')}

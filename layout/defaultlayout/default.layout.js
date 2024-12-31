@@ -25,7 +25,7 @@ export default function DefaultLayout({children}) {
     useEffect(() => {
         if (pathname.includes('/home') || pathname === "/") {
             setSelectedPage("home");
-        } else if (pathname.includes('/post')) {
+        } else if (pathname.includes('/article')) {
             setSelectedPage("post");
         } else if (pathname.includes('/community')) {
             setSelectedPage("community");

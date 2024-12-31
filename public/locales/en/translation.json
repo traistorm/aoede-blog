@@ -1,6 +1,14 @@
 {
   "SignUp": {
-    "PasswordNotMatch": "Passwords do not match"
+    "PasswordNotMatch": "Passwords do not match",
+    "signUpSuccess": "Account registration successful",
+    "PasswordWeak": "Oops! Password is not good enough",
+    "UsernameMin5Characters": "Username must be at least 5 characters",
+    "MissingSignUpInfo": "Registration information not fully entered",
+    "JustSignUpSuccess": "Please login to experience"
+  },
+  "Login": {
+    "MissingLoginInfo": "Missing login information"
   },
   "form": {
     "requiredField": "This field is required",
@@ -10,7 +18,7 @@
   "blog": {
     "navbar": {
       "home": "Home",
-      "post": "Posts",
+      "article": "Article",
       "contact": "Contact",
       "login": "Login",
       "createPost": "Create post",

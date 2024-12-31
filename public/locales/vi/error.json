@@ -1,5 +1,8 @@
 {
   "User": {
-    "MissingSignUpInfo": "Tên đăng nhập đã tồn tại"
+    "UsernameExists": "Tên đăng nhập đã tồn tại",
+    "MissingSignUpInfo": "Thiếu thông tin đăng ký user",
+    "UsernameMin5Characters": "Tên đăng nhập tối thiểu 5 ký tự",
+    "PasswordWeak": "Oops! Mật khẩu chưa đủ tốt"
   }
 }

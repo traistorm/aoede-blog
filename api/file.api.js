@@ -9,7 +9,7 @@ export const uploadFile = async (file) => {
         const response = await axiosInstance.post('/api/file/upload-file?type=thumbnailImage', formData);
         return response.data;
     } catch (error) {
-        console.error('Error create post:', error);
+        console.error('Error create article:', error);
         throw error;
     }
 };

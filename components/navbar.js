@@ -33,8 +33,8 @@ export default function Navbar({}) {
       href: "/",
     },
     {
-      label: tTranslation('blog.navbar.post'),
-      href: "/post"
+      label: tTranslation('blog.navbar.article'),
+      href: "/article"
     }
   ];
 
@@ -47,7 +47,7 @@ export default function Navbar({}) {
       label: tTranslation('blog.navbar.login'),
       href: "/login",
       children: [
-        { title: user?.fullName, path: `/author/${user?.id}` },
+        { title: user?.fullName, path: `/author/${user?.username}` },
         ...(user?.isAdmin ? [{ title: tTranslation('blog.navbar.createPost'), path: `/create-post` }] : []),
         { title: tTranslation('blog.navbar.logout'), path: "/" },
       ],
@@ -318,53 +318,10 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                 <div className={cx(!mobile && "py-3")}>
                                   {items.map((item, index) => {
                                     return (
-                                        <>
+                                        <div key={`${item.title}${index}`}>
                                           {
-                                            item.title === 'switchLanguage' ? (
-                                              <Menu.Item as="div" key={`${item.title}${index}`}>
-                                                {({active}) => {
-                                                  return (
-                                                      <>
-                                                        {i18n.language === 'en' ? (
-                                                            <button
-                                                                className={cx(
-                                                                    "flex justify-items-start items-center px-5 py-2 text-base lg:space-x-1",
-                                                                    active
-                                                                        ? "text-blue-500"
-                                                                        : "text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300"
-                                                                )}
-                                                                onClick={(e) => {
-                                                                  const newLang = i18n.language === 'en' ? 'vi' : 'en';
-                                                                  i18n.changeLanguage(newLang);
-                                                                }}
-                                                            >
-                                                              <Image src="/images/flags/uk.svg" alt="UK Flag" width={24} height={24} />
-                                                              <div>EN</div>
-                                                            </button>
-                                                        ) : (
-                                                            // Nếu ngôn ngữ hiện tại là tiếng Việt
-                                                            <button
-                                                                className={cx(
-                                                                    "flex items-center space-x-1 px-5 py-2 text-base lg:space-x-1",
-                                                                    active
-                                                                        ? "text-blue-500"
-                                                                        : "text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300"
-                                                                )}
-                                                                onClick={(e) => {
-                                                                  const newLang = i18n.language === 'en' ? 'vi' : 'en';
-                                                                  i18n.changeLanguage(newLang);
-                                                                }}
-                                                            >
-                                                              <Image src="/images/flags/vn.svg" alt="VN Flag" width={24} height={24} />
-                                                              <div>VI</div>
-                                                            </button>
-                                                        )}
-                                                      </>
-                                                  )
-                                                }}
-                                              </Menu.Item>
-                                            ) : item.title === translation('blog.navbar.logout')? (
-                                                <Menu.Item as="div" key={`${item.title}${index}`}>
+                                            item.title === translation('blog.navbar.logout')? (
+                                                <Menu.Item as="div">
                                                   {({active}) => (
                                                       <div
                                                           onClick={logout}
@@ -379,7 +336,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                   )}
                                                 </Menu.Item>
                                             ) : (
-                                                <Menu.Item as="div" key={`${item.title}${index}`}>
+                                                <Menu.Item as="div">
                                                   {({active}) => (
                                                       <Link
                                                           href={item?.path ? item.path : "#"}
@@ -395,7 +352,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                 </Menu.Item>
                                             )
                                           }
-                                        </>
+                                        </div>
                                     )
                                   })}
                                 </div>
