@@ -26,14 +26,14 @@ export default function Pagination({page, setPage, isFirstPage, isLastPage}) {
     params.set("page", (page + 1).toString());
     const query = params.toString();
 
-    router.push(`/post?${query}`);
+    router.push(`/article?${query}`);
   };
 
   const handlePrevPage = () => {
     params.set("page", (page - 1).toString());
     const query = params.toString();
 
-    router.push(`/post?${query}`);
+    router.push(`/article?${query}`);
   };
 
   return (

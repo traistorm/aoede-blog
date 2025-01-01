@@ -54,12 +54,17 @@ export default function PostDetail ({}) {
     const user = useSelector(state => state.user);
     const [tooltipShareText, setTooltipShareText] = useState("Share this article");
     const [tooltipReportText, setTooltipReportText] = useState("Report this article");
+    const [articleNotFound, setArticleNotFound] = useState(false);
     useEffect(() => {
         if (router.query.slug) {
             // Get article when slug ready
             getPostByTitle(router.query.slug).then((res) => {
+                if (res.data) {
+                    setPost(res.data);
+                } else {
+                    setArticleNotFound(true);
+                }
                 setIsLoading(false);
-                setPost(res.data);
             }, (err) => {
                 setIsLoading(false);
             })
@@ -104,7 +109,10 @@ export default function PostDetail ({}) {
     }
 
     const reportThisArticle = () => {
-
+        setTooltipReportText("Reported this article!");
+        setTimeout(() => {
+            setTooltipReportText("Report this article");
+        }, 2000);
     }
 
     if (!isHydrated) {
@@ -212,143 +220,172 @@ export default function PostDetail ({}) {
                 <link rel="canonical" href="https://traistorm.io.vn"/>
                 <link rel="icon" href="/aoe-icon.ico"/>
             </Head>
-            <Container className="!pt-0">
-            <div className="mx-auto max-w-screen-md ">
-                    <div className="flex justify-center">
-                        <CategoryLabel categories={post.categories}/>
-                    </div>
-
-                    <h1 className="text-brand-primary mb-3 mt-2 text-center text-3xl font-semibold tracking-tight dark:text-white lg:text-4xl lg:leading-snug">
-                        {post.title}
-                    </h1>
-
-                    <div className="mt-3 flex justify-center space-x-3 text-gray-500 ">
-                        <div className="flex items-center gap-3">
-                            <div className="relative h-10 w-10 flex-shrink-0">
-                                {post?.author && (
-                                    <Link href={`/author/${JSON.parse(post?.author).username}`}>
-                                        <Image
-                                            src={JSON.parse(post?.author).avatarUrl}
-                                            alt={JSON.parse(post?.author).fullName}
-                                            className="rounded-full object-cover"
-                                            fill
-                                            sizes="40px"
+            {
+                articleNotFound? (
+                    <>
+                        <Container className="!pt-0 min-h-[70vh]">
+                            <div className="mx-auto max-w-screen-md">
+                                <div className="p-5 flex items-center justify-center h-[60vh] rounded-lg">
+                                    <div className="text-center">
+                                        <img
+                                            src="/images/not-found-article-no-bg.gif"
+                                            alt="Article Not Found"
+                                            className="mx-auto mb-5"
+                                            style={{ maxWidth: '100%', maxHeight: '300px' }}
                                         />
-                                    </Link>
-                                )}
-                            </div>
-                            <div>
-                                <p className="text-gray-800 dark:text-gray-400">
-                                    {
-                                        post?.author && (
-                                            <Link href={`/author/${JSON.parse(post?.author).username}`}>
-                                                {JSON.parse(post?.author).fullName}
-                                            </Link>
-                                        )
-                                    }
-                                </p>
-                                <div className="flex items-center space-x-2 text-sm">
-                                    <time
-                                        className="truncate text-sm"
-                                        dateTime={post?.created || post.created}>
-                                        {formatDatePattern(post?.created, "MMMM dd, yyyy")}
-                                    </time>
-                                    <span>· {post.readingTimeMinute || "5"} min read</span>
+                                        <h2 className="text-4xl font-bold text-red-500 mb-4">
+                                            {tTranslation('blog.description.article.notFoundArticle')}
+                                        </h2>
+                                        <Link
+                                            href="/"
+                                            className="text-blue-500 hover:text-blue-700 transition duration-300"
+                                        >
+                                            {tTranslation('blog.description.article.notFoundArticleGoHome')}
+                                        </Link>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                </div>
-            </Container>
+                        </Container>
+                    </>
+                ) : (
+                    <>
+                        <Container className="!pt-0">
+                            <div className="mx-auto max-w-screen-md">
+                                <div className="flex justify-center">
+                                    <CategoryLabel categories={post.categories}/>
+                                </div>
 
-            <div className="relative z-0 mx-auto aspect-video max-w-screen-lg overflow-hidden lg:rounded-lg">
-                {post?.thumbnailImageUrl && (
-                    <Image
-                        src={post.thumbnailImageUrl}
-                        alt={"Thumbnail"}
-                        loading="eager"
-                        fill
-                        sizes="100vw"
-                        className="object-cover"
-                    />
-                )}
-            </div>
+                                <h1 className="text-brand-primary mb-3 mt-2 text-center text-3xl font-semibold tracking-tight dark:text-white lg:text-4xl lg:leading-snug">
+                                    {post.title}
+                                </h1>
 
-            <Container>
-                <article className="mx-auto max-w-screen-md">
-                    {
-                        post?.content && (
-                            <div className="prose mx-auto my-3 dark:prose-invert prose-a:text-blue-600"
-                                 dangerouslySetInnerHTML={{__html: post.content}}></div>
-                        )
-                    }
-                    <div className="prose mx-auto my-3 dark:prose-invert prose-a:text-blue-600 space-x-3">
-                        <i
-                            id={"share-icon"}
-                            onClick={copyLinkThisPost}
-                            className="bi bi-share cursor-pointer text-gray-600 hover:text-blue-500 transition-colors duration-300"
-                        ></i>
-                        <i
-                            id={"report-icon"}
-                            onClick={reportThisArticle}
-                            className="bi bi-flag cursor-pointer text-gray-600 hover:text-blue-500 transition-colors duration-300"
-                        ></i>
-                        <Tooltip anchorSelect="#share-icon" place="top">
-                            {tooltipShareText}
-                        </Tooltip>
-                        <Tooltip anchorSelect="#report-icon" place="top">
-                            {tooltipReportText}
-                        </Tooltip>
-                    </div>
-
-                    <div className="mb-7 mt-7 flex justify-center">
-                        <Link
-                            href="/pages/article"
-                            className="bg-brand-secondary/20 rounded-full px-5 py-2 text-sm text-blue-600 dark:text-blue-500 ">
-                            ← {tTranslation('blog.footer.viewOtherPosts')}
-                        </Link>
-                    </div>
-                    {post.author && <AuthorCard author={post.author}/>}
-                </article>
-            </Container>
-            <div className="mx-auto max-w-screen-md border-t"></div>
-            <Container>
-                <div className="mx-auto max-w-screen-md space-y-5">
-                    {comments?.length > 0 ? (
-                        comments.map((comment) => (
-                            <div className="flex gap-3" key={comment.id}>
-                                <Link href={`/author/${comment.fullName}`}>
-                                    <img
-                                        src={comment.avatarUrl}
-                                        alt={comment.fullName}
-                                        className="rounded-full object-cover h-10 w-10"
-                                    />
-                                </Link>
-                                <div>
+                                <div className="mt-3 flex justify-center space-x-3 text-gray-500 ">
                                     <div className="flex items-center gap-3">
-                                        <div>
-                                            <div>{comment.fullName}</div>
+                                        <div className="relative h-10 w-10 flex-shrink-0">
+                                            {post?.author && (
+                                                <Link href={`/author/${JSON.parse(post?.author).username}`}>
+                                                    <Image
+                                                        src={JSON.parse(post?.author).avatarUrl}
+                                                        alt={JSON.parse(post?.author).fullName}
+                                                        className="rounded-full object-cover"
+                                                        fill
+                                                        sizes="40px"
+                                                    />
+                                                </Link>
+                                            )}
                                         </div>
-                                        <div className="text-gray-800 dark:text-gray-400 text-sm italic">
-                                            {formatDatePattern(comment?.created, "MMMM dd, yyyy HH:mm:ss")}
+                                        <div>
+                                            <p className="text-gray-800 dark:text-gray-400">
+                                                {
+                                                    post?.author && (
+                                                        <Link href={`/author/${JSON.parse(post?.author).username}`}>
+                                                            {JSON.parse(post?.author).fullName}
+                                                        </Link>
+                                                    )
+                                                }
+                                            </p>
+                                            <div className="flex items-center space-x-2 text-sm">
+                                                <time
+                                                    className="truncate text-sm"
+                                                    dateTime={post?.created || post.created}>
+                                                    {formatDatePattern(post?.created, "MMMM dd, yyyy")}
+                                                </time>
+                                                <span className="italic">· {post.readingTimeMinute || "5"} min read</span>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div dangerouslySetInnerHTML={{__html: comment?.content}} className=""></div>
                                 </div>
                             </div>
-                        ))
-                    ) : (
-                        <div className="text-gray-500 dark:text-gray-400 italic">
-                            No comments available yet.
+                        </Container>
+
+                        <div className="relative z-0 mx-auto aspect-video max-w-screen-lg overflow-hidden lg:rounded-lg">
+                            {post?.thumbnailImageUrl && (
+                                <Image
+                                    src={post.thumbnailImageUrl}
+                                    alt={"Thumbnail"}
+                                    loading="eager"
+                                    fill
+                                    sizes="100vw"
+                                    className="object-cover"
+                                />
+                            )}
                         </div>
-                    )}
-                </div>
-            </Container>
-            <Container>
-                {user ? (
-                    <>
-                        <div className="mx-auto max-w-screen-md">
-                            {/*<input
+
+                        <Container>
+                            <article className="mx-auto max-w-screen-md">
+                                {
+                                    post?.content && (
+                                        <div className="prose mx-auto my-3 dark:prose-invert prose-a:text-blue-600"
+                                             dangerouslySetInnerHTML={{__html: post.content}}></div>
+                                    )
+                                }
+                                <div className="prose mx-auto my-3 dark:prose-invert prose-a:text-blue-600 space-x-3">
+                                    <i
+                                        id={"share-icon"}
+                                        onClick={copyLinkThisPost}
+                                        className="bi bi-share cursor-pointer text-gray-600 hover:text-blue-500 transition-colors duration-300"
+                                    ></i>
+                                    <i
+                                        id={"report-icon"}
+                                        onClick={reportThisArticle}
+                                        className="bi bi-flag cursor-pointer text-gray-600 hover:text-blue-500 transition-colors duration-300"
+                                    ></i>
+                                    <Tooltip anchorSelect="#share-icon" place="top">
+                                        {tooltipShareText}
+                                    </Tooltip>
+                                    <Tooltip anchorSelect="#report-icon" place="top">
+                                        {tooltipReportText}
+                                    </Tooltip>
+                                </div>
+
+                                <div className="mb-7 mt-7 flex justify-center">
+                                    <Link
+                                        href="/article"
+                                        className="bg-brand-secondary/20 rounded-full px-5 py-2 text-sm text-blue-600 dark:text-blue-500 ">
+                                        ← {tTranslation('blog.footer.viewOtherPosts')}
+                                    </Link>
+                                </div>
+                                {post.author && <AuthorCard author={post.author}/>}
+                            </article>
+                        </Container>
+                        <div className="mx-auto max-w-screen-md border-t"></div>
+                        <Container>
+                            <div className="mx-auto max-w-screen-md space-y-5">
+                                {comments?.length > 0 ? (
+                                    comments.map((comment) => (
+                                        <div className="flex gap-3" key={comment.id}>
+                                            <Link href={`/author/${comment.fullName}`}>
+                                                <img
+                                                    src={comment.avatarUrl}
+                                                    alt={comment.fullName}
+                                                    className="rounded-full object-cover h-10 w-10"
+                                                />
+                                            </Link>
+                                            <div>
+                                                <div className="flex items-center gap-3">
+                                                    <div>
+                                                        <div>{comment.fullName}</div>
+                                                    </div>
+                                                    <div className="text-gray-800 dark:text-gray-400 text-sm italic">
+                                                        {formatDatePattern(comment?.created, "MMMM dd, yyyy HH:mm:ss")}
+                                                    </div>
+                                                </div>
+                                                <div dangerouslySetInnerHTML={{__html: comment?.content}} className=""></div>
+                                            </div>
+                                        </div>
+                                    ))
+                                ) : (
+                                    <div className="text-gray-500 dark:text-gray-400 italic">
+                                        No comments available yet.
+                                    </div>
+                                )}
+                            </div>
+                        </Container>
+                        <Container>
+                            {user ? (
+                                <>
+                                    <div className="mx-auto max-w-screen-md">
+                                        {/*<input
                             type="checkbox"
                             id=""
                             value={values.name}
@@ -359,58 +396,61 @@ export default function PostDetail ({}) {
                                     : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
                             }`}*/}
 
-                            <div className="mb-3 custom-quill-editor">
-                            <ReactQuill
-                                    placeholder="Share your thoughts..."
-                                    id="comment"
-                                    value={values.comment}
-                                    onChange={(value) => {
-                                        // Gọi onChange từ register
-                                        register('comment', 'input-react-quill', {
-                                            required: true,
-                                            minLength: 10,
-                                            maxLength: 2000
-                                        }).onChange({target: {value}});
-                                    }}
-                                    onFocus={() => register('comment', 'input-react-quill', {
-                                        required: true,
-                                        minLength: 10,
-                                        maxLength: 255
-                                    }).onFocus()} // Gọi onFocus
-                                    onBlur={() => register('comment', 'input-react-quill', {
-                                        required: true,
-                                        minLength: 10, maxLength: 255
-                                    }).onBlur()}   // Gọi onBlur
-                                    className={`border-2  ${
-                                        errors.comment ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0' :
-                                            'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
-                                    }`}
-                                />
-                                {errors.comment && (
-                                    <div className="mt-1 text-red-600">
-                                        <small>{errors.comment}</small>
-                                    </div>
-                                )}
-                            </div>
-                            <button
-                                onClick={submitComment}
-                                disabled={!isValid() || submittingComment}
-                                className={`cursor-pointer w-28 p-2 font-semibold text-white transition-colors bg-gray-900 rounded-md hover:bg-gray-800 focus:outline-none focus:ring-offset-2 focus:ring focus:ring-gray-200  dark:bg-white dark:text-black 
+                                        <div className="mb-3 custom-quill-editor">
+                                            <ReactQuill
+                                                placeholder="Share your thoughts..."
+                                                id="comment"
+                                                value={values.comment}
+                                                onChange={(value) => {
+                                                    // Gọi onChange từ register
+                                                    register('comment', 'input-react-quill', {
+                                                        required: true,
+                                                        minLength: 10,
+                                                        maxLength: 2000
+                                                    }).onChange({target: {value}});
+                                                }}
+                                                onFocus={() => register('comment', 'input-react-quill', {
+                                                    required: true,
+                                                    minLength: 10,
+                                                    maxLength: 255
+                                                }).onFocus()} // Gọi onFocus
+                                                onBlur={() => register('comment', 'input-react-quill', {
+                                                    required: true,
+                                                    minLength: 10, maxLength: 255
+                                                }).onBlur()}   // Gọi onBlur
+                                                className={`border-2  ${
+                                                    errors.comment ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0' :
+                                                        'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
+                                                }`}
+                                            />
+                                            {errors.comment && (
+                                                <div className="mt-1 text-red-600">
+                                                    <small>{errors.comment}</small>
+                                                </div>
+                                            )}
+                                        </div>
+                                        <button
+                                            onClick={submitComment}
+                                            disabled={!isValid() || submittingComment}
+                                            className={`cursor-pointer w-28 p-2 font-semibold text-white transition-colors bg-gray-900 rounded-md hover:bg-gray-800 focus:outline-none focus:ring-offset-2 focus:ring focus:ring-gray-200  dark:bg-white dark:text-black 
                 ${!isValid() || submittingComment ? 'opacity-50 cursor-not-allowed' : ''}`}>
-                                Submit
-                            </button>
-                        </div>
+                                            Submit
+                                        </button>
+                                    </div>
+                                </>
+                            ) : (
+                                <>
+                                    <div className="mx-auto max-w-screen-md">
+                                        <Link href={`/login`} className="text-blue-600 underline hover:text-blue-800">
+                                            Sign in to let us know what you think!
+                                        </Link>
+                                    </div>
+                                </>
+                            )}
+                        </Container>
                     </>
-                ) : (
-                    <>
-                        <div className="mx-auto max-w-screen-md">
-                            <Link href={`/login`} className="text-blue-600 underline hover:text-blue-800">
-                                Sign in to let us know what you think!
-                            </Link>
-                        </div>
-                    </>
-                )}
-            </Container>
+                )
+            }
         </>
     )
 }

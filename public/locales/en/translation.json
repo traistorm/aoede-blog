@@ -40,7 +40,24 @@
       "contact": {
         "weWouldLoveToHearFromYou": "We’d Love to Hear From You",
         "letUsKnowHowWeCanHelpYou": "Let us know how we can help you"
+      },
+      "article": {
+        "search": "Did you find what you needed?",
+        "selectCategory": "Pick a Category",
+        "notFoundArticle": "Oops! We couldn’t find the article!",
+        "notFoundArticleGoHome": "Go Back to Home"
       }
     }
+  },
+  "contact": {
+    "submitContactSuccess": "Thank you for your feedback! We appreciate your help in making us better!",
+    "submitContactError": "Oops! Looks like something broke. Don't worry, it's not you—it's us. Please try again!",
+    "GiveUsAShout": "Give Us a Shout!",
+    "HaveQuestion": "Have a question or need assistance? Feel free to reach out through the form, email, or phone",
+    "LetConnect": "Let's connect and keep the conversation going!",
+    "YourName": "What should we call you?",
+    "YourEmail": "Your Email",
+    "Content": "What would you like to share?",
+    "sendButton": "Send it over!"
   }
 }

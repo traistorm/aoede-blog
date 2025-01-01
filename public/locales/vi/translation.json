@@ -39,7 +39,24 @@
       "contact": {
         "weWouldLoveToHearFromYou": "Nói tôi nghe thứ gì đó!",
         "letUsKnowHowWeCanHelpYou": "Cho tôi biết tôi có thể giúp gì"
+      },
+      "article": {
+        "search": "Đã tìm thấy gì chưa?",
+        "selectCategory": "Tìm danh mục nào đó",
+        "notFoundArticle": "Oops! Chúng tôi không thể tìm thấy bài viết!",
+        "notFoundArticleGoHome": "Quay lại trang chủ"
       }
     }
+  },
+  "contact": {
+    "submitContactSuccess": "Cảm ơn phản hồi của bạn! Chúng tôi rất cảm kích sự giúp đỡ của bạn để cải thiện chúng tôi!",
+    "submitContactError": "Oops! Có vẻ như có gì đó bị hỏng. Đừng lo, không phải do bạn mà là do chúng tôi. Vui lòng thử lại!",
+    "GiveUsAShout": "Hú Bọn Mình Cái Nào!",
+    "HaveQuestion": "Có câu hỏi hoặc cần hỗ trợ? Đừng ngần ngại liên hệ với chúng tôi qua biểu mẫu, email, hoặc điện thoại!",
+    "LetConnect": "Cùng kết nối và trò chuyện thêm với nhau nhé!",
+    "YourName": "Gọi bạn là gì?",
+    "YourEmail": "Email của bạn",
+    "Content": "Bạn muốn nói gì nào!",
+    "sendButton": "Gửi nó nào"
   }
 }

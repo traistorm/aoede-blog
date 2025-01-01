@@ -21,6 +21,7 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
     // username, password
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
+    const [isLoggingIn, setIsLoggingIn] = useState(false);
 
     const onChangeUsername = (e) => {
         let value = e.target.value;
@@ -122,6 +123,7 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
             setErrorsLogin(tTranslation("Login.MissingLoginInfo"));
             return false;
         }
+        return true;
     }
 
     const validateSignUpInfo = () => {
@@ -155,6 +157,16 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
     }
 
     const [isLoginPanel, setIsLoginPanel] = useState(true);
+    useEffect(() => {
+        if (isLoginPanel) {
+            setUsernameSignUp("");
+            setPasswordSignUp("");
+            setPasswordReSignUp("");
+        } else {
+            setUsername("");
+            setPassword("");
+        }
+    }, [isLoginPanel]);
 
     const [showPasswordLogin, setShowPasswordLogin] = useState(false);
     const [showPasswordSignUp, setShowPasswordSignUp] = useState(false);
@@ -177,9 +189,11 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
     }, []);
 
     const onLogin = () => {
+        console.log(1)
         if (!validateLoginInfo()) {
             return;
         }
+        console.log(1)
         login(username, password).then((res) => {
             // Save token
             dispatch(setUser(res.data));
@@ -283,8 +297,9 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
                                     </div>
                                     <button
                                         onClick={onLogin}
+                                        disabled={isLoggingIn || errorsLogin !== ""}
                                         className={`bg-[#002D74] text-white py-2 rounded-xl  
-                                        ${errorsLogin !== "" ? 'bg-gray-400 ' : 'hover:scale-105 duration-300 hover:bg-[#206ab1] font-medium'}`}
+                                        ${errorsLogin !== "" || isLoggingIn ? 'bg-gray-400 ' : 'hover:scale-105 duration-300 hover:bg-[#206ab1] font-medium'}`}
                                         type="submit">
                                         Login
                                     </button>

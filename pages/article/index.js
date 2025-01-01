@@ -131,7 +131,7 @@ export default function Post({}) {
                         <input
                             id="search_value"
                             type="text"
-                            placeholder="Find something..."
+                            placeholder={tTranslation('blog.description.article.search')}
                             name="email"
                             onChange={e => setSearchValueTemp(e.target.value)}
                             value={searchValueTemp}
@@ -144,7 +144,7 @@ export default function Post({}) {
                             Search
                         </button>*/}
                     </div>
-                    <DropdownSearch onChange={onSelectCategory} options={categoryOptions} placeholder={"Select Category"}
+                    <DropdownSearch onChange={onSelectCategory} options={categoryOptions} placeholder={tTranslation('blog.description.article.selectCategory')}
                                     selectedOptions={selectedOptions} setSelectedOptions={setSelectedOptions}/>
                 </div>
                 {/*<div className="grid grid-cols-1 md:grid-cols-4 gap-4 pt-2">

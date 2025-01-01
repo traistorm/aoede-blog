@@ -12,6 +12,7 @@ import useFormValidate from "../hook/useFormValidate";
 import ContainerPage from "../components/container-page";
 import {useTranslation} from "react-i18next";
 import Head from "next/head";
+import {createContact} from "../api/contact.api";
 
 const initDataFrom = {
     value: {
@@ -31,7 +32,7 @@ const initDataFrom = {
     },
 };
 
-export default function Contact({ settings }) {
+export default function Contact({ settings, setAlertDataFunction, handleErrorFunction }) {
     const domain = process.env.NEXT_PUBLIC_DOMAIN;
     const { t: tTranslation } = useTranslation();
     /*const { t, i18n } = useTranslation('translation');
@@ -42,30 +43,31 @@ export default function Contact({ settings }) {
         register,
         handleSubmit,
         isValid,
-        setValues
+        setValues,
+        reloadForm
     } = useFormValidate(initDataFrom);
 
     const [isSuccess, setIsSuccess] = useState(false);
     const [message, setMessage] = useState(false);
+    const [onSubmitting, setOnSubmitting] = useState(false);
     // Please update the Access Key in the Sanity CMS - Site Congig Page
-    const apiKey = settings?.w3ckey || "YOUR_ACCESS_KEY_HERE";
 
-    const { submit: onSubmit } = useWeb3Forms({
-        access_key: apiKey,
-        settings: {
-            from_name: "Stablo Template",
-            subject: "New Contact Message from Stablo Website"
-        },
-        onSuccess: (msg, data) => {
-            setIsSuccess(true);
-            setMessage(msg);
-            reset();
-        },
-        onError: (msg, data) => {
-            setIsSuccess(false);
-            setMessage(msg);
+    const sendContact = () => {
+        let contactData = {
+            name: values.name,
+            email: values.email,
+            content: values.content,
         }
-    });
+        setOnSubmitting(true);
+        createContact(contactData).then((res) => {
+            setAlertDataFunction("success", tTranslation("contact.submitContactSuccess"));
+            setOnSubmitting(false);
+            reloadForm();
+        }, (err) => {
+            setAlertDataFunction("error", tTranslation("contact.submitContactError"));
+            console.log(err);
+        })
+    }
 
     const [isHydrated, setIsHydrated] = useState(false);
     useEffect(() => {
@@ -110,17 +112,16 @@ export default function Contact({ settings }) {
                     <div className="grid my-10 md:grid-cols-2">
                         <div className="my-10">
                             <h2 className="text-2xl font-semibold dark:text-white">
-                                Connect with Us
+                                {tTranslation("contact.GiveUsAShout")}
                             </h2>
                             <p className="max-w-sm mt-5">
-                                Have a question or need assistance? Feel free to reach out through the form, email, or
-                                phone.
+                                {tTranslation("contact.HaveQuestion")}
                             </p>
 
                             <div className="mt-5">
                                 <div className="flex items-center mt-2 space-x-2 text-dark-600 dark:text-gray-400">
                                     <HeartIcon className="w-4 h-4"/>
-                                    <span>Let's connect and keep the conversation going!</span>
+                                    <span>{tTranslation("contact.LetConnect")}</span>
                                 </div>
                                 {settings?.email && (
                                     <div className="flex items-center mt-2 space-x-2 text-dark-600 dark:text-gray-400">
@@ -139,7 +140,7 @@ export default function Contact({ settings }) {
                             </div>
                         </div>
                         <div>
-                            <form onSubmit={handleSubmit(onSubmit)} className="my-10">
+                            <div className="my-10">
                                 {/*<input
                             type="checkbox"
                             id=""
@@ -154,7 +155,7 @@ export default function Contact({ settings }) {
                                 <div className="mb-5">
                                     <input
                                         type="text"
-                                        placeholder="Your Name"
+                                        placeholder={tTranslation("contact.YourName")}
                                         value={values.name}
                                         {...register('name', 'input', initDataFrom.rules.name)}
                                         className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
@@ -177,7 +178,7 @@ export default function Contact({ settings }) {
                                     <input
                                         id="email_address"
                                         type="email"
-                                        placeholder="Your Email"
+                                        placeholder={tTranslation("contact.YourEmail")}
                                         name="email"
                                         value={values.email}
                                         {...register('email', 'input', initDataFrom.rules.email)}
@@ -197,7 +198,7 @@ export default function Contact({ settings }) {
                                 <div className="mb-3">
                             <textarea
                                 name="message"
-                                placeholder="How can we help?"
+                                placeholder={tTranslation("contact.Content")}
                                 value={values.content}
                                 {...register('content', 'input', initDataFrom.rules.content)}
                                 className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
@@ -215,10 +216,11 @@ export default function Contact({ settings }) {
                                 </div>
 
                                 <button
-                                    disabled={!isValid()}
+                                    onClick={sendContact}
+                                    disabled={!isValid() || onSubmitting}
                                     type="submit"
                                     className={`cursor-pointer w-full py-4 font-semibold text-white transition-colors bg-gray-900 rounded-md hover:bg-gray-800 focus:outline-none focus:ring-offset-2 focus:ring focus:ring-gray-200 px-7 dark:bg-white dark:text-black 
-                                    ${!isValid() ? 'opacity-50 cursor-not-allowed' : ''}`}>
+                                    ${!isValid() || onSubmitting ? 'opacity-50 cursor-not-allowed' : ''}`}>
                                     {/*{isSubmitting ? (
                                     <svg
                                         className="w-5 h-5 mx-auto text-white dark:text-black animate-spin"
@@ -240,9 +242,9 @@ export default function Contact({ settings }) {
                                 ) : (
                                     "Send"
                                 )}*/}
-                                    Send
+                                    {tTranslation("contact.sendButton")}
                                 </button>
-                            </form>
+                            </div>
 
                             {/*{isSubmitSuccessful && isSuccess && (
                         <div className="mt-3 text-sm text-center text-green-500">
