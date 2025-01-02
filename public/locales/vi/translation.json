@@ -58,5 +58,16 @@
     "YourEmail": "Email của bạn",
     "Content": "Bạn muốn nói gì nào!",
     "sendButton": "Gửi nó nào"
+  },
+  "author": {
+    "saveProfileButton": "Lưu",
+    "cancelEditProfileButton": "Huỷ",
+    "placeholderFullName": "Tên hiển thị",
+    "placeholderBio": "Mô tả gì đó về bạn",
+    "updateProfileSuccess": "Cập nhật profile thành công",
+    "updateAvatarFail": "Oops! Có vẻ như có gì đó bị hỏng. Đừng lo, không phải do bạn mà là do chúng tôi. Vui lòng thử lại!",
+    "updateProfileFail": "Oops! Có vẻ như có gì đó bị hỏng. Đừng lo, không phải do bạn mà là do chúng tôi. Vui lòng thử lại!",
+    "editProfileButton": "Sửa thông tin",
+    "saveAvatarButton": "Cập nhật ảnh đại diện"
   }
 }

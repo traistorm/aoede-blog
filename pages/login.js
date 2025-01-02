@@ -189,13 +189,12 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
     }, []);
 
     const onLogin = () => {
-        console.log(1)
         if (!validateLoginInfo()) {
             return;
         }
-        console.log(1)
         login(username, password).then((res) => {
             // Save token
+            console.log(res.data)
             dispatch(setUser(res.data));
             localStorage.setItem("token", res.data.token);
             router.push("/");

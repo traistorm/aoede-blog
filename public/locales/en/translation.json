@@ -35,7 +35,7 @@
         "readWhatYouLikeHere": "Read what you like here!"
       },
       "home": {
-        "helloHopeYouFindSomethingInteresting": "Hello!! Hope you find something interesting here..."
+        "helloHopeYouFindSomethingInteresting": "Hi! Dive in and uncover something fascinating..."
       },
       "contact": {
         "weWouldLoveToHearFromYou": "We’d Love to Hear From You",
@@ -59,5 +59,17 @@
     "YourEmail": "Your Email",
     "Content": "What would you like to share?",
     "sendButton": "Send it over!"
+  },
+  "author": {
+    "saveProfileButton": "Save",
+    "cancelEditProfileButton": "Cancel",
+    "placeholderFullName": "Full name",
+    "placeholderBio": "Bio",
+    "updateProfileSuccess": "Profile update successful",
+    "updateAvatarSuccess": "Avatar update successful",
+    "updateAvatarFail": "Oops! Looks like something broke. Don't worry, it's not you—it's us. Please try again!",
+    "updateProfileFail": "Oops! Looks like something broke. Don't worry, it's not you—it's us. Please try again!",
+    "editProfileButton": "Edit profile",
+    "saveAvatarButton": "Save avatar"
   }
 }

@@ -272,7 +272,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                           <Menu.Button className="outline-none transition-all focus:outline-none">
                             <div className="px-5 cursor-pointer transform transition duration-300 hover:scale-110">
                               <Image
-                                  src={"https://m.media-amazon.com/images/I/71+17bVYHxL._AC_UF1000,1000_QL80_.jpg"}
+                                  src={user?.avatarUrl? user.avatarUrl : "/images/avatar-default.png"}
                                   alt={"avatar"}
                                   className="rounded-full"
                                   height={35}

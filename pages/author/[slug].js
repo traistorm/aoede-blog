@@ -1,18 +1,47 @@
 import Image from "next/image";
 import Link from "next/link";
-import {useEffect, useState} from "react";
-import {getProfile, getProfileByUsername} from "../../api/user.api";
+import {useCallback, useEffect, useState} from "react";
+import {getProfile, getProfileByUsername, updateProfileUser} from "../../api/user.api";
 import Container from "../../components/container";
 import DefaultLayout from "../../layout/defaultlayout/default.layout";
 import {useRouter} from "next/router";
 import ContainerPage from "../../components/container-page";
 import Head from "next/head";
+import {useDispatch, useSelector} from "react-redux";
+import useFormValidate from "../../hook/useFormValidate";
+import {useTranslation} from "react-i18next";
+import {uploadFile} from "../../api/file.api";
+import {setUser} from "../../redux/action";
+import {Tooltip} from "react-tooltip";
 
-export default function Author({ settings }) {
+const initDataFrom = {
+    value: {
+        fullName: '',
+        bio: '',
+    },
+    rules: {
+        fullName: { required: true, minLength: 5, maxLength: 20 },
+        bio: { required: false, minLength: 5, maxLength: 100 },
+    },
+    types: {
+        fullName: 'input',
+        bio: 'input', // Thêm description nếu bạn cần loại này
+    },
+};
+
+export default function Author({ settings, setAlertDataFunction, handleErrorFunction }) {
     const domain = process.env.NEXT_PUBLIC_DOMAIN;
+    const { t: tTranslation } = useTranslation();
+    const user = useSelector(state => state.user);
+    const dispatch = useDispatch();
     const [profile, setProfile] = useState({})
     const router = useRouter();
     const [isLoading, setIsLoading] = useState(true);
+    const [isEditingProfile, setIsEditingProfile] = useState(false);
+    const [savingProfile, setSavingProfile] = useState(false);
+    const [savingAvatar, setSavingAvatar] = useState(false);
+    const [uploadingImage, setUploadingImage] = useState(false);
+    const [avatarUrlUpload, setAvatarUrlUpload] = useState(null);
     useEffect(() => {
         if (router.query.slug) {
             getProfileByUsername(router.query.slug).then((res) => {
@@ -23,17 +52,100 @@ export default function Author({ settings }) {
             })
         }
     }, [router.query.slug]);
+    const editProfile = () => {
+        setIsEditingProfile(true);
+        values.fullName = profile.fullName;
+        values.bio = profile.bio;
+    }
+    const saveAvatar = () => {
+        let newProfile = { ...profile, avatarUrl: avatarUrlUpload };
+        setProfile(newProfile);
+        setSavingProfile(true);
+        updateProfileUser(newProfile).then((res) => {
+            setAlertDataFunction("success", tTranslation("author.updateAvatarSuccess"));
+            dispatch(setUser({...user, avatarUrl: avatarUrlUpload}));
+            setAvatarUrlUpload(null);
+        }, (err) => {
+            setAlertDataFunction("error", tTranslation("author.updateAvatarFail"));
+        })
+    }
+
+    const saveProfile = () => {
+        let newProfile = {
+            fullName: values.fullName,
+            bio: values.bio,
+        }
+        const isDifferent =
+            newProfile.fullName !== profile.fullName ||
+            newProfile.bio !== profile.bio;
+        if (isDifferent) {
+            // Update profile
+            newProfile = { ...profile, ...newProfile };
+            setProfile(newProfile);
+            setSavingProfile(true);
+            updateProfileUser(newProfile).then((res) => {
+                setSavingProfile(false);
+                setIsEditingProfile(false);
+                setAlertDataFunction("success", tTranslation("author.updateProfileSuccess"));
+            }, (err) => {
+                setAlertDataFunction("error", tTranslation("author.updateProfileFail"));
+            })
+        } else {
+            setSavingProfile(false);
+            setIsEditingProfile(false);
+        }
+    }
+
+    const {
+        values,
+        errors,
+        register,
+        handleSubmit,
+        isValid,
+        setValues,
+        reloadForm
+    } = useFormValidate(initDataFrom);
+
+    const handleUploadAvatar = (e) => {
+        const file = e.target.files ? e.target.files[0] : null;
+        if (file) {
+            const fileSizeInMB = file.size / (1024 * 1024); // Kích thước tệp tính bằng MB
+
+            if (fileSizeInMB > 1) {
+                setAlertDataFunction("uploadingFail", "Maximum image size 1MB");
+                return;
+            }
+            // Call APiI upload image
+            setUploadingImage(true);
+            uploadFile(file).then((res) => {
+                setAvatarUrlUpload(res);
+            }, (err) => {
+                setAlertDataFunction("uploadingFail", "Image upload failed");
+                setUploadingImage(false);
+            })
+        }
+    };
+
+    const [isHydrated, setIsHydrated] = useState(false);
+    useEffect(() => {
+        setIsHydrated(true); // Đặt `isHydrated` thành true sau khi component render trên client
+    }, []);
+
+    if (!isHydrated) {
+        return null; // Hoặc có thể trả về một loading spinner
+    }
+
     return (
         <Container>
             <Head>
-                <title>{profile.fullName} - Articles and Strategies on Age of Empires Blog</title>
+                <title>{profile?.fullName? `${profile?.fullName} - Articles and Strategies on Age of Empires Blog` : "Articles and Strategies on Age of Empires Blog"}</title>
                 <meta name="description"
-                      content={`Explore the articles and strategies shared by ${profile.fullName} on Age of Empires (AoE).`}/>
-                <meta property="og:title" content={`${profile.fullName} - Articles on AoE`}/>
+                      content={`Explore the articles and strategies shared by ${profile?.fullName} on Age of Empires (AoE).`}/>
+                <meta property="og:title" content={profile?.fullName? `${profile?.fullName} - Articles on AoE` : "Articles on AoE"}/>
                 <meta property="og:description"
-                      content={`Explore the articles and strategies shared by ${profile.fullName} on Age of Empires (AoE).`}/>
-                <meta property="og:image" content={profile.avatarUrl}/>
-                <meta property="og:url" content={`${domain}/author/${profile.username}`}/>
+                      content={`Explore the articles and strategies shared by ${profile?.fullName} on Age of Empires (AoE).`}/>
+                <meta property="og:image" content={profile?.avatarUrl}/>
+                <meta property="og:url" content={`${domain}/author/${profile?.username}`}/>
                 <meta property="og:type" content="website"/>
                 <link rel="canonical" href={`${domain}/contact`}/>
                 <link rel="icon" href="/aoe-icon.ico"/>
@@ -41,76 +153,164 @@ export default function Author({ settings }) {
             <ContainerPage>
                 <div className="flex flex-col items-center justify-center">
                     {/* Avatar */}
-                    {isLoading ? (
+                    {isLoading? (
                         <div className="h-20 w-20 animate-pulse rounded-full bg-gray-300 dark:bg-gray-700"/>
                     ) : (
                         <div className="relative h-40 w-40 overflow-hidden rounded-full group">
                             <Image
-                                src={profile?.avatarUrl}
+                                src={avatarUrlUpload? avatarUrlUpload : profile?.avatarUrl}
                                 alt={profile?.fullName}
                                 className="rounded-full object-cover"
                                 fill
                                 sizes="100%"
                             />
                             {/* Overlay and Change Button */}
-                            <div
-                                className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition duration-300 rounded-full">
-                                <label
-                                    htmlFor="upload-avatar"
-                                    className="text-white text-xl cursor-pointer hover:scale-110 transition duration-300"
-                                >
-                                    <i className="bi bi-camera"></i>
-                                </label>
-                                <input
-                                    id="upload-avatar"
-                                    type="file"
-                                    accept="image/*"
-                                    className="hidden"
-                                    onChange={(e) => handleAvatarChange(e)}
-                                />
-                            </div>
+                            {
+                                user?.id === profile?.id && (
+                                    <div
+                                        className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition duration-300 rounded-full">
+                                        <label
+                                            htmlFor="upload-avatar"
+                                            className="text-white text-xl cursor-pointer hover:scale-110 transition duration-300"
+                                        >
+                                            <i className="bi bi-camera"></i>
+                                        </label>
+                                        <input
+                                            id="upload-avatar"
+                                            type="file"
+                                            accept="image/*"
+                                            className="hidden"
+                                            onChange={(e) => handleUploadAvatar(e)}
+                                        />
+                                    </div>
+                                )
+                            }
                         </div>
                     )}
 
                     {/* Buttons */}
-                    <div className="flex gap-4 mt-2 items-center">
-                        <button
-                            className="text-blue-500 hover:text-blue-700 transition duration-300"
-                            onClick={null}
-                            aria-label="Edit Profile"
-                        >
-                            <i className="bi bi-pencil text-2xl"></i>
-                        </button>
-                        <button
-                            className="text-green-500 hover:text-green-700 transition duration-300"
-                            onClick={null}
-                            aria-label="Confirm Avatar"
-                        >
-                            <i className="bi bi-check-lg text-2xl"></i>
-                        </button>
-                    </div>
+                    {
+                        user?.id === profile?.id && (
+                            <div className="flex gap-4 mt-2 items-center">
+                                <button
+                                    id={"edit-profile-btn"}
+                                    className="text-blue-500 hover:text-blue-700 transition duration-300"
+                                    onClick={editProfile}
+                                    aria-label="Edit Profile"
+                                >
+                                    <i className="bi bi-pencil text-2xl"></i>
+                                </button>
+                                <Tooltip anchorSelect="#edit-profile-btn" place="top">
+                                    {tTranslation("author.editProfileButton")}
+                                </Tooltip>
+                                {avatarUrlUpload && (
+                                    <>
+                                        <button
+                                            id={"save-avatar-btn"}
+                                            className="text-green-500 hover:text-green-700 transition duration-300"
+                                            onClick={saveAvatar}
+                                            aria-label="Confirm Avatar"
+                                        >
+                                            <i className="bi bi-check-lg text-2xl"></i>
+                                        </button>
+                                        <Tooltip anchorSelect="#save-avatar-btn" place="top">
+                                            {tTranslation("author.saveAvatarButton")}
+                                        </Tooltip>
+                                    </>
+                                )}
+                            </div>
+                        )
+                    }
 
-                    {/* Name */}
-                    {isLoading ? (
-                        <div className="mt-2 h-6 w-48 animate-pulse bg-gray-300 dark:bg-gray-700 rounded"/>
-                    ) : (
-                        <h1 className="text-brand-primary mt-2 text-3xl font-semibold tracking-tight dark:text-white lg:text-3xl lg:leading-tight">
-                            {profile?.fullName}
-                        </h1>
-                    )}
                 </div>
 
-                {/* Bio */}
-                {isLoading ? (
-                    <div
-                        className="mx-auto mt-2 flex max-w-xl flex-col items-center justify-center px-5 text-center text-gray-500">
-                        <div className="h-4 w-3/4 animate-pulse bg-gray-300 dark:bg-gray-700 rounded"></div>
-                    </div>
-                ) : (
-                    <div className="mx-auto mt-2 flex max-w-xl flex-col px-5 text-center text-gray-500">
-                        <p>{profile?.bio}</p>
-                    </div>
-                )}
+                {
+                    !isEditingProfile ? (
+                        <div>
+                            <div className="flex justify-center">
+                                {/* Name */}
+                                {isLoading ? (
+                                    <div className="mt-2 h-6 w-48 animate-pulse bg-gray-300 dark:bg-gray-700 rounded"/>
+                                ) : (
+                                    <h1 className="text-brand-primary mt-2 text-3xl font-semibold tracking-tight dark:text-white lg:text-3xl lg:leading-tight">
+                                        {profile?.fullName}
+                                    </h1>
+                                )}
+                            </div>
+                            <div>
+                                {/* Bio */}
+                                {isLoading ? (
+                                    <div
+                                        className="mx-auto mt-2 flex max-w-xl flex-col items-center justify-center px-5 text-center text-gray-500">
+                                        <div className="h-4 w-3/4 animate-pulse bg-gray-300 dark:bg-gray-700 rounded"></div>
+                                    </div>
+                                ) : (
+                                    <div className="mx-auto mt-2 flex max-w-xl flex-col px-5 text-center text-gray-500">
+                                        <p>{profile?.bio}</p>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    ) : (
+                        <>
+                            <div className="my-10">
+                                <div className="mb-5">
+                                    <input
+                                        type="text"
+                                        placeholder={tTranslation("author.placeholderFullName")}
+                                        value={values.fullName}
+                                        {...register('fullName', 'input', initDataFrom.rules.fullName)}
+                                        className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
+                                            errors.fullName
+                                                ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
+                                                : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
+                                        }`}
+                                    />
+                                    {errors.fullName && (
+                                        <div className="mt-1 text-red-600">
+                                            <small>{errors.fullName}</small>
+                                        </div>
+                                    )}
+                                </div>
+                                <div className="mb-3">
+                                    <textarea
+                                        name="bio"
+                                        placeholder={tTranslation("author.placeholderBio")}
+                                        value={values.bio}
+                                        {...register('bio', 'input', initDataFrom.rules.bio)}
+                                        className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
+                                            errors.bio
+                                                ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
+                                                : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
+                                        }`}
+                                    />
+                                    {errors.bio && (
+                                        <div className="mt-1 text-red-600">
+                                            {" "}
+                                            <small>{errors.bio}</small>
+                                        </div>
+                                    )}
+                                </div>
+                                <div className="flex space-x-2">
+                                    <button
+                                        onClick={saveProfile}
+                                        disabled={!isValid() || savingProfile}
+                                        type="submit"
+                                        className={`cursor-pointer py-3 font-semibold text-white transition-colors bg-gray-900 rounded-md hover:bg-gray-800 focus:outline-none focus:ring-offset-2 focus:ring focus:ring-gray-200 px-7 dark:bg-white dark:text-black 
+                                    ${!isValid() || savingProfile ? 'opacity-50 cursor-not-allowed' : ''}`}>
+                                        {tTranslation("author.saveProfileButton")}
+                                    </button>
+                                    <button
+                                        onClick={() => {setIsEditingProfile(false)}}
+                                        type="submit"
+                                        className={`cursor-pointer py-3 font-semibold text-white transition-colors bg-gray-900 rounded-md hover:bg-gray-800 focus:outline-none focus:ring-offset-2 focus:ring focus:ring-gray-200 px-7 dark:bg-white dark:text-black`}>
+                                        {tTranslation("author.cancelEditProfileButton")}
+                                    </button>
+                                </div>
+                            </div>
+                        </>
+                    )
+                }
             </ContainerPage>
         </Container>
     );
