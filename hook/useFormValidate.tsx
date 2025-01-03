@@ -24,6 +24,7 @@ const useFormValidate = (initialData) => {
     const { t, i18n } = useTranslation('translation');
     const [types, setTypes] = useState(initialData.types);
     const [values, setValues] = useState(initialData.value);
+    const [fields, setFields] = useState(initialData.fields);
     const [errors, setErrors] = useState(initialData.errors);
     const [rulesData, setRulesData] = useState(initialData.rules);
     const [isFirstFocus, setIsFirstFocus] = useState({});
@@ -173,14 +174,14 @@ const useFormValidate = (initialData) => {
     };
     const isValid = () => {
         // Giả định rằng `rulesData` và `types` đã được khai báo và chứa dữ liệu hợp lệ
-        for (let key of Object.keys(values)) {
+        for (let key of fields) {
             // Kiểm tra điều kiện required
             if (types[key] === "input-react-quill") {
                 if (rulesData[key]?.required && values[key] === "<p><br></p>") {
                     return false; // Trả về false nếu vi phạm điều kiện required
                 }
             } else {
-                if (rulesData[key]?.required && !values[key]) {
+                if (rulesData[key]?.required && (!values[key] || values[key].length === 0)) {
                     return false; // Trả về false nếu vi phạm điều kiện required
                 }
             }
@@ -197,6 +198,7 @@ const useFormValidate = (initialData) => {
         }
 
         // Nếu tất cả đều hợp lệ, trả về true
+        console.log("True")
         return true;
     };
 

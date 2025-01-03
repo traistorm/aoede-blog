@@ -15,6 +15,7 @@ import Head from "next/head";
 import {createContact} from "../api/contact.api";
 
 const initDataFrom = {
+    fields: ["name", "email", "content"],
     value: {
         name: '',
         email: '',
@@ -156,17 +157,17 @@ export default function Contact({ settings, setAlertDataFunction, handleErrorFun
                                     <input
                                         type="text"
                                         placeholder={tTranslation("contact.YourName")}
-                                        value={values.name}
+                                        value={values?.name}
                                         {...register('name', 'input', initDataFrom.rules.name)}
                                         className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
-                                            errors.name
+                                            errors?.name
                                                 ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
                                                 : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
                                         }`}
                                     />
-                                    {errors.name && (
+                                    {errors?.name && (
                                         <div className="mt-1 text-red-600">
-                                            <small>{errors.name}</small>
+                                            <small>{errors?.name}</small>
                                         </div>
                                     )}
                                 </div>
@@ -180,17 +181,17 @@ export default function Contact({ settings, setAlertDataFunction, handleErrorFun
                                         type="email"
                                         placeholder={tTranslation("contact.YourEmail")}
                                         name="email"
-                                        value={values.email}
+                                        value={values?.email}
                                         {...register('email', 'input', initDataFrom.rules.email)}
                                         className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
-                                            errors.email
+                                            errors?.email
                                                 ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
                                                 : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
                                         }`}
                                     />
-                                    {errors.email && (
+                                    {errors?.email && (
                                         <div className="mt-1 text-red-600">
-                                            <small>{errors.email}</small>
+                                            <small>{errors?.email}</small>
                                         </div>
                                     )}
                                 </div>
@@ -199,18 +200,18 @@ export default function Contact({ settings, setAlertDataFunction, handleErrorFun
                             <textarea
                                 name="message"
                                 placeholder={tTranslation("contact.Content")}
-                                value={values.content}
+                                value={values?.content}
                                 {...register('content', 'input', initDataFrom.rules.content)}
                                 className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
-                                    errors.content
+                                    errors?.content
                                         ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
                                         : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
                                 }`}
                             />
-                                    {errors.content && (
+                                    {errors?.content && (
                                         <div className="mt-1 text-red-600">
                                             {" "}
-                                            <small>{errors.content}</small>
+                                            <small>{errors?.content}</small>
                                         </div>
                                     )}
                                 </div>

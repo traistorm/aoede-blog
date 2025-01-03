@@ -15,6 +15,7 @@ import {useSelector} from "react-redux";
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
 const initDataFrom = {
+    fields: ["title", "description", "content", "categories", "thumbnailImage"],
     value: {
         title: '',
         description: '',
@@ -121,17 +122,17 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
                         id="title"
                         type="text"
                         placeholder="Enter the title of the post"
-                        value={values.title}
+                        value={values?.title}
                         {...register('title', 'input', initDataFrom.rules.title)}
                         className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
-                            errors.title
+                            errors?.title
                                 ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
                                 : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
                         }`}
                     />
-                    {errors.title && (
+                    {errors?.title && (
                         <div className="mt-1 text-red-600">
-                            <small>{errors.title}</small>
+                            <small>{errors?.title}</small>
                         </div>
                     )}
                 </div>
@@ -143,17 +144,17 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
                         id="description"
                         type="text"
                         placeholder="Enter a brief description for the post.."
-                        value={values.description}
+                        value={values?.description}
                         {...register('description', 'input', { required: true, minLength: 20, maxLength: 100 })}
                         className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
-                            errors.description
+                            errors?.description
                                 ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
                                 : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
                         }`}
                     />
-                    {errors.description && (
+                    {errors?.description && (
                         <div className="mt-1 text-red-600">
-                            <small>{errors.description}</small>
+                            <small>{errors?.description}</small>
                         </div>
                     )}
                 </div>
@@ -184,9 +185,9 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
                         }}
                     >
                     </Dropdown>
-                    {errors.categories && (
+                    {errors?.categories && (
                         <div className="mt-1 text-red-600">
-                            <small>{errors.categories}</small>
+                            <small>{errors?.categories}</small>
                         </div>
                     )}
                 </div>
@@ -215,9 +216,9 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
                     </div>*/}
                     <UploadImage
                         setAlertDataFunction={setAlertDataFunction}
-                        value={values.thumbnailImage}
+                        value={values?.thumbnailImage}
                         placeholder="Choose a thumbnail"
-                        error={errors.thumbnailImage}
+                        error={errors?.thumbnailImage}
                         field={"thumbnailImageUrl"}
                         setValues={setValues}
                         onChange={(value) => {
@@ -237,9 +238,9 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
                     >
 
                     </UploadImage>
-                    {errors.thumbnailImage && (
+                    {errors?.thumbnailImage && (
                         <div className="mt-1 text-red-600">
-                            <small>{errors.thumbnailImage}</small>
+                            <small>{errors?.thumbnailImage}</small>
                         </div>
                     )}
                 </div>
@@ -265,13 +266,13 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
                             required: true,
                             minLength: 100, maxLength: 2000}).onBlur()}   // Gọi onBlur
                         className={`border-2  ${
-                            errors.content ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0' : 
+                            errors?.content ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0' : 
                                 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
                         }`}
                     />
-                    {errors.content && (
+                    {errors?.content && (
                         <div className="mt-1 text-red-600">
-                            <small>{errors.content}</small>
+                            <small>{errors?.content}</small>
                         </div>
                     )}
                 </div>

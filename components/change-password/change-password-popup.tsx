@@ -10,6 +10,7 @@ interface ChangePasswordPopupProps {
 }
 
 const initDataFrom = {
+    fields: ["currentPassword", "newPassword", "newPasswordRe"],
     value: {
         currentPassword: '',
         newPassword: '',
@@ -25,11 +26,7 @@ const initDataFrom = {
         newPassword: 'input',
         newPasswordRe: 'input'
     },
-    errors: {
-        currentPassword: "",
-        newPassword: "",
-        newPasswordRe: ""
-    }
+
 };
 
 const ChangePasswordPopup: React.FC<ChangePasswordPopupProps> = ({ isOpen, setIsOpen, onClose, changePasswordUser }) => {
@@ -63,6 +60,9 @@ const ChangePasswordPopup: React.FC<ChangePasswordPopupProps> = ({ isOpen, setIs
     }, [onClose]);
 
     const changePassword = () => {
+        if (!isValid()) {
+            return;
+        }
         setUpdatingPassword(true);
         changePasswordUser({...values}, doneChangePassword);
     }

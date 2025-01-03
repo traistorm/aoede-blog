@@ -21,6 +21,7 @@ import { Tooltip } from 'react-tooltip'
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
 const initDataFrom = {
+    fields: ["comment"],
     value: {
         comment: ''
     },
@@ -391,7 +392,7 @@ export default function PostDetail ({}) {
                             value={values.name}
                             {...register('name', 'input', initDataFrom.rules.name)}
                             className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
-                                errors.name
+                                errors?.name
                                     ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
                                     : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
                             }`}*/}
@@ -419,13 +420,13 @@ export default function PostDetail ({}) {
                                                     minLength: 10, maxLength: 255
                                                 }).onBlur()}   // Gọi onBlur
                                                 className={`border-2  ${
-                                                    errors.comment ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0' :
+                                                    errors?.comment ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0' :
                                                         'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
                                                 }`}
                                             />
-                                            {errors.comment && (
+                                            {errors?.comment && (
                                                 <div className="mt-1 text-red-600">
-                                                    <small>{errors.comment}</small>
+                                                    <small>{errors?.comment}</small>
                                                 </div>
                                             )}
                                         </div>
