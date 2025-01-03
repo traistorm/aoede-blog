@@ -3,7 +3,8 @@
   "scripts": {
     "build": "next build",
     "dev": "next dev",
-    "start": "next start"
+    "start": "next start",
+    "export": "next export"
   },
   "dependencies": {
     "@ant-design/icons": "^5.4.0",
@@ -32,6 +33,7 @@
     "moment-timezone": "^0.5.45",
     "next": "latest",
     "next-i18next": "^15.3.1",
+    "next-sitemap": "^4.2.3",
     "next-themes": "^0.3.0",
     "react": "18.2.0",
     "react-dom": "18.2.0",

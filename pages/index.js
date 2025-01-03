@@ -52,14 +52,14 @@ export default function Home({user}) {
                 <meta property="og:title" content="Age of Empires Blog - Strategies & Skills to Dominate AoE"/>
                 <meta property="og:description"
                       content="Comprehensive guides on Age of Empires (AoE) strategies, tips, and expert advice to enhance your gameplay and build the ultimate empire."/>
-                <meta property="og:image" content="/images/bg-home.jpg.jpg"/>
+                <meta property="og:image" content="/images/bg-home.jpg"/>
                 <meta property="og:url" content={`${domain}`}/>
                 <meta property="og:type" content="website"/>
                 <meta name="twitter:card" content="summary_large_image"/>
                 <meta name="twitter:title" content="Age of Empires Blog - All About AoE Strategies"/>
                 <meta name="twitter:description"
                       content="Get expert tips and strategies to master Age of Empires (AoE) and dominate your opponents with ease."/>
-                <meta name="twitter:image" content="/images/bg-home.jpg.jpg"/>
+                <meta name="twitter:image" content="/images/bg-home.jpg"/>
                 <link rel="canonical" href={`${domain}`}/>
                 <link rel="icon" href="/aoe-icon.ico"/>
             </Head>
