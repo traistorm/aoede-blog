@@ -62,5 +62,21 @@ export const updateProfileUser = async (profile) => {
         return response.data;
     } catch (error) {
         console.error('Error create article:', error);
+        throw error;
+    }
+};
+
+export const changePasswordUser = async ({currentPassword, newPassword, newPasswordRe}) => {
+    try {
+        const params = {
+            currentPassword: currentPassword, // Mật khẩu hiện tại
+            newPassword: newPassword,        // Mật khẩu mới
+            newPasswordRe: newPasswordRe // Xác nhận mật khẩu mới
+        };
+
+        const response = await axiosInstance.post('/api/user/change-password', null, { params });
+        return response.data;
+    } catch (error) {
+        throw error;
     }
 };

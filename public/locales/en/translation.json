@@ -5,7 +5,8 @@
     "PasswordWeak": "Oops! Password is not good enough",
     "UsernameMin5Characters": "Username must be at least 5 characters",
     "MissingSignUpInfo": "Registration information not fully entered",
-    "JustSignUpSuccess": "Please login to experience"
+    "JustSignUpSuccess": "Please login to experience",
+    "newPasswordMatchCurrentPassword": "Password must be different from current password"
   },
   "Login": {
     "MissingLoginInfo": "Missing login information"
@@ -16,13 +17,24 @@
     "maxLength": "Must be at most ${variable} characters"
   },
   "blog": {
+    "changePasswordPopup": {
+      "changePasswordTitle": "Change password",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "newPasswordRe": "New password repeat",
+      "changePasswordButton": "Change password",
+      "changePasswordSuccess": "Password updated successfully",
+      "changePasswordError": "Oops! Looks like something broke. Don't worry, it's not you—it's us. Please try again!",
+      "newPasswordMatchCurrentPassword": "Password must be different from current password"
+    },
     "navbar": {
       "home": "Home",
       "article": "Article",
       "contact": "Contact",
       "login": "Login",
       "createPost": "Create post",
-      "logout": "Logout"
+      "logout": "Logout",
+      "changePassword": "Change password"
     },
     "footer": {
       "previous": "Previous",

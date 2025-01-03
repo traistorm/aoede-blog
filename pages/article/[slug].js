@@ -99,7 +99,7 @@ export default function PostDetail ({}) {
     }
 
     const copyLinkThisPost = () => {
-        let postUrl = `${domain}/post/${router.query.slug}`
+        let postUrl = `${domain}/article/${router.query.slug}`
         navigator.clipboard.writeText(postUrl).then(() => {
             setTooltipShareText("Copied!");
             setTimeout(() => {

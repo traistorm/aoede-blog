@@ -4,5 +4,10 @@
     "MissingSignUpInfo": "Thiếu thông tin đăng ký user",
     "UsernameMin5Characters": "Tên đăng nhập tối thiểu 5 ký tự",
     "PasswordWeak": "Oops! Mật khẩu chưa đủ tốt"
+  },
+  "Password": {
+    "passwordNotChange": "Mật khẩu giống với mật khẩu hiện tại",
+    "currentPasswordNotCorrect": "Mật khẩu hiện tại không khớp",
+    "reEnterPasswordNotMatch": "Mật khẩu nhập lại không khớp"
   }
 }

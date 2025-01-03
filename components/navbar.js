@@ -10,12 +10,15 @@ import {Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, Button} from "@ne
 import {useSelector} from "react-redux";
 import {useRouter} from "next/router";
 import {useTranslation} from "react-i18next";
+import ChangePasswordPopup from "./change-password/change-password-popup";
+import {changePasswordUser} from "../api/user.api";
 
-export default function Navbar({}) {
+export default function Navbar({setAlertDataFunction, handleErrorFunction}) {
   const { t: tTranslation, i18n } = useTranslation();
   const { t: tSuccess } = useTranslation('success');
   const user = useSelector(state => state.user);
   const router = useRouter()
+  const [isPopupChangePasswordOpen, setIsPopupChangePasswordOpen] = useState(false);
 
   const [isHydrated, setIsHydrated] = useState(false);
 
@@ -50,6 +53,7 @@ export default function Navbar({}) {
         { title: user?.fullName, path: `/author/${user?.username}` },
         ...(user?.isAdmin ? [{ title: tTranslation('blog.navbar.createPost'), path: `/create-post` }] : []),
         { title: tTranslation('blog.navbar.logout'), path: "/" },
+        { title: tTranslation('blog.navbar.changePassword'), path: "/" }
       ],
     }
   ];
@@ -70,9 +74,28 @@ export default function Navbar({}) {
     }
     return false;
   };
+  const changePassword = (changePasswordData, doneChangePassword) => {
+    //console.log(changePasswordData);
+    //changePasswordUser()
+    changePasswordUser(changePasswordData).then((res) => {
+      setAlertDataFunction("success", tTranslation("blog.changePasswordPopup.changePasswordSuccess"));
+      doneChangePassword();
+      setIsPopupChangePasswordOpen(false);
+    }, (err) => {
+      // setAlertDataFunction("error", tTranslation("blog.changePasswordPopup.changePasswordError"));
+      handleErrorFunction(err.response.data);
+      doneChangePassword();
+    })
+  }
 
   return (
     <Container>
+      <ChangePasswordPopup
+          isOpen={isPopupChangePasswordOpen}
+          setIsOpen={setIsPopupChangePasswordOpen}
+          onClose={() => setIsPopupChangePasswordOpen(false)}
+          changePasswordUser={changePassword}
+      />
       <nav>
         <Disclosure>
           {({ open }) => (
@@ -90,6 +113,8 @@ export default function Navbar({}) {
                           i18n={i18n}
                           logout={logout}
                           translation={tTranslation}
+                          isPopupChangePasswordOpen={isPopupChangePasswordOpen}
+                          setIsPopupChangePasswordOpen={setIsPopupChangePasswordOpen}
                         />
                       ) : (
                         <Link
@@ -163,6 +188,8 @@ export default function Navbar({}) {
                           i18n={i18n}
                           logout={logout}
                           translation={tTranslation}
+                          isPopupChangePasswordOpen={isPopupChangePasswordOpen}
+                          setIsPopupChangePasswordOpen={setIsPopupChangePasswordOpen}
                         />
                       ) /*: item.label === 'Login' && user ? (
                           <Dropdown>
@@ -221,6 +248,8 @@ export default function Navbar({}) {
                           i18n={i18n}
                           logout={logout}
                           translation={tTranslation}
+                          isPopupChangePasswordOpen={isPopupChangePasswordOpen}
+                          setIsPopupChangePasswordOpen={setIsPopupChangePasswordOpen}
                         />
                       ) : item.label === 'Login' && user ? (
                           <Link
@@ -258,7 +287,7 @@ export default function Navbar({}) {
   );
 }
 
-const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logout }) => {
+const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logout, isPopupChangePasswordOpen, setIsPopupChangePasswordOpen }) => {
   return (
       <>
         {
@@ -312,7 +341,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                           !mobile? (
                               <Menu.Items
                                   className={cx(
-                                      "w-32 z-20 origin-top-left rounded-md  focus:outline-none  lg:absolute lg:left-0",
+                                      "z-20 origin-top-left rounded-md  focus:outline-none  lg:absolute lg:left-0",
                                       !mobile && "bg-white shadow-lg  dark:bg-gray-800"
                                   )}>
                                 <div className={cx(!mobile && "py-3")}>
@@ -335,6 +364,25 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                       </div>
                                                   )}
                                                 </Menu.Item>
+                                            ) : item.title === translation('blog.navbar.changePassword')? (
+                                                <>
+                                                  <Menu.Item as="div">
+                                                    {({active}) => (
+                                                        <div
+                                                            onClick={(e) => {
+                                                              setIsPopupChangePasswordOpen(true);
+                                                            }}
+                                                            className={cx(
+                                                                "flex items-center space-x-2 px-5 py-2 text-base lg:space-x-4 cursor-pointer",
+                                                                active
+                                                                    ? "text-blue-500"
+                                                                    : "text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300"
+                                                            )}>
+                                                          <span className="whitespace-nowrap"> {item.title}</span>
+                                                        </div>
+                                                    )}
+                                                  </Menu.Item>
+                                                </>
                                             ) : (
                                                 <Menu.Item as="div">
                                                   {({active}) => (

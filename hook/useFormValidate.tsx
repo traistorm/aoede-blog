@@ -10,13 +10,21 @@ type Rule = {
     maxLength?: number;
 
     pattern?: any;
+
+    matchFieldRecheck?: any; // when change this field, recheck the field must match (Change password new  => recheck password new re)
+
+    notMatchFieldRecheck?: any;
+
+    notMatchFieldRecheckSelf?: any; // Check chinh no voi truong khac
+
+    matchFieldValue?: any; // For repeat password new = password new
 };
 
 const useFormValidate = (initialData) => {
     const { t, i18n } = useTranslation('translation');
     const [types, setTypes] = useState(initialData.types);
     const [values, setValues] = useState(initialData.value);
-    const [errors, setErrors] = useState({});
+    const [errors, setErrors] = useState(initialData.errors);
     const [rulesData, setRulesData] = useState(initialData.rules);
     const [isFirstFocus, setIsFirstFocus] = useState({});
     const [isReloading, setIsReloading] = useState(false);
@@ -49,14 +57,49 @@ const useFormValidate = (initialData) => {
             } else if (rules.maxLength && value.length > rules.maxLength) {
                 newErrors[name] = t('form.maxLength').replace("${variable}", rules.maxLength);
             } else if (rules.pattern?.value && !rules.pattern?.value.test(value)) {
-                newErrors[name] = rules.pattern.message;
+                if (rules.pattern?.isTranslate) {
+                    newErrors[name] = t(rules.pattern.message);
+                } else {
+                    newErrors[name] = rules.pattern.message;
+                }
+            } else if (rules.matchFieldValue?.fieldName) {
+                if ((values[rules.matchFieldValue?.fieldName] != null || values[rules.matchFieldValue?.fieldName] != undefined)
+                    && values[rules.matchFieldValue?.fieldName] != value) {
+                    newErrors[name] = t(rules.matchFieldValue.message);
+                } else {
+                    delete newErrors[name];
+                }
+            } else if (rules.matchFieldRecheck?.fieldName && value != values[rules.matchFieldRecheck?.fieldName]) {
+                newErrors[rules.matchFieldRecheck?.fieldName] = t(rules.matchFieldRecheck.message);
+            } else if (rules.notMatchFieldRecheck?.fieldName && value == values[rules.notMatchFieldRecheck?.fieldName]) {
+                newErrors[rules.notMatchFieldRecheck?.fieldName] = t(rules.notMatchFieldRecheck.message);
+                /*if (value == values[rules.notMatchFieldRecheck?.fieldName]) {
+                    newErrors[rules.notMatchFieldRecheck?.fieldName] = t(rules.notMatchFieldRecheck.message);
+                } else {
+                    delete newErrors[rules.notMatchFieldRecheck?.fieldName];
+                }*/
+            } else if (rules.notMatchFieldRecheckSelf?.fieldName && value == values[rules.notMatchFieldRecheckSelf?.fieldName]) {
+                newErrors[rules.notMatchFieldRecheckSelf?.fieldName] = t(rules.notMatchFieldRecheckSelf.message);
+               /* if (value == values[rules.notMatchFieldRecheckSelf?.fieldName]) {
+                    newErrors[rules.notMatchFieldRecheckSelf?.fieldName] = t(rules.notMatchFieldRecheckSelf.message);
+                } else {
+                    delete newErrors[rules.notMatchFieldRecheckSelf?.fieldName];
+                }*/
             } else {
                 delete newErrors[name];
+                if (rules.matchFieldRecheck?.fieldName) {
+                    delete newErrors[rules.matchFieldRecheck?.fieldName];
+                }
+                if (rules.notMatchFieldRecheck?.fieldName) {
+                    delete newErrors[rules.notMatchFieldRecheck?.fieldName];
+                }
+                if (rules.notMatchFieldRecheckSelf?.fieldName) {
+                    delete newErrors[rules.notMatchFieldRecheckSelf?.fieldName];
+                }
             }
         }
         // Kiểm tra điều kiện maxLength
         setErrors(newErrors);
-
     };
 
     useEffect(() => {

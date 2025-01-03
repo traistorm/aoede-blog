@@ -65,7 +65,7 @@ export default function Contact({ settings, setAlertDataFunction, handleErrorFun
             reloadForm();
         }, (err) => {
             setAlertDataFunction("error", tTranslation("contact.submitContactError"));
-            console.log(err);
+            //console.log(err);
         })
     }
 

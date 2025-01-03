@@ -4,5 +4,10 @@
     "MissingSignUpInfo": "Missing user registration information",
     "UsernameMin5Characters": "Username must be at least 5 characters",
     "PasswordWeak": "Oops! Password is not good enough"
+  },
+  "Password": {
+    "passwordNotChange": "Password is the same as current password",
+    "currentPasswordNotCorrect": "Current passwords do not match",
+    "reEnterPasswordNotMatch": "Re-entered password does not match"
   }
 }

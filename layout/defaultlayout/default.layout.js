@@ -21,7 +21,8 @@ export default function DefaultLayout({children}) {
     const dispatch = useDispatch();
     const router = useRouter();
     const { pathname } = router;
-    const { t } = useTranslation();
+    const { t: tTranslation, i18n } = useTranslation();
+    const { t: tError } = useTranslation('error');
     useEffect(() => {
         if (pathname.includes('/home') || pathname === "/") {
             setSelectedPage("home");
@@ -56,7 +57,7 @@ export default function DefaultLayout({children}) {
     };
 
     const handleErrorFunction = (err) => {
-        const errorMessage = t(`${err.entityName}.${err.errorKey}`);
+        const errorMessage = tError(`${err.entityName}.${err.errorKey}`);
         if (errorMessage) {
             setAlertDataFunction("error", errorMessage);
         } else {
@@ -70,7 +71,7 @@ export default function DefaultLayout({children}) {
     return (
         <>
             <div className="flex flex-col min-h-screen">
-                <Navbar/>
+                <Navbar setAlertDataFunction={setAlertDataFunction} handleErrorFunction={handleErrorFunction} />
                 {/* Nội dung trang chính */}
                 <div className="flex-1">
                     {React.cloneElement(children, {

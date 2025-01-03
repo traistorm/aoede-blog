@@ -5,7 +5,8 @@
     "PasswordWeak": "Oops! Mật khẩu chưa đủ tốt",
     "UsernameMin5Characters": "Tên đăng nhập tối thiểu 5 ký tự",
     "MissingSignUpInfo": "Chưa nhập đầy đủ thông tin đăng ký",
-    "JustSignUpSuccess": "Hãy đăng nhập để trải nghiệm"
+    "JustSignUpSuccess": "Hãy đăng nhập để trải nghiệm",
+    "newPasswordMatchCurrentPassword": "Mật khẩu phải khác mật khẩu hiện tại"
   },
   "Login": {
     "MissingLoginInfo": "Thiếu thông tin đăng nhập"
@@ -15,13 +16,24 @@
     "maxLength": "Must be at least ${variable} characters"
   },
   "blog": {
+    "changePasswordPopup": {
+      "changePasswordTitle": "Đổi mật khẩu",
+      "currentPassword": "Mật khẩu hiện tại",
+      "newPassword": "Mật khẩu mới",
+      "newPasswordRe": "Nhập lại mật khẩu mới",
+      "changePasswordButton": "Đổi mật khẩu",
+      "changePasswordSuccess": "Cập nhật mật khẩu thành công",
+      "changePasswordError": "Oops! Có vẻ như có gì đó bị hỏng. Đừng lo, không phải do bạn mà là do chúng tôi. Vui lòng thử lại!",
+      "newPasswordMatchCurrentPassword": "Mật khẩu phải khác mật khẩu hiện tại"
+    },
     "navbar": {
       "home": "Trang chủ",
       "article": "Bài viết",
       "contact": "Liên hệ",
       "login": "Đăng nhập",
       "createPost": "Tạo bài viết",
-      "logout": "Đăng xuất"
+      "logout": "Đăng xuất",
+      "changePassword": "Đổi mật khẩu"
     },
     "footer": {
       "previous": "Trang trước",
