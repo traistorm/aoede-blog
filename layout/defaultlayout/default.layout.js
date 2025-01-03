@@ -69,26 +69,33 @@ export default function DefaultLayout({children}) {
     }
     return (
         <>
-            <Navbar />
+            <div className="flex flex-col min-h-screen">
+                <Navbar/>
+                {/* Nội dung trang chính */}
+                <div className="flex-1">
+                    {React.cloneElement(children, {
+                        setAlertDataFunction: setAlertDataFunction,
+                        handleErrorFunction: handleErrorFunction,
+                    })}
+                </div>
 
-            <div>
-                {React.cloneElement(children, {setAlertDataFunction: setAlertDataFunction, handleErrorFunction: handleErrorFunction})}
+                <Footer/>
             </div>
-
-            <Footer />
             <Stack className="fixed" sx={{top: "10px", right: "10px", zIndex: 1000000, width: "400px"}} spacing={2}>
-                {alertData.map(alert => {
+                {alertData.map((alert, index) => {
                     return (
                         <>
                             {
                                 (alert.type === "updateSuccess" || alert.type === "createSuccess" || alert.type === "success") ? (
                                     <Alert
+                                        key={index}
                                         className={cx('transition-opacity duration-500 ease-in-out opacity-100', 'alert')}
                                         severity="success">
                                         {alert.content}
                                     </Alert>
                                 ) : (
                                     <Alert
+                                        key={index}
                                         className={cx('transition-opacity duration-500 ease-in-out opacity-100', 'alert')}
                                         severity="error">
                                         {alert.content}

@@ -11,6 +11,7 @@ import UploadImage from "../components/ui/upload-image";
 import {useRouter} from "next/router";
 import {useApiContext} from "../provider/apiContext";
 import {useTranslation} from "react-i18next";
+import {useSelector} from "react-redux";
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
 const initDataFrom = {
@@ -44,6 +45,7 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
     const [categoryOptions, setCategoryOptions] = useState([])
     const [selectedCategories, setSelectedCategories] = useState([]);
     const { callApi, toggleApiCall } = useApiContext();
+    const user = useSelector(state => state.user);
     const {
         values,
         errors,
@@ -84,6 +86,21 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
             handleErrorFunction(err);
             toggleApiCall(false);
         })
+    }
+
+    const [isHydrated, setIsHydrated] = useState(false);
+    useEffect(() => {
+        setIsHydrated(true); // Đặt `isHydrated` thành true sau khi component render trên client
+    }, []);
+
+    if (!isHydrated) {
+        return null; // Hoặc có thể trả về một loading spinner
+    }
+
+    if (user === null) {
+        // Chuyển hướng người dùng tới trang 403
+        router.push('/403');
+        return null;
     }
 
     // toggleApiCall(true);

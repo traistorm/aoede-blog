@@ -24,8 +24,27 @@ export default function Custom404() {
                 <link rel="canonical" href={`${domain}`}/>
                 <link rel="icon" href="/aoe-icon.ico"/>
             </Head>
-            <div className="flex justify-center">
-                <Image className="w-6/12 h-auto" src={images.notFound} alt={"not-found"} />
+            <div className="flex flex-col items-center justify-start">
+                {/* Hình ảnh và tiêu đề */}
+                <div className="w-full sm:w-8/12 md:w-6/12 lg:w-4/12 xl:w-4/12">
+                    <Image className="w-full h-auto object-contain" src={images.notFound} alt={"not-found"}/>
+                </div>
+
+                {/* Tiêu đề thông báo */}
+                <h1 className="mt-4 text-xl sm:text-2xl md:text-3xl lg:text-4xl text-center font-semibold text-gray-700">
+                    Oops! The page you're looking for doesn't exist.
+                </h1>
+
+                {/* Nội dung hướng dẫn */}
+                <p className="mt-4 text-sm sm:text-base md:text-lg text-center text-gray-500">
+                    Don't worry! Check out our <a href={`${domain}`} className="text-blue-500 underline">strategies and
+                    guides</a> on Age of Empires to get started.
+                </p>
+
+                {/* Dưới cùng sẽ căn xuống */}
+                <div className="mt-auto">
+                    {/* Thêm phần header hoặc các phần cần thiết cho layout */}
+                </div>
             </div>
         </>
     )

@@ -13,6 +13,7 @@ import {useTranslation} from "react-i18next";
 import {uploadFile} from "../../api/file.api";
 import {setUser} from "../../redux/action";
 import {Tooltip} from "react-tooltip";
+import GradientCircularProgress from "../../components/loading/GradientCircularProgress";
 
 const initDataFrom = {
     value: {
@@ -60,13 +61,15 @@ export default function Author({ settings, setAlertDataFunction, handleErrorFunc
     const saveAvatar = () => {
         let newProfile = { ...profile, avatarUrl: avatarUrlUpload };
         setProfile(newProfile);
-        setSavingProfile(true);
+        setSavingAvatar(true);
         updateProfileUser(newProfile).then((res) => {
             setAlertDataFunction("success", tTranslation("author.updateAvatarSuccess"));
             dispatch(setUser({...user, avatarUrl: avatarUrlUpload}));
             setAvatarUrlUpload(null);
+            setSavingAvatar(false);
         }, (err) => {
             setAlertDataFunction("error", tTranslation("author.updateAvatarFail"));
+            setSavingAvatar(false);
         })
     }
 
@@ -89,6 +92,7 @@ export default function Author({ settings, setAlertDataFunction, handleErrorFunc
                 setAlertDataFunction("success", tTranslation("author.updateProfileSuccess"));
             }, (err) => {
                 setAlertDataFunction("error", tTranslation("author.updateProfileFail"));
+                setSavingProfile(false);
             })
         } else {
             setSavingProfile(false);
@@ -119,6 +123,7 @@ export default function Author({ settings, setAlertDataFunction, handleErrorFunc
             setUploadingImage(true);
             uploadFile(file).then((res) => {
                 setAvatarUrlUpload(res);
+                setUploadingImage(false);
             }, (err) => {
                 setAlertDataFunction("uploadingFail", "Image upload failed");
                 setUploadingImage(false);
@@ -167,21 +172,26 @@ export default function Author({ settings, setAlertDataFunction, handleErrorFunc
                             {/* Overlay and Change Button */}
                             {
                                 user?.id === profile?.id && (
-                                    <div
-                                        className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition duration-300 rounded-full">
-                                        <label
-                                            htmlFor="upload-avatar"
-                                            className="text-white text-xl cursor-pointer hover:scale-110 transition duration-300"
-                                        >
-                                            <i className="bi bi-camera"></i>
-                                        </label>
-                                        <input
-                                            id="upload-avatar"
-                                            type="file"
-                                            accept="image/*"
-                                            className="hidden"
-                                            onChange={(e) => handleUploadAvatar(e)}
-                                        />
+                                    <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition duration-300 rounded-full">
+                                        {uploadingImage ? (
+                                            <GradientCircularProgress size={30} /> // Thay thế button bằng loader khi đang loading
+                                        ) : (
+                                            <>
+                                                <label
+                                                    htmlFor="upload-avatar"
+                                                    className="text-white text-xl cursor-pointer hover:scale-110 transition duration-300"
+                                                >
+                                                    <i className="bi bi-camera"></i>
+                                                </label>
+                                                <input
+                                                    id="upload-avatar"
+                                                    type="file"
+                                                    accept="image/*"
+                                                    className="hidden"
+                                                    onChange={(e) => handleUploadAvatar(e)}
+                                                />
+                                            </>
+                                        )}
                                     </div>
                                 )
                             }
@@ -206,6 +216,7 @@ export default function Author({ settings, setAlertDataFunction, handleErrorFunc
                                 {avatarUrlUpload && (
                                     <>
                                         <button
+                                            disabled={savingAvatar}
                                             id={"save-avatar-btn"}
                                             className="text-green-500 hover:text-green-700 transition duration-300"
                                             onClick={saveAvatar}
