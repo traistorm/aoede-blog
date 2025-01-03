@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      
+        <url>
+          <loc>http://localhost/</loc>
+          <priority>1</priority>
+        </url>
+      
+        <url>
+          <loc>http://localhost/about</loc>
+          <priority>0.8</priority>
+        </url>
+      
+        <url>
+          <loc>http://localhost/contact</loc>
+          <priority>0.8</priority>
+        </url>
+      
+        <url>
+          <loc>http://localhost/login</loc>
+          <priority>0.7</priority>
+        </url>
+      
+        <url>
+          <loc>http://localhost/article/5-effective-brain-recharging-activities-no-one-is-talking-about</loc>
+          <priority>0.6</priority>
+        </url>
+      
+        <url>
+          <loc>http://localhost/author/traistorm</loc>
+          <priority>0.6</priority>
+        </url>
+      
+        <url>
+          <loc>http://localhost/404</loc>
+          <priority>0.1</priority>
+        </url>
+      
+    </urlset>
