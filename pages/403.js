@@ -31,13 +31,14 @@ export default function Custom403() {
                 </div>
 
                 {/* Tiêu đề thông báo */}
-                <h1 className="mt-4 text-xl sm:text-2xl md:text-3xl lg:text-4xl text-center font-semibold text-gray-700">
+                <h1 className="mt-4 text-xl sm:text-2xl md:text-3xl lg:text-4xl text-center font-semibold text-gray-700 dark:text-gray-300">
                     Oops! You don't have permission to access this page.
                 </h1>
 
                 {/* Nội dung hướng dẫn */}
-                <p className="mt-4 text-sm sm:text-base md:text-lg text-center text-gray-500">
-                    Don't worry! Check out our <a href={`${domain}`} className="text-blue-500 underline">strategies and
+                <p className="mt-4 text-sm sm:text-base md:text-lg text-center text-gray-500 dark:text-gray-400">
+                    Don't worry! Check out our <a href={`${domain}`}
+                                                  className="text-blue-500 underline dark:text-blue-400">strategies and
                     guides</a> on Age of Empires to get started.
                 </p>
 
