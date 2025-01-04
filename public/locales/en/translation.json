@@ -2,11 +2,18 @@
   "SignUp": {
     "PasswordNotMatch": "Passwords do not match",
     "signUpSuccess": "Account registration successful",
-    "PasswordWeak": "Oops! Password is not good enough",
-    "UsernameMin5Characters": "Username must be at least 5 characters",
+    "PasswordWeak": "Password must be at least 8 characters, with an uppercase letter and a special character",
+    "UsernameMin5CharactersAndOneChar": "Username must be at least 5 characters long and contain at least 1 valid character",
     "MissingSignUpInfo": "Registration information not fully entered",
-    "JustSignUpSuccess": "Please login to experience",
-    "newPasswordMatchCurrentPassword": "Password must be different from current password"
+    "JustSignUpSuccess": "You have successfully registered! Please login to experience",
+    "newPasswordMatchCurrentPassword": "Password must be different from current password",
+    "AlreadyAMember": "If you're already a member, log in easily now.",
+    "Login": "Login",
+    "SignUpMessage": "Sign up for an account here to post, comment, and more.",
+    "SignUp": "Sign up",
+    "DontHaveAccount": "If you don't have an account, sign up here.",
+    "ForgetPassword": "Forgot your password?",
+    "AlreadyHaveAccount": "If you already have an account, log in here."
   },
   "Login": {
     "MissingLoginInfo": "Missing login information"

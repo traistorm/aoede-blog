@@ -138,7 +138,7 @@ export default function PostDetail ({}) {
                           content="Get expert tips and strategies to master Age of Empires (AoE) and dominate your opponents with ease."/>
                     <meta name="twitter:image" content="/images/bg-home.jpg.jpg"/>
                     <link rel="canonical" href={`${domain}/article/${post.title}`}/>
-                    <link rel="icon" href="/aoe-icon.ico"/>
+                    <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
                 </Head>
                 <Container className="!pt-0">
                 <div className="mx-auto max-w-screen-md">
@@ -210,24 +210,27 @@ export default function PostDetail ({}) {
                 <meta property="og:title" content="Age of Empires Blog - Strategies & Skills to Dominate AoE"/>
                 <meta property="og:description"
                       content="Comprehensive guides on Age of Empires (AoE) strategies, tips, and expert advice to enhance your gameplay and build the ultimate empire."/>
-                <meta property="og:image" content="/images/bg-home.jpg.jpg"/>
+                <meta property="og:image" content="/images/bg-home.jpg"/>
                 <meta property="og:url" content="https://traistorm.io.vn"/>
                 <meta property="og:type" content="website"/>
                 <meta name="twitter:card" content="summary_large_image"/>
                 <meta name="twitter:title" content="Age of Empires Blog - All About AoE Strategies"/>
                 <meta name="twitter:description"
                       content="Get expert tips and strategies to master Age of Empires (AoE) and dominate your opponents with ease."/>
-                <meta name="twitter:image" content="/images/bg-home.jpg.jpg"/>
+                <meta name="twitter:image" content="/images/bg-home.jpg"/>
                 <link rel="canonical" href="https://traistorm.io.vn"/>
-                <link rel="icon" href="/aoe-icon.ico"/>
+                <link rel="icon" href="/favicon-48x48.ico" type="image/x-icon" sizes="48x48"/>
+                <link rel="icon" href="/favicon-96x96.ico" type="image/x-icon" sizes="96x96"/>
+                <link rel="icon" href="/favicon-144x144.ico" type="image/x-icon" sizes="144x144"/>
+                <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
             </Head>
             {
-                articleNotFound? (
+                articleNotFound ? (
                     <>
                         <Container className="!pt-0 min-h-[70vh]">
                             <div className="mx-auto max-w-screen-md">
                                 <div className="p-5 flex items-center justify-center h-[60vh] rounded-lg">
-                                    <div className="text-center">
+                                <div className="text-center">
                                         <img
                                             src="/images/not-found-article-no-bg.gif"
                                             alt="Article Not Found"
@@ -291,7 +294,8 @@ export default function PostDetail ({}) {
                                                     dateTime={post?.created || post.created}>
                                                     {formatDatePattern(post?.created, "MMMM dd, yyyy")}
                                                 </time>
-                                                <span className="italic">· {post.readingTimeMinute || "5"} min read</span>
+                                                <span className="italic">· {post?.readingTimeMinute || "5"} min read</span>
+                                                <span className="italic">· {post?.viewCount} views</span>
                                             </div>
                                         </div>
                                     </div>
@@ -320,16 +324,16 @@ export default function PostDetail ({}) {
                                              dangerouslySetInnerHTML={{__html: post.content}}></div>
                                     )
                                 }
-                                <div className="prose mx-auto my-3 dark:prose-invert prose-a:text-blue-600 space-x-3">
+                                <div className="prose mx-auto my-3 dark:prose-invert prose-a:text-blue-600 space-x-4">
                                     <i
                                         id={"share-icon"}
                                         onClick={copyLinkThisPost}
-                                        className="bi bi-share cursor-pointer text-gray-600 hover:text-blue-500 transition-colors duration-300"
+                                        className="bi bi-share text-xl cursor-pointer text-gray-600 dark:text-white hover:text-blue-500 transition-colors duration-300"
                                     ></i>
                                     <i
                                         id={"report-icon"}
                                         onClick={reportThisArticle}
-                                        className="bi bi-flag cursor-pointer text-gray-600 hover:text-blue-500 transition-colors duration-300"
+                                        className="bi bi-flag text-xl cursor-pointer text-gray-600 dark:text-white hover:text-blue-500 transition-colors duration-300"
                                     ></i>
                                     <Tooltip anchorSelect="#share-icon" place="top">
                                         {tooltipShareText}

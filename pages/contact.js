@@ -88,19 +88,22 @@ export default function Contact({ settings, setAlertDataFunction, handleErrorFun
                 <meta property="og:title" content="Contact Us - Age of Empires Blog"/>
                 <meta property="og:description"
                       content="Reach out to us for inquiries, support, or collaboration. We're here to help you!"/>
-                <meta property="og:image" content="/images/contact-banner.jpg"/>
+                <meta property="og:image" content="/images/bg-home.jpg"/>
                 <meta property="og:url" content={`${domain}/contact`}/>
                 <meta property="og:type" content="website"/>
                 <meta name="twitter:card" content="summary_large_image"/>
                 <meta name="twitter:title" content="Contact Us - Age of Empires Blog"/>
                 <meta name="twitter:description"
                       content="Have questions or need help? Get in touch with Age of Empires Blog for any inquiries or support."/>
-                <meta name="twitter:image" content="/images/contact-banner.jpg"/>
+                <meta name="twitter:image" content="/images/bg-home.jpg"/>
                 <link rel="canonical" href={`${domain}/contact`}/>
-                <link rel="icon" href="/aoe-icon.ico"/>
+                <link rel="icon" href="/favicon-48x48.ico" type="image/x-icon" sizes="48x48"/>
+                <link rel="icon" href="/favicon-96x96.ico" type="image/x-icon" sizes="96x96"/>
+                <link rel="icon" href="/favicon-144x144.ico" type="image/x-icon" sizes="144x144"/>
+                <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
             </Head>
             <Container>
-            <ContainerPage>
+                <ContainerPage>
                     <h1 className="mt-2 mb-3 text-3xl font-semibold tracking-tight text-center lg:leading-snug text-brand-primary lg:text-4xl dark:text-white">
                         {tTranslation('blog.description.contact.weWouldLoveToHearFromYou')}
                     </h1>
@@ -110,8 +113,8 @@ export default function Contact({ settings, setAlertDataFunction, handleErrorFun
                         </p>
                     </div>
 
-                    <div className="grid my-10 md:grid-cols-2">
-                        <div className="my-10">
+                    <div className="grid my-10 md:grid-cols-2 grid-cols-1">
+                        <div className="my-10 hidden md:block">
                             <h2 className="text-2xl font-semibold dark:text-white">
                                 {tTranslation("contact.GiveUsAShout")}
                             </h2>

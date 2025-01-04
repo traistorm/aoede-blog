@@ -2,11 +2,18 @@
   "SignUp": {
     "PasswordNotMatch": "Mật khẩu không khớp",
     "signUpSuccess": "Đăng ký tài khoản thành công",
-    "PasswordWeak": "Oops! Mật khẩu chưa đủ tốt",
-    "UsernameMin5Characters": "Tên đăng nhập tối thiểu 5 ký tự",
+    "PasswordWeak": "Mật khẩu phải có ít nhất 8 ký tự, bao gồm chữ hoa và ký tự đặc biệt",
+    "UsernameMin5Characters": "Tên đăng ký phải có ít nhất 5 ký tự và chứa ít nhất 1 ký tự hợp lệ",
     "MissingSignUpInfo": "Chưa nhập đầy đủ thông tin đăng ký",
-    "JustSignUpSuccess": "Hãy đăng nhập để trải nghiệm",
-    "newPasswordMatchCurrentPassword": "Mật khẩu phải khác mật khẩu hiện tại"
+    "JustSignUpSuccess": "Bạn đã đăng ký thành công! Hãy đăng nhập để trải nghiệm",
+    "newPasswordMatchCurrentPassword": "Mật khẩu phải khác mật khẩu hiện tại",
+    "AlreadyAMember": "If you're already a member, log in easily now.",
+    "Login": "Login",
+    "SignUpMessage": "Sign up for an account here to post, comment, and more.",
+    "SignUp": "Sign up",
+    "DontHaveAccount": "If you don't have an account, sign up here.",
+    "ForgetPassword": "Forgot your password?",
+    "AlreadyHaveAccount": "If you already have an account, log in here."
   },
   "Login": {
     "MissingLoginInfo": "Thiếu thông tin đăng nhập"

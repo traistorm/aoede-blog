@@ -1,7 +1,7 @@
 import Container from "../components/container";
 import DefaultLayout from "../layout/defaultlayout/default.layout";
 import ContainerPage from "../components/container-page";
-import {useEffect, useState} from "react";
+import React, {useEffect, useState} from "react";
 import dynamic from 'next/dynamic';
 import 'react-quill/dist/quill.snow.css';
 import useFormValidate from "../hook/useFormValidate";
@@ -12,6 +12,7 @@ import {useRouter} from "next/router";
 import {useApiContext} from "../provider/apiContext";
 import {useTranslation} from "react-i18next";
 import {useSelector} from "react-redux";
+import Head from "next/head";
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
 const initDataFrom = {
@@ -40,6 +41,7 @@ const initDataFrom = {
 };
 
 export default function CreatePost({setAlertDataFunction, handleErrorFunction}) {
+    const domain = process.env.NEXT_PUBLIC_DOMAIN; // Lấy giá trị từ biến môi trường
     const { t, i18n } = useTranslation('translation');
     const [creatingNewPost, setCreatingNewPost] = useState(false);
     const router = useRouter();
@@ -107,92 +109,111 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
     // toggleApiCall(true);
 
     return (
-        <Container>
-            <ContainerPage>
-                <div className="text-center mb-5">
-                    <p className="playpen-sans-font text-center text-xl font-semibold tracking-tight dark:text-white lg:text-2xl lg:leading-snug">
-                        Your Space to Create a Blog Post Begins Here!
-                    </p>
-                </div>
-                <div className="mb-5">
-                    <label htmlFor="email_address" className="sr-only">
-                        Title
-                    </label>
-                    <input
-                        id="title"
-                        type="text"
-                        placeholder="Enter the title of the post"
-                        value={values?.title}
-                        {...register('title', 'input', initDataFrom.rules.title)}
-                        className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
-                            errors?.title
-                                ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
-                                : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
-                        }`}
-                    />
-                    {errors?.title && (
-                        <div className="mt-1 text-red-600">
-                            <small>{errors?.title}</small>
-                        </div>
-                    )}
-                </div>
-                <div className="mb-5">
-                    <label htmlFor="email_address" className="sr-only">
-                        Description
-                    </label>
-                    <input
-                        id="description"
-                        type="text"
-                        placeholder="Enter a brief description for the post.."
-                        value={values?.description}
-                        {...register('description', 'input', { required: true, minLength: 20, maxLength: 100 })}
-                        className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
-                            errors?.description
-                                ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
-                                : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
-                        }`}
-                    />
-                    {errors?.description && (
-                        <div className="mt-1 text-red-600">
-                            <small>{errors?.description}</small>
-                        </div>
-                    )}
-                </div>
-                <div className="mb-5">
-                    <Dropdown
-                        selectedOptions={selectedCategories}
-                        setSelectedOptions={setSelectedCategories}
-                        errors={errors}
-                        options={categoryOptions}
-                        placeholder={"Select a article category"}
-                        onChange={(selectedOptions) => {
-                            const event = {
-                                target: { name: 'categories', value: selectedOptions || [] },
-                            };
-                            register('categories', 'dropdown', {required: true}).onChange(event);
-                        }}
-                        onFocus={(selectedOptions) => {
-                            const event = {
-                                target: { name: 'categories', value: selectedOptions || [] },
-                            };
-                            register('categories', 'dropdown', {required: true}).onFocus(event);
-                        }}
-                        onBlur={(selectedOptions) => {
-                            const event = {
-                                target: { name: 'categories', value: selectedOptions || [] },
-                            };
-                            register('categories', 'dropdown', {required: true}).onBlur(event);
-                        }}
-                    >
-                    </Dropdown>
-                    {errors?.categories && (
-                        <div className="mt-1 text-red-600">
-                            <small>{errors?.categories}</small>
-                        </div>
-                    )}
-                </div>
-                <div className="mb-5">
-                    {/*<div className="flex items-center space-x-2">
+        <>
+            <Head>
+                <title>Create Post - Age of Empires Blog</title>
+                <meta name="description" content="Create a new post on Age of Empires Blog. Share your strategies, tips, and gameplay experiences with the community."/>
+                <meta property="og:title" content="Create Post - Age of Empires Blog"/>
+                <meta property="og:description" content="Share your expert tips and strategies by creating a new post on Age of Empires Blog."/>
+                <meta property="og:image" content="/images/bg-home.jpg"/>
+                <meta property="og:url" content={`${domain}/create-post`}/>
+                <meta property="og:type" content="website"/>
+                <meta name="twitter:card" content="summary_large_image"/>
+                <meta name="twitter:title" content="Create Post - Age of Empires Blog"/>
+                <meta name="twitter:description" content="Contribute your insights and strategies by creating a post on Age of Empires Blog."/>
+                <meta name="twitter:image" content="/images/bg-home.jpg"/>
+                <link rel="canonical" href={`${domain}/create-post`}/>
+                <link rel="icon" href="/favicon-48x48.ico" type="image/x-icon" sizes="48x48"/>
+                <link rel="icon" href="/favicon-96x96.ico" type="image/x-icon" sizes="96x96"/>
+                <link rel="icon" href="/favicon-144x144.ico" type="image/x-icon" sizes="144x144"/>
+                <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+            </Head>
+            <Container>
+                <ContainerPage>
+                    <div className="text-center mb-5">
+                        <p className="playpen-sans-font text-center text-xl font-semibold tracking-tight dark:text-white lg:text-2xl lg:leading-snug">
+                            Your Space to Create a Blog Post Begins Here!
+                        </p>
+                    </div>
+                    <div className="mb-5">
+                        <label htmlFor="email_address" className="sr-only">
+                            Title
+                        </label>
+                        <input
+                            id="title"
+                            type="text"
+                            placeholder="Enter the title of the post"
+                            value={values?.title}
+                            {...register('title', 'input', initDataFrom.rules.title)}
+                            className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
+                                errors?.title
+                                    ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
+                                    : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
+                            }`}
+                        />
+                        {errors?.title && (
+                            <div className="mt-1 text-red-600">
+                                <small>{errors?.title}</small>
+                            </div>
+                        )}
+                    </div>
+                    <div className="mb-5">
+                        <label htmlFor="email_address" className="sr-only">
+                            Description
+                        </label>
+                        <input
+                            id="description"
+                            type="text"
+                            placeholder="Enter a brief description for the post.."
+                            value={values?.description}
+                            {...register('description', 'input', { required: true, minLength: 20, maxLength: 100 })}
+                            className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
+                                errors?.description
+                                    ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
+                                    : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
+                            }`}
+                        />
+                        {errors?.description && (
+                            <div className="mt-1 text-red-600">
+                                <small>{errors?.description}</small>
+                            </div>
+                        )}
+                    </div>
+                    <div className="mb-5">
+                        <Dropdown
+                            selectedOptions={selectedCategories}
+                            setSelectedOptions={setSelectedCategories}
+                            errors={errors}
+                            options={categoryOptions}
+                            placeholder={"Select a article category"}
+                            onChange={(selectedOptions) => {
+                                const event = {
+                                    target: { name: 'categories', value: selectedOptions || [] },
+                                };
+                                register('categories', 'dropdown', {required: true}).onChange(event);
+                            }}
+                            onFocus={(selectedOptions) => {
+                                const event = {
+                                    target: { name: 'categories', value: selectedOptions || [] },
+                                };
+                                register('categories', 'dropdown', {required: true}).onFocus(event);
+                            }}
+                            onBlur={(selectedOptions) => {
+                                const event = {
+                                    target: { name: 'categories', value: selectedOptions || [] },
+                                };
+                                register('categories', 'dropdown', {required: true}).onBlur(event);
+                            }}
+                        >
+                        </Dropdown>
+                        {errors?.categories && (
+                            <div className="mt-1 text-red-600">
+                                <small>{errors?.categories}</small>
+                            </div>
+                        )}
+                    </div>
+                    <div className="mb-5">
+                        {/*<div className="flex items-center space-x-2">
                         <div className="whitespace-nowrap">Thumbnail image</div>
                         <UploadImage
                             error={errors}
@@ -214,79 +235,80 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
 
                         </UploadImage>
                     </div>*/}
-                    <UploadImage
-                        setAlertDataFunction={setAlertDataFunction}
-                        value={values?.thumbnailImage}
-                        placeholder="Choose a thumbnail"
-                        error={errors?.thumbnailImage}
-                        field={"thumbnailImageUrl"}
-                        setValues={setValues}
-                        onChange={(value) => {
-                            // Gọi onChange từ register
-                            const event = {
-                                target: {name: 'thumbnailImage', value: value || null},
-                            };
-                            register('thumbnailImage', 'image', {required: true,}).onChange({target: {value}});
-                        }}
-                        onFocus={(value) => {
-                            // Gọi onChange từ register
-                            const event = {
-                                target: {name: 'thumbnailImage', value: value || null},
-                            };
-                            register('thumbnailImage', 'image', {required: true,}).onFocus({target: {value}});
-                        }}
-                    >
+                        <UploadImage
+                            setAlertDataFunction={setAlertDataFunction}
+                            value={values?.thumbnailImage}
+                            placeholder="Choose a thumbnail"
+                            error={errors?.thumbnailImage}
+                            field={"thumbnailImageUrl"}
+                            setValues={setValues}
+                            onChange={(value) => {
+                                // Gọi onChange từ register
+                                const event = {
+                                    target: {name: 'thumbnailImage', value: value || null},
+                                };
+                                register('thumbnailImage', 'image', {required: true,}).onChange({target: {value}});
+                            }}
+                            onFocus={(value) => {
+                                // Gọi onChange từ register
+                                const event = {
+                                    target: {name: 'thumbnailImage', value: value || null},
+                                };
+                                register('thumbnailImage', 'image', {required: true,}).onFocus({target: {value}});
+                            }}
+                        >
 
-                    </UploadImage>
-                    {errors?.thumbnailImage && (
-                        <div className="mt-1 text-red-600">
-                            <small>{errors?.thumbnailImage}</small>
-                        </div>
-                    )}
-                </div>
-                <div className="mb-5 custom-quill-editor">
-                    <ReactQuill
-                        placeholder="Enter the content of the post here..."
-                        id="content"
-                        value={values.content}
-                        onChange={(value) => {
-                            // Gọi onChange từ register
-                            register('content', 'input-react-quill', {
+                        </UploadImage>
+                        {errors?.thumbnailImage && (
+                            <div className="mt-1 text-red-600">
+                                <small>{errors?.thumbnailImage}</small>
+                            </div>
+                        )}
+                    </div>
+                    <div className="mb-5 custom-quill-editor">
+                        <ReactQuill
+                            placeholder="Enter the content of the post here..."
+                            id="content"
+                            value={values.content}
+                            onChange={(value) => {
+                                // Gọi onChange từ register
+                                register('content', 'input-react-quill', {
+                                    required: true,
+                                    minLength: 100,
+                                    maxLength: 2000
+                                }).onChange({target: {value}});
+                            }}
+                            onFocus={() => register('content', 'input-react-quill', {
                                 required: true,
                                 minLength: 100,
                                 maxLength: 2000
-                            }).onChange({target: {value}});
-                        }}
-                        onFocus={() => register('content', 'input-react-quill', {
-                            required: true,
-                            minLength: 100,
-                            maxLength: 2000
-                        }).onFocus()} // Gọi onFocus
-                        onBlur={() => register('content', 'input-react-quill', {
-                            required: true,
-                            minLength: 100, maxLength: 2000}).onBlur()}   // Gọi onBlur
-                        className={`border-2  ${
-                            errors?.content ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0' : 
-                                'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
-                        }`}
-                    />
-                    {errors?.content && (
-                        <div className="mt-1 text-red-600">
-                            <small>{errors?.content}</small>
-                        </div>
-                    )}
-                </div>
-                <button
-                    onClick={createNewPost}
-                    disabled={!isValid() || creatingNewPost}
-                    className={`py-4 font-semibold text-white transition-colors rounded-md pl-5 pr-5 pt-2 pb-2 
+                            }).onFocus()} // Gọi onFocus
+                            onBlur={() => register('content', 'input-react-quill', {
+                                required: true,
+                                minLength: 100, maxLength: 2000}).onBlur()}   // Gọi onBlur
+                            className={`border-2  ${
+                                errors?.content ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0' :
+                                    'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
+                            }`}
+                        />
+                        {errors?.content && (
+                            <div className="mt-1 text-red-600">
+                                <small>{errors?.content}</small>
+                            </div>
+                        )}
+                    </div>
+                    <button
+                        onClick={createNewPost}
+                        disabled={!isValid() || creatingNewPost}
+                        className={`py-4 font-semibold text-white transition-colors rounded-md pl-5 pr-5 pt-2 pb-2 
                     ${!isValid() || creatingNewPost ? 'bg-gray-400 ' : 'bg-gray-900 hover:bg-gray-800'} 
                     focus:outline-none focus:ring-offset-2 focus:ring focus:ring-gray-200 
                     dark:text-black ${!isValid() ? 'dark:bg-gray-600' : 'dark:bg-white '}`}>
-                    Post
-                </button>
-            </ContainerPage>
-        </Container>
+                        Post
+                    </button>
+                </ContainerPage>
+            </Container>
+        </>
     );
 }
 

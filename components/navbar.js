@@ -62,7 +62,7 @@ export default function Navbar({setAlertDataFunction, handleErrorFunction}) {
 
   const logout = () => {
     localStorage.removeItem('token');
-    router.push("/login")
+    window.location.reload(); // Tải lại trang hiện tại
   }
 
   const isActiveLink = (item) => {
@@ -96,6 +96,23 @@ export default function Navbar({setAlertDataFunction, handleErrorFunction}) {
           onClose={() => setIsPopupChangePasswordOpen(false)}
           changePasswordUser={changePassword}
       />
+      {/*<Transition
+          as={Fragment}
+          show={isPopupChangePasswordOpen} // Thêm prop show
+          enter="transition ease-out duration-100"
+          enterFrom="transform opacity-0 scale-95"
+          enterTo="transform opacity-100 scale-100"
+          leave="transition ease-in duration-75"
+          leaveFrom="transform opacity-100 scale-100"
+          leaveTo="transform opacity-0 scale-95"
+      >
+        <ChangePasswordPopup
+            isOpen={isPopupChangePasswordOpen}
+            setIsOpen={setIsPopupChangePasswordOpen}
+            onClose={() => setIsPopupChangePasswordOpen(false)}
+            changePasswordUser={changePassword}
+        />
+      </Transition>*/}
       <nav>
         <Disclosure>
           {({ open }) => (
@@ -300,13 +317,14 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                       {menu.label === translation('blog.navbar.login') && user && !mobile ? (
                           <Menu.Button className="outline-none transition-all focus:outline-none">
                             <div className="px-5 cursor-pointer transform transition duration-300 hover:scale-110">
-                              <Image
-                                  src={user?.avatarUrl? user.avatarUrl : "/images/avatar-default.png"}
-                                  alt={"avatar"}
-                                  className="rounded-full"
-                                  height={35}
-                                  width={35}
-                              />
+                              <div className="relative w-9 h-9">
+                                <Image
+                                    src={user?.avatarUrl ? user.avatarUrl : "/images/avatar-default.png"}
+                                    alt="avatar"
+                                    className="rounded-full object-cover"
+                                    fill
+                                />
+                              </div>
                             </div>
                           </Menu.Button>
                       ) : (

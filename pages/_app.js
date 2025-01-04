@@ -7,7 +7,8 @@ import {ThemeProvider} from "next-themes";
 import { I18nextProvider } from 'react-i18next';
 import i18n from '../i18n';
 import GradientCircularProgress from "../components/loading/GradientCircularProgress";
-import {ApiProvider, useApiContext} from "../provider/apiContext"; // Import file cấu hình i18n
+import {ApiProvider, useApiContext} from "../provider/apiContext";
+import WatchRoute from "../components/watch-route/watch-route"; // Import file cấu hình i18n
 
 export default function App({ Component, pageProps }) {
     const router = useRouter()
@@ -46,6 +47,9 @@ export default function App({ Component, pageProps }) {
             <ThemeProvider attribute="class" defaultTheme="light">
                 <Provider store={store}>
                     <ApiProvider>
+                        <WatchRoute>
+
+                        </WatchRoute>
                         <MainLayout>
                             {getLayout(<Component {...pageProps} />)}
                         </MainLayout>

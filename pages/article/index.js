@@ -106,23 +106,26 @@ export default function Post({}) {
                 <meta property="og:title" content="Age of Empires Blog - Strategies & Skills to Dominate AoE"/>
                 <meta property="og:description"
                       content="Comprehensive guides on Age of Empires (AoE) strategies, tips, and expert advice to enhance your gameplay and build the ultimate empire."/>
-                <meta property="og:image" content="/images/bg-home.jpg.jpg"/>
+                <meta property="og:image" content="/images/bg-home.jpg"/>
                 <meta property="og:url" content={`${domain}/article`}/>
                 <meta property="og:type" content="website"/>
                 <meta name="twitter:card" content="summary_large_image"/>
                 <meta name="twitter:title" content="Age of Empires Blog - All About AoE Strategies"/>
                 <meta name="twitter:description"
                       content="Get expert tips and strategies to master Age of Empires (AoE) and dominate your opponents with ease."/>
-                <meta name="twitter:image" content="/images/bg-home.jpg.jpg"/>
+                <meta name="twitter:image" content="/images/bg-home.jpg"/>
                 <link rel="canonical" href={`${domain}/article`}/>
-                <link rel="icon" href="/aoe-icon.ico"/>
+                <link rel="icon" href="/favicon-48x48.ico" type="image/x-icon" sizes="48x48"/>
+                <link rel="icon" href="/favicon-96x96.ico" type="image/x-icon" sizes="96x96"/>
+                <link rel="icon" href="/favicon-144x144.ico" type="image/x-icon" sizes="144x144"/>
+                <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
             </Head>
             <Container className="relative">
                 <h1 className="playpen-sans-font text-center text-xl font-semibold tracking-tight dark:text-white lg:text-2xl lg:leading-snug">
                     {tTranslation('blog.description.blog.tacticsSkillsAndMore')}
                 </h1>
                 <div className="text-center">
-                    <p className="playpen-sans-font mt-2 text-lg">
+                <p className="playpen-sans-font mt-2 text-lg">
                         {tTranslation('blog.description.blog.readWhatYouLikeHere')}
                     </p>
                 </div>

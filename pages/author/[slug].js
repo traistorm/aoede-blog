@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import {useCallback, useEffect, useState} from "react";
+import React, {useCallback, useEffect, useState} from "react";
 import {getProfile, getProfileByUsername, updateProfileUser} from "../../api/user.api";
 import Container from "../../components/container";
 import DefaultLayout from "../../layout/defaultlayout/default.layout";
@@ -16,12 +16,13 @@ import {Tooltip} from "react-tooltip";
 import GradientCircularProgress from "../../components/loading/GradientCircularProgress";
 
 const initDataFrom = {
+    fields: ["fullName", "bio"],
     value: {
         fullName: '',
         bio: '',
     },
     rules: {
-        fullName: { required: true, minLength: 5, maxLength: 20 },
+        fullName: { required: true, minLength: 5, maxLength: 15 },
         bio: { required: false, minLength: 5, maxLength: 100 },
     },
     types: {
@@ -43,6 +44,8 @@ export default function Author({ settings, setAlertDataFunction, handleErrorFunc
     const [savingAvatar, setSavingAvatar] = useState(false);
     const [uploadingImage, setUploadingImage] = useState(false);
     const [avatarUrlUpload, setAvatarUrlUpload] = useState(null);
+    const [isSaveProfileError, setIsSaveProfileError] = useState(false);
+
     useEffect(() => {
         if (router.query.slug) {
             getProfileByUsername(router.query.slug).then((res) => {
@@ -57,6 +60,7 @@ export default function Author({ settings, setAlertDataFunction, handleErrorFunc
         setIsEditingProfile(true);
         values.fullName = profile.fullName;
         values.bio = profile.bio;
+        isValid();
     }
     const saveAvatar = () => {
         let newProfile = { ...profile, avatarUrl: avatarUrlUpload };
@@ -81,7 +85,7 @@ export default function Author({ settings, setAlertDataFunction, handleErrorFunc
         const isDifferent =
             newProfile.fullName !== profile.fullName ||
             newProfile.bio !== profile.bio;
-        if (isDifferent) {
+        if (isDifferent || isSaveProfileError) {
             // Update profile
             newProfile = { ...profile, ...newProfile };
             setProfile(newProfile);
@@ -90,9 +94,12 @@ export default function Author({ settings, setAlertDataFunction, handleErrorFunc
                 setSavingProfile(false);
                 setIsEditingProfile(false);
                 setAlertDataFunction("success", tTranslation("author.updateProfileSuccess"));
+                setIsSaveProfileError(false);
+                dispatch(setUser({...user, fullName: newProfile.fullName, bio: newProfile.bio}));
             }, (err) => {
-                setAlertDataFunction("error", tTranslation("author.updateProfileFail"));
+                handleErrorFunction(err.response.data)
                 setSavingProfile(false);
+                setIsSaveProfileError(true);
             })
         } else {
             setSavingProfile(false);
@@ -143,22 +150,31 @@ export default function Author({ settings, setAlertDataFunction, handleErrorFunc
     return (
         <Container>
             <Head>
-                <title>{profile?.fullName? `${profile?.fullName} - Articles and Strategies on Age of Empires Blog` : "Articles and Strategies on Age of Empires Blog"}</title>
+                <title>{profile?.fullName ? `${profile?.fullName} - Articles and Strategies on Age of Empires Blog` : "Articles and Strategies on Age of Empires Blog"}</title>
                 <meta name="description"
                       content={`Explore the articles and strategies shared by ${profile?.fullName} on Age of Empires (AoE).`}/>
-                <meta property="og:title" content={profile?.fullName? `${profile?.fullName} - Articles on AoE` : "Articles on AoE"}/>
+                <meta property="og:title"
+                      content={profile?.fullName ? `${profile?.fullName} - Articles on AoE` : "Articles on AoE"}/>
                 <meta property="og:description"
                       content={`Explore the articles and strategies shared by ${profile?.fullName} on Age of Empires (AoE).`}/>
                 <meta property="og:image" content={profile?.avatarUrl}/>
                 <meta property="og:url" content={`${domain}/author/${profile?.username}`}/>
                 <meta property="og:type" content="website"/>
+                <meta name="twitter:card" content="summary_large_image"/>
+                <meta name="twitter:title" content="Age of Empires Blog - All About AoE Strategies"/>
+                <meta name="twitter:description"
+                      content="Get expert tips and strategies to master Age of Empires (AoE) and dominate your opponents with ease."/>
+                <meta name="twitter:image" content="/images/bg-home.jpg"/>
                 <link rel="canonical" href={`${domain}/contact`}/>
-                <link rel="icon" href="/aoe-icon.ico"/>
+                <link rel="icon" href="/favicon-48x48.ico" type="image/x-icon" sizes="48x48"/>
+                <link rel="icon" href="/favicon-96x96.ico" type="image/x-icon" sizes="96x96"/>
+                <link rel="icon" href="/favicon-144x144.ico" type="image/x-icon" sizes="144x144"/>
+                <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
             </Head>
             <ContainerPage>
                 <div className="flex flex-col items-center justify-center">
                     {/* Avatar */}
-                    {isLoading? (
+                    {isLoading ? (
                         <div className="h-20 w-20 animate-pulse rounded-full bg-gray-300 dark:bg-gray-700"/>
                     ) : (
                         <div className="relative h-40 w-40 overflow-hidden rounded-full group">
@@ -272,14 +288,14 @@ export default function Author({ settings, setAlertDataFunction, handleErrorFunc
                                         value={values.fullName}
                                         {...register('fullName', 'input', initDataFrom.rules.fullName)}
                                         className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
-                                            errors.fullName
+                                            errors?.fullName
                                                 ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
                                                 : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
                                         }`}
                                     />
-                                    {errors.fullName && (
+                                    {errors?.fullName && (
                                         <div className="mt-1 text-red-600">
-                                            <small>{errors.fullName}</small>
+                                            <small>{errors?.fullName}</small>
                                         </div>
                                     )}
                                 </div>
@@ -290,15 +306,15 @@ export default function Author({ settings, setAlertDataFunction, handleErrorFunc
                                         value={values.bio}
                                         {...register('bio', 'input', initDataFrom.rules.bio)}
                                         className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
-                                            errors.bio
+                                            errors?.bio
                                                 ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
                                                 : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
                                         }`}
                                     />
-                                    {errors.bio && (
+                                    {errors?.bio && (
                                         <div className="mt-1 text-red-600">
                                             {" "}
-                                            <small>{errors.bio}</small>
+                                            <small>{errors?.bio}</small>
                                         </div>
                                     )}
                                 </div>
@@ -312,7 +328,10 @@ export default function Author({ settings, setAlertDataFunction, handleErrorFunc
                                         {tTranslation("author.saveProfileButton")}
                                     </button>
                                     <button
-                                        onClick={() => {setIsEditingProfile(false)}}
+                                        onClick={() => {
+                                            setIsEditingProfile(false);
+                                            reloadForm();
+                                        }}
                                         type="submit"
                                         className={`cursor-pointer py-3 font-semibold text-white transition-colors bg-gray-900 rounded-md hover:bg-gray-800 focus:outline-none focus:ring-offset-2 focus:ring focus:ring-gray-200 px-7 dark:bg-white dark:text-black`}>
                                         {tTranslation("author.cancelEditProfileButton")}

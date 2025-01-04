@@ -80,7 +80,9 @@ const ChangePasswordPopup: React.FC<ChangePasswordPopupProps> = ({ isOpen, setIs
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+        <div className={`change-password-popup fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50 transition-all duration-500 ease-in-out transform ${
+            isOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+        }`}>
             <div ref={popupRef}
                 className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg w-96">
                 <h2 className="text-xl text-center font-bold mb-4 text-gray-700 dark:text-gray-200">
@@ -132,14 +134,14 @@ const ChangePasswordPopup: React.FC<ChangePasswordPopupProps> = ({ isOpen, setIs
                             value={values.newPassword}
                             {...register('newPassword', 'input', initDataFrom.rules.newPassword)}
                             className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
-                                errors.newPassword
+                                errors?.newPassword
                                     ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
                                     : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
                             }`}
                         />
-                        {errors.newPassword && (
+                        {errors?.newPassword && (
                             <div className="mt-1 text-red-600">
-                                <small>{errors.newPassword}</small>
+                                <small>{errors?.newPassword}</small>
                             </div>
                         )}
                         {/*<input
@@ -164,14 +166,14 @@ const ChangePasswordPopup: React.FC<ChangePasswordPopupProps> = ({ isOpen, setIs
                             value={values.newPasswordRe}
                             {...register('newPasswordRe', 'input', initDataFrom.rules.newPasswordRe)}
                             className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
-                                errors.newPasswordRe
+                                errors?.newPasswordRe
                                     ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
                                     : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
                             }`}
                         />
-                        {errors.newPasswordRe && (
+                        {errors?.newPasswordRe && (
                             <div className="mt-1 text-red-600">
-                                <small>{errors.newPasswordRe}</small>
+                                <small>{errors?.newPasswordRe}</small>
                             </div>
                         )}
                         {/*<input

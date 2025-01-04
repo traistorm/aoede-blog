@@ -24,6 +24,7 @@ export const signUp = async (username, password) => {
         return response.data;
     } catch (error) {
         console.error('Error create article:', error);
+        throw error;
     }
 };
 
@@ -44,6 +45,7 @@ export const getProfile = async (profileId) => {
         return response.data;
     } catch (error) {
         console.error('Error fetching data:', error);
+        throw error;
     }
 };
 
@@ -58,7 +60,7 @@ export const getProfileByUsername = async (username) => {
 
 export const updateProfileUser = async (profile) => {
     try {
-        const response = await axiosInstance.post('/api/user', profile);
+        const response = await axiosInstance.post('/api/user/update-information', profile);
         return response.data;
     } catch (error) {
         console.error('Error create article:', error);

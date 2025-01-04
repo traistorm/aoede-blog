@@ -57,15 +57,17 @@ export default function Home({user}) {
                 <meta property="og:type" content="website"/>
                 <meta name="twitter:card" content="summary_large_image"/>
                 <meta name="twitter:title" content="Age of Empires Blog - All About AoE Strategies"/>
-                <meta name="twitter:description"
-                      content="Get expert tips and strategies to master Age of Empires (AoE) and dominate your opponents with ease."/>
+                <meta name="twitter:description" content="Get expert tips and strategies to master Age of Empires (AoE) and dominate your opponents with ease."/>
                 <meta name="twitter:image" content="/images/bg-home.jpg"/>
                 <link rel="canonical" href={`${domain}`}/>
-                <link rel="icon" href="/aoe-icon.ico"/>
+                <link rel="icon" href="/favicon-48x48.ico" type="image/x-icon" sizes="48x48"/>
+                <link rel="icon" href="/favicon-96x96.ico" type="image/x-icon" sizes="96x96"/>
+                <link rel="icon" href="/favicon-144x144.ico" type="image/x-icon" sizes="144x144"/>
+                <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
             </Head>
             {isLoading ? (
                 <Container>
-                <div className="mb-10">
+                    <div className="mb-10">
                         <p className="playpen-sans-font text-center text-xl font-semibold tracking-tight dark:text-white lg:text-2xl lg:leading-snug">
                             {tTranslation('blog.description.home.helloHopeYouFindSomethingInteresting')}
                         </p>

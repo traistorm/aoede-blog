@@ -9,14 +9,17 @@ import DefaultLayout from "../layout/defaultlayout/default.layout";
 import Home from "./index";
 import NoLayout from "../layout/nolayout/no.layout";
 import {useTranslation} from "react-i18next";
+import Head from "next/head";
 const cx = classNames.bind(styles)
 
 export default function Login({setAlertDataFunction, handleErrorFunction}) {
     //const { user, loading } = useUser();
+    const domain = process.env.NEXT_PUBLIC_DOMAIN; // Lấy giá trị từ biến môi trường
     const { t: tTranslation } = useTranslation();
     const router = useRouter();
     const dispatch = useDispatch();
     const user = useSelector(state => state.user);
+    const [isFirstTypingPasswordRe, setIsFirstTypingPasswordRe] = useState(false);
 
     // username, password
     const [username, setUsername] = useState("");
@@ -62,8 +65,10 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
     const onChangeUsernameSignUp = (e) => {
         let newUsernameSignUp = e.target.value.trim();
         setUsernameSignUp(newUsernameSignUp);
-        if (newUsernameSignUp.length < 5) {
-            setErrorsSignUp(tTranslation("SignUp.UsernameMin5Characters"));
+        const usernameRegex = /^[a-zA-Z0-9]+$/; // Kiểm tra ít nhất 1 ký tự (chữ cái hoặc số)
+
+        if (newUsernameSignUp.length < 5 || !usernameRegex.test(newUsernameSignUp)) {
+            setErrorsSignUp(tTranslation("SignUp.UsernameMin5CharactersAndOneChar"));
         } else {
             setErrorsSignUp("");
         }
@@ -77,7 +82,7 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
         if (newPasswordSignUp === undefined || newPasswordSignUp === "") {
             errorValue = "";
         } else {
-            if (newPasswordSignUp !== passwordReSignUp) {
+            if (newPasswordSignUp !== passwordReSignUp && isFirstTypingPasswordRe) {
                 errorValue = tTranslation(`SignUp.PasswordNotMatch`);
             } else {
                 errorValue = "";
@@ -109,8 +114,11 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
                 errorValue = "";
             }
         }
-
         setErrorsSignUp(errorValue);
+
+        if (!isFirstTypingPasswordRe) {
+            setIsFirstTypingPasswordRe(true);
+        }
     };
 
     const validateLoginInfo = () => {
@@ -128,11 +136,12 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
 
     const validateSignUpInfo = () => {
         // Validate username
+        const usernameRegex = /^[a-zA-Z0-9]+$/;
         if (usernameSignUp === undefined || usernameSignUp === "") {
             setErrorsSignUp(tTranslation("SignUp.MissingSignUpInfo"));
             return false;
-        } else if (usernameSignUp.length < 5) {
-            setErrorsSignUp(tTranslation("SignUp.UsernameMin5Characters"));
+        } else if (usernameSignUp.length < 5 || !usernameRegex.test(usernameSignUp)) {
+            setErrorsSignUp(tTranslation("SignUp.UsernameMin5CharactersAndOneChar"));
             return false;
         }
 
@@ -194,10 +203,14 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
         }
         login(username, password).then((res) => {
             // Save token
-            console.log(res.data)
             dispatch(setUser(res.data));
             localStorage.setItem("token", res.data.token);
-            router.push("/");
+            const lastVisitedPage = localStorage.getItem('lastVisitedPage');
+            if (lastVisitedPage) {
+                router.push(lastVisitedPage); // Chuyển hướng về trang trước đó
+            } else {
+                router.push('/'); // Nếu không có, chuyển hướng về trang chủ
+            }
         }, (err) => {
 
         })
@@ -209,6 +222,7 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
         }
         signUp(usernameSignUp, passwordSignUp).then((res) => {
             setAlertDataFunction("success", tTranslation("SignUp.signUpSuccess"));
+            setJustSignUpSuccess(true);
             setIsLoginPanel(true);
             clearSignUpForm();
         }, (err) => {
@@ -233,6 +247,24 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
     }
     return (
         <>
+            <Head>
+                <title>Login - Age of Empires Blog</title>
+                <meta name="description" content="Log in to your Age of Empires Blog account to access exclusive strategies, tips, and guides."/>
+                <meta property="og:title" content="Login - Age of Empires Blog"/>
+                <meta property="og:description" content="Log in to explore premium AoE content and enhance your gameplay."/>
+                <meta property="og:image" content="/images/bg-home.jpg"/>
+                <meta property="og:url" content={`${domain}/login`}/>
+                <meta property="og:type" content="website"/>
+                <meta name="twitter:card" content="summary_large_image"/>
+                <meta name="twitter:title" content="Login - Age of Empires Blog"/>
+                <meta name="twitter:description" content="Access your AoE account for personalized strategies and tips."/>
+                <meta name="twitter:image" content="/images/bg-home.jpg"/>
+                <link rel="canonical" href={`${domain}/login`}/>
+                <link rel="icon" href="/favicon-48x48.ico" type="image/x-icon" sizes="48x48"/>
+                <link rel="icon" href="/favicon-96x96.ico" type="image/x-icon" sizes="96x96"/>
+                <link rel="icon" href="/favicon-144x144.ico" type="image/x-icon" sizes="144x144"/>
+                <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+            </Head>
             {/*<div>
                 <div className="loading-container">
                     <div className="loading-icon"></div>
@@ -240,12 +272,12 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
                 </div>
             </div>*/}
             <section className={cx("bg-gray-100 min-h-screen flex box-border justify-center items-center", "bg-login")}>
-                <div className="m-5 bg-gray-200 rounded-2xl flex max-w-3xl p-5 items-center">
+            <div className="m-5 bg-gray-200 rounded-2xl flex max-w-3xl p-5 items-center">
                     {
                         isLoginPanel? (
                             <div className="md:w-1/2 px-8">
-                                <h2 className="font-bold text-3xl text-[#002D74]">Login</h2>
-                                <p className="text-sm mt-4 text-[#002D74]">If you already a member, easily log in now.</p>
+                                <h2 className="font-bold text-3xl text-[#002D74]">{tTranslation("SignUp.Login")}</h2>
+                                <p className="text-sm mt-4 text-[#002D74] italic">{tTranslation("SignUp.AlreadyAMember")}</p>
 
                                 <div className="flex flex-col gap-4">
                                     <input className="p-2 mt-8 rounded-xl border" type="text" name="email" placeholder="Username" value={username} onChange={onChangeUsername} />
@@ -324,19 +356,25 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
 
                             Login with Google
                         </button>*/}
-                                <div className="mt-10 text-sm border-b border-gray-500 py-5 playfair tooltip">Forget password?</div>
+                                <div className="mt-10 text-sm border-b border-gray-500 py-5 playfair tooltip">{tTranslation("SignUp.ForgetPassword")}</div>
 
                                 <div className="mt-4 text-sm flex justify-between items-center container-mr">
-                                    <p className="mr-3 md:mr-0">If you don't have an account...</p>
+                                    <p className="mr-3 text-sm text-black italic">{tTranslation("SignUp.DontHaveAccount")}</p>
                                     <button
-                                        onClick={() => {setIsLoginPanel(false)}}
+                                        onClick={() => {
+                                            setIsLoginPanel(false);
+                                            setErrorsLogin("");
+                                            setIsFirstTypingPasswordRe(false);
+                                            setJustSignUpSuccess(false);
+                                        }
+                                    }
                                         className="hover:border register text-white bg-[#002D74] hover:border-gray-400 rounded-xl py-2 px-5 hover:scale-110 hover:bg-[#002c7424] font-semibold duration-300">Register</button>
                                 </div>
                             </div>
                         ) : (
                             <div className="md:w-1/2 px-8">
-                                <h2 className="font-bold text-3xl text-[#002D74]">Sign up</h2>
-                                <p className="text-sm mt-4 text-[#002D74]">Sign up for an account here to post, comment and more.</p>
+                                <h2 className="font-bold text-3xl text-[#002D74]">{tTranslation("SignUp.SignUp")}</h2>
+                                <p className="text-sm mt-4 text-[#002D74] italic">{tTranslation("SignUp.SignUpMessage")}</p>
 
                                 <div className="flex flex-col gap-4">
                                     <input
@@ -449,9 +487,10 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
                                 <div className="mt-10 text-sm border-b border-gray-500 py-5 playfair tooltip"></div>
 
                                 <div className="mt-4 text-sm flex justify-between items-center container-mr">
-                                    <p className="mr-3 md:mr-0">If you have an account..</p>
+                                    <p className="mr-3 text-sm text-black italic">{tTranslation("SignUp.AlreadyHaveAccount")}</p>
                                     <button onClick={() => {
-                                        setIsLoginPanel(true)
+                                        setIsLoginPanel(true);
+                                        setErrorsLogin("");
                                     }}
                                             className="hover:border register text-white bg-[#002D74] hover:border-gray-400 rounded-xl py-2 px-5 hover:scale-110 hover:bg-[#002c7424] font-semibold duration-300">Login
                                     </button>
@@ -461,7 +500,7 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
                     }
                     <div className="md:block hidden w-1/2">
                         <img className="rounded-2xl max-h-[1600px]"
-                             src="https://images.unsplash.com/photo-1552010099-5dc86fcfaa38?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NzEyNjZ8MHwxfHNlYXJjaHwxfHxmcmVzaHxlbnwwfDF8fHwxNzEyMTU4MDk0fDA&ixlib=rb-4.0.3&q=80&w=1080"
+                             src="/images/bg-login-sub-1.jpg"
                              alt="login form image"/>
                     </div>
                 </div>

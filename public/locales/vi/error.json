@@ -2,7 +2,8 @@
   "User": {
     "UsernameExists": "Tên đăng nhập đã tồn tại",
     "MissingSignUpInfo": "Thiếu thông tin đăng ký user",
-    "UsernameMin5Characters": "Tên đăng nhập tối thiểu 5 ký tự",
+    "MissingUpdateInfo": "Thiếu thông tin cập nhật user",
+    "UsernameMin5CharactersAndOneChar": "Tên đăng ký phải có ít nhất 5 ký tự và chứa ít nhất 1 ký tự hợp lệ",
     "PasswordWeak": "Oops! Mật khẩu chưa đủ tốt"
   },
   "Password": {

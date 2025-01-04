@@ -15,14 +15,19 @@ export default function Custom404() {
                 <meta property="og:title" content="404 - Page Not Found | Age of Empires Blog"/>
                 <meta property="og:description"
                       content="Oops! We couldn't find the page you were looking for. Explore our Age of Empires strategies instead."/>
+                <meta property="og:image" content="/images/bg-home.jpg"/>
                 <meta property="og:url" content={`${domain}/404`}/>
                 <meta property="og:type" content="website"/>
                 <meta name="twitter:card" content="summary_large_image"/>
                 <meta name="twitter:title" content="404 - Page Not Found | Age of Empires Blog"/>
                 <meta name="twitter:description"
                       content="Oops! We couldn't find the page you were looking for. Check out our AoE guides instead."/>
+                <meta name="twitter:image" content="/images/bg-home.jpg"/>
                 <link rel="canonical" href={`${domain}`}/>
-                <link rel="icon" href="/aoe-icon.ico"/>
+                <link rel="icon" href="/favicon-48x48.ico" type="image/x-icon" sizes="48x48"/>
+                <link rel="icon" href="/favicon-96x96.ico" type="image/x-icon" sizes="96x96"/>
+                <link rel="icon" href="/favicon-144x144.ico" type="image/x-icon" sizes="144x144"/>
+                <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
             </Head>
             <div className="flex flex-col items-center justify-start">
                 {/* Hình ảnh và tiêu đề */}
