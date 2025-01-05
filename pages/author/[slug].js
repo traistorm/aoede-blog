@@ -50,7 +50,7 @@ export default function Author({ settings, setAlertDataFunction, handleErrorFunc
     useEffect(() => {
         if (router.query.slug) {
             getProfileByUsername(router.query.slug).then((res) => {
-                if (res.data) {
+                if (res) {
                     setProfile(res);
                 } else {
                     setIsAuthorNotFound(true);

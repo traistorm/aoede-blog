@@ -163,7 +163,11 @@ p {
   color: blue;
 }
 
-.dark .article-content span, p {
+.dark .article-content span {
+  color: white !important; /* Màu chữ trắng cho đoạn văn trong dark mode */
+}
+
+.dark .article-content p {
   color: white !important; /* Màu chữ trắng cho đoạn văn trong dark mode */
 }
 
