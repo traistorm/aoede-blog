@@ -49,7 +49,8 @@ if (envVariables) {
             { loc: '/contact', priority: 0.8 },
             { loc: '/login', priority: 0.7 },
             // Các dynamic URL giả định (sử dụng slug bài viết và tác giả)
-            { loc: '/article/5-effective-brain-recharging-activities-no-one-is-talking-about', priority: 0.6 },
+            { loc: '/article/centurions-in-age-of-empires-de:-strengths,-weaknesses,-and-strategies', priority: 0.6 },
+            { loc: '/article/choson-war-in-aoe-de:-strategies-and-tips-for-success', priority: 0.6 },
             { loc: '/author/traistorm', priority: 0.6 },
             // URL lỗi
             { loc: '/404', priority: 0.1 },
