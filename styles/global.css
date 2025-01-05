@@ -153,6 +153,21 @@ p {
   transform: scale(1);
 }
 
+.label.red {
+  color: red;
+}
+.label.green {
+  color: green;
+}
+.label.blue {
+  color: blue;
+}
+
+.dark .article-content span, p {
+  color: white !important; /* Màu chữ trắng cho đoạn văn trong dark mode */
+}
+
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

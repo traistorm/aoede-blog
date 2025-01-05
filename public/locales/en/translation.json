@@ -65,6 +65,9 @@
         "selectCategory": "Pick a Category",
         "notFoundArticle": "Oops! We couldn’t find the article!",
         "notFoundArticleGoHome": "Go Back to Home"
+      },
+      "author": {
+        "notFoundAuthor": "Oops! We couldn’t find the author!"
       }
     }
   },

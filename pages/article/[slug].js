@@ -320,7 +320,7 @@ export default function PostDetail ({}) {
                             <article className="mx-auto max-w-screen-md">
                                 {
                                     post?.content && (
-                                        <div className="prose mx-auto my-3 dark:prose-invert prose-a:text-blue-600"
+                                        <div className="prose mx-auto my-3 dark:prose-invert dark:text-white prose-a:text-blue-600 article-content"
                                              dangerouslySetInnerHTML={{__html: post.content}}></div>
                                     )
                                 }

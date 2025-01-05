@@ -64,6 +64,9 @@
         "selectCategory": "Tìm danh mục nào đó",
         "notFoundArticle": "Oops! Chúng tôi không thể tìm thấy bài viết!",
         "notFoundArticleGoHome": "Quay lại trang chủ"
+      },
+      "author": {
+        "notFoundAuthor": "Oops! Chúng tôi không thể tìm thấy tác giả!"
       }
     }
   },
