@@ -7,7 +7,14 @@ export default function Label(props) {
     orange: "text-orange-700",
     purple: "text-purple-600",
     pink: "text-pink-600",
-    teal: "text-teal-600"
+    teal: "text-teal-600",
+    yellow: "text-yellow-600",
+    red: "text-red-600",
+    violet: "text-violet-600",
+    sky: "text-sky-600",
+    lime: "text-lime-600",
+    gray: "text-gray-100",
+    zinc: "text-zinc-600"
   };
   const bgcolor = {
     green: "bg-emerald-50",
