@@ -69,6 +69,16 @@ export const updateProfileUser = async (profile) => {
     }
 };
 
+export const updateAvatarUser = async (profile) => {
+    try {
+        const response = await axiosInstance.post('/api/user/update-avatar', profile);
+        return response.data;
+    } catch (error) {
+        console.error('Error create article:', error);
+        throw error;
+    }
+};
+
 export const changePasswordUser = async ({currentPassword, newPassword, newPasswordRe}) => {
     try {
         const params = {

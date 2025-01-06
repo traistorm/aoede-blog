@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React, {useCallback, useEffect, useState} from "react";
-import {getProfile, getProfileByUsername, updateProfileUser} from "../../api/user.api";
+import {getProfile, getProfileByUsername, updateAvatarUser, updateProfileUser} from "../../api/user.api";
 import Container from "../../components/container";
 import DefaultLayout from "../../layout/defaultlayout/default.layout";
 import {useRouter} from "next/router";
@@ -71,7 +71,7 @@ export default function Author({ settings, setAlertDataFunction, handleErrorFunc
         let newProfile = { ...profile, avatarUrl: avatarUrlUpload };
         setProfile(newProfile);
         setSavingAvatar(true);
-        updateProfileUser(newProfile).then((res) => {
+        updateAvatarUser(newProfile).then((res) => {
             setAlertDataFunction("success", tTranslation("author.updateAvatarSuccess"));
             dispatch(setUser({...user, avatarUrl: avatarUrlUpload}));
             setAvatarUrlUpload(null);

@@ -212,7 +212,7 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
                 router.push('/'); // Nếu không có, chuyển hướng về trang chủ
             }
         }, (err) => {
-
+            setAlertDataFunction("error", tTranslation("Login.loginFailed"));
         })
     }
 

@@ -16,7 +16,8 @@
     "AlreadyHaveAccount": "If you already have an account, log in here."
   },
   "Login": {
-    "MissingLoginInfo": "Missing login information"
+    "MissingLoginInfo": "Missing login information",
+    "loginFailed": "Login failed, check username and password again"
   },
   "form": {
     "requiredField": "This field is required",
