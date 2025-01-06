@@ -7,5 +7,6 @@ export const countVisit = async (token) => {
         return response.data;
     } catch (error) {
         console.error('Error create article:', error);
+        throw error;
     }
 };

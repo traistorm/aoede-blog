@@ -53,6 +53,7 @@ export const getCategoryCombobox = async () => {
         return response.data;
     } catch (error) {
         console.error('Error fetching data:', error);
+        throw error;
     }
 };
 
@@ -63,5 +64,6 @@ export const createPost = async (post) => {
         return response.data;
     } catch (error) {
         console.error('Error create article:', error);
+        throw error;
     }
 };

@@ -6,6 +6,7 @@ export const getCommentsForPost = async (postId) => {
         return response.data;
     } catch (error) {
         console.error('Error fetching data:', error);
+        throw error;
     }
 };
 
@@ -15,5 +16,6 @@ export const createComment = async (comment) => {
         return response.data;
     } catch (error) {
         console.error('Error create article:', error);
+        throw error;
     }
 };
