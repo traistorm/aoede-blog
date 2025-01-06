@@ -11,7 +11,7 @@ import {setUser} from "../../redux/action";
 import {useDispatch} from "react-redux";
 import {Alert, Stack} from "@mui/material";
 import {useTranslation} from "react-i18next";
-import i18n from "../../i18n";
+import {Snowfall} from "react-snowfall";
 const cx = classNames.bind(styles)
 
 export default function DefaultLayout({children}) {
@@ -23,6 +23,9 @@ export default function DefaultLayout({children}) {
     const { pathname } = router;
     const { t: tTranslation, i18n } = useTranslation();
     const { t: tError } = useTranslation('error');
+    const snowObject = <Snowfall style={{ zIndex: 5, position: "fixed" }} />
+    const [snow, setSnow] = useState(snowObject);
+    const [isSnowEnable, setIsSnowEnable] = useState(false);
     useEffect(() => {
         if (pathname.includes('/home') || pathname === "/") {
             setSelectedPage("home");
@@ -68,10 +71,29 @@ export default function DefaultLayout({children}) {
     const handleChangeSelectedPage = (page) => {
         setSelectedPage(page);
     }
+
+    const handleEnableSnow = () => {
+        setSnow(snowObject);
+    }
+
+    const handleDisableSnow = () => {
+        setSnow(null);
+    }
+
+    const handleSnow = (state) => {
+        if (state) {
+            setSnow(snowObject);
+            setIsSnowEnable(true);
+        } else {
+            setSnow(null);
+            setIsSnowEnable(false);
+        }
+    }
+
     return (
         <>
             <div className="flex flex-col min-h-screen">
-                <Navbar setAlertDataFunction={setAlertDataFunction} handleErrorFunction={handleErrorFunction} />
+                <Navbar isSnowEnable={isSnowEnable} handleSnow={handleSnow} setAlertDataFunction={setAlertDataFunction} handleErrorFunction={handleErrorFunction} />
                 {/* Nội dung trang chính */}
                 <div className="flex-1">
                     {React.cloneElement(children, {
@@ -107,6 +129,7 @@ export default function DefaultLayout({children}) {
                     )
                 })}
             </Stack>
+            {snow}
         </>
     );
 }

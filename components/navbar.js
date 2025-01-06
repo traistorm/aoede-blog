@@ -12,8 +12,9 @@ import {useRouter} from "next/router";
 import {useTranslation} from "react-i18next";
 import ChangePasswordPopup from "./change-password/change-password-popup";
 import {changePasswordUser} from "../api/user.api";
+import SnowSwitch from "./ui/snow-switch";
 
-export default function Navbar({setAlertDataFunction, handleErrorFunction}) {
+export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, handleErrorFunction}) {
   const { t: tTranslation, i18n } = useTranslation();
   const { t: tSuccess } = useTranslation('success');
   const user = useSelector(state => state.user);
@@ -51,6 +52,7 @@ export default function Navbar({setAlertDataFunction, handleErrorFunction}) {
       href: "/login",
       children: [
         { title: user?.fullName, path: `/author/${user?.username}` },
+        { title: tTranslation('blog.navbar.snow'), path: "/" },
         ...(user?.isAdmin ? [{ title: tTranslation('blog.navbar.createPost'), path: `/create-post` }] : []),
         { title: tTranslation('blog.navbar.logout'), path: "/" },
         { title: tTranslation('blog.navbar.changePassword'), path: "/" }
@@ -132,6 +134,8 @@ export default function Navbar({setAlertDataFunction, handleErrorFunction}) {
                           translation={tTranslation}
                           isPopupChangePasswordOpen={isPopupChangePasswordOpen}
                           setIsPopupChangePasswordOpen={setIsPopupChangePasswordOpen}
+                          isSnowEnable={isSnowEnable}
+                          handleSnow={handleSnow}
                         />
                       ) : (
                         <Link
@@ -207,6 +211,8 @@ export default function Navbar({setAlertDataFunction, handleErrorFunction}) {
                           translation={tTranslation}
                           isPopupChangePasswordOpen={isPopupChangePasswordOpen}
                           setIsPopupChangePasswordOpen={setIsPopupChangePasswordOpen}
+                          isSnowEnable={isSnowEnable}
+                          handleSnow={handleSnow}
                         />
                       ) /*: item.label === 'Login' && user ? (
                           <Dropdown>
@@ -267,6 +273,8 @@ export default function Navbar({setAlertDataFunction, handleErrorFunction}) {
                           translation={tTranslation}
                           isPopupChangePasswordOpen={isPopupChangePasswordOpen}
                           setIsPopupChangePasswordOpen={setIsPopupChangePasswordOpen}
+                          isSnowEnable={isSnowEnable}
+                          handleSnow={handleSnow}
                         />
                       ) : item.label === 'Login' && user ? (
                           <Link
@@ -304,7 +312,7 @@ export default function Navbar({setAlertDataFunction, handleErrorFunction}) {
   );
 }
 
-const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logout, isPopupChangePasswordOpen, setIsPopupChangePasswordOpen }) => {
+const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logout, isPopupChangePasswordOpen, setIsPopupChangePasswordOpen, isSnowEnable, handleSnow }) => {
   return (
       <>
         {
@@ -401,6 +409,30 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                     )}
                                                   </Menu.Item>
                                                 </>
+                                            ) : item.title === translation('blog.navbar.snow')? (
+                                                    <>
+                                                      <Menu.Item as="div">
+                                                        {({active}) => (
+                                                            <div onClick={(e) => {
+                                                                  handleSnow(!isSnowEnable);
+                                                                }}
+                                                                className={cx(
+                                                                    "flex items-center space-x-2 px-5 py-2 text-base lg:space-x-4 cursor-pointer",
+                                                                    active
+                                                                        ? "text-blue-500"
+                                                                        : "text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300"
+                                                                )}>
+                                                              <div className="whitespace-nowrap">Snow</div>
+                                                              <i className={cx(
+                                                                      "bi bi-snow text-xl transition-opacity duration-300",
+                                                                      isSnowEnable ? "text-blue-500" : "text-gray-300 opacity-50"
+                                                                  )}
+                                                              ></i>
+                                                            </div>
+
+                                                        )}
+                                                      </Menu.Item>
+                                                    </>
                                             ) : (
                                                 <Menu.Item as="div">
                                                   {({active}) => (

@@ -42,7 +42,8 @@
       "login": "Login",
       "createPost": "Create post",
       "logout": "Logout",
-      "changePassword": "Change password"
+      "changePassword": "Change password",
+      "snow": "snow"
     },
     "footer": {
       "previous": "Previous",
