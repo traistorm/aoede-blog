@@ -2,9 +2,9 @@ import {Suspense, useEffect, useState} from "react";
 import Container from "../../components/container";
 import Loading from "../../components/loading";
 import Pagination from "../../components/pagination";
-import PostList from "../../components/postlist";
+import PostList from "../../components/post-list";
 import {getCategoryCombobox, getPosts} from "../../api/blogs.api";
-import DefaultLayout from "../../layout/defaultlayout/default.layout";
+import DefaultLayout from "../../layout/defaultlayout/default-layout";
 import About from "../about";
 import { useRouter } from 'next/router'
 import {useTranslation} from "react-i18next";

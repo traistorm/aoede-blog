@@ -5,9 +5,9 @@ import {checkLogin, login, signUp} from "../api/user.api";
 import {useRouter} from "next/router";
 import {useDispatch, useSelector} from "react-redux";
 import {setUser} from "../redux/action";
-import DefaultLayout from "../layout/defaultlayout/default.layout";
+import DefaultLayout from "../layout/defaultlayout/default-layout";
 import Home from "./index";
-import NoLayout from "../layout/nolayout/no.layout";
+import NoLayout from "../layout/nolayout/no-layout";
 import {useTranslation} from "react-i18next";
 import Head from "next/head";
 const cx = classNames.bind(styles)

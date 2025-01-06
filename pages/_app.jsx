@@ -6,7 +6,7 @@ import store from "../redux/store";
 import {ThemeProvider} from "next-themes";
 import { I18nextProvider } from 'react-i18next';
 import i18n from '../i18n';
-import GradientCircularProgress from "../components/loading/GradientCircularProgress";
+import GradientCircularProgress from "../components/loading/gradient-circular-progress";
 import {ApiProvider, useApiContext} from "../provider/apiContext";
 import WatchRoute from "../components/watch-route/watch-route"; // Import file cấu hình i18n
 

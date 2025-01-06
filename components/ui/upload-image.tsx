@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {uploadFile} from "../../api/file.api";
-import GradientCircularProgress from "../loading/GradientCircularProgress"
+import GradientCircularProgress from "../loading/gradient-circular-progress"
 import {useTheme} from "next-themes";
 
 interface UploadImageProps {

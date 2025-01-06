@@ -7,8 +7,8 @@ import {
     PhoneIcon,
     HeartIcon
 } from "@heroicons/react/24/outline";
-import DefaultLayout from "../layout/defaultlayout/default.layout";
-import useFormValidate from "../hook/useFormValidate";
+import DefaultLayout from "../layout/defaultlayout/default-layout";
+import useFormValidate from "../hook/use-form-validate";
 import ContainerPage from "../components/container-page";
 import {useTranslation} from "react-i18next";
 import Head from "next/head";

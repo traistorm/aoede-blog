@@ -1,4 +1,4 @@
-import DefaultLayout from "../../layout/defaultlayout/default.layout";
+import DefaultLayout from "../../layout/defaultlayout/default-layout";
 import {useRouter} from "next/router";
 import {useEffect, useState} from "react";
 import {getPostByTitle} from "../../api/blogs.api";
@@ -10,7 +10,7 @@ import Image from "next/image";
 import { PortableText as PortableTextComponent } from "@portabletext/react";
 import AuthorCard from "../../components/authorCard";
 import {useTranslation} from "react-i18next";
-import useFormValidate from "../../hook/useFormValidate";
+import useFormValidate from "../../hook/use-form-validate";
 import {createComment, getCommentsForPost} from "../../api/comment.api";
 import 'react-quill/dist/quill.snow.css';
 import dynamic from "next/dynamic";
@@ -446,7 +446,7 @@ export default function PostDetail ({}) {
                             ) : (
                                 <>
                                     <div className="mx-auto max-w-screen-md">
-                                        <Link href={`/login`} className="text-blue-600 underline hover:text-blue-800">
+                                        <Link href={`/login.jsx`} className="text-blue-600 underline hover:text-blue-800">
                                             Sign in to let us know what you think!
                                         </Link>
                                     </div>

@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState} from "react";
-import useFormValidate from "../../hook/useFormValidate";
+import useFormValidate from "../../hook/use-form-validate";
 import {useTranslation} from "react-i18next";
 
 interface ChangePasswordPopupProps {
@@ -102,7 +102,7 @@ const ChangePasswordPopup: React.FC<ChangePasswordPopupProps> = ({ isOpen, setIs
                             value={values.currentPassword}
                             {...register('currentPassword', 'input', initDataFrom.rules.currentPassword)}
                             className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
-                                errors?.oldPassword
+                                errors?.currentPassword
                                     ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
                                     : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
                             }`}

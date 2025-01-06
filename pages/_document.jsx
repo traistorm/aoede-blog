@@ -1,4 +1,4 @@
-// pages/_document.js
+// pages/_document.jsx
 import {Head, Html, Main, NextScript} from 'next/document';
 
 export default function Document() {

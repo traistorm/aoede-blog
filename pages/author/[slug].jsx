@@ -3,17 +3,17 @@ import Link from "next/link";
 import React, {useCallback, useEffect, useState} from "react";
 import {getProfile, getProfileByUsername, updateAvatarUser, updateProfileUser} from "../../api/user.api";
 import Container from "../../components/container";
-import DefaultLayout from "../../layout/defaultlayout/default.layout";
+import DefaultLayout from "../../layout/defaultlayout/default-layout";
 import {useRouter} from "next/router";
 import ContainerPage from "../../components/container-page";
 import Head from "next/head";
 import {useDispatch, useSelector} from "react-redux";
-import useFormValidate from "../../hook/useFormValidate";
+import useFormValidate from "../../hook/use-form-validate";
 import {useTranslation} from "react-i18next";
 import {uploadFile} from "../../api/file.api";
 import {setUser} from "../../redux/action";
 import {Tooltip} from "react-tooltip";
-import GradientCircularProgress from "../../components/loading/GradientCircularProgress";
+import GradientCircularProgress from "../../components/loading/gradient-circular-progress";
 
 const initDataFrom = {
     fields: ["fullName", "bio"],

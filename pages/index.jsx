@@ -1,12 +1,12 @@
 import Head from 'next/head';
 import classNames from "classnames/bind";
 import styles from "./home.module.scss";
-import DefaultLayout from "../layout/defaultlayout/default.layout";
+import DefaultLayout from "../layout/defaultlayout/default-layout";
 import Container from "../components/container";
 import Link from "next/link";
 import {useEffect, useState} from "react";
 import {getPosts} from "../api/blogs.api";
-import PostList from "../components/postlist";
+import PostList from "../components/post-list";
 import {useTranslation} from "react-i18next";
 import {countVisit} from "../api/visit.api";
 const cx = classNames.bind(styles)

@@ -1,7 +1,7 @@
 import Container from "../components/container";
 import Image from "next/image";
 import Link from "next/link";
-import DefaultLayout from "../layout/defaultlayout/default.layout";
+import DefaultLayout from "../layout/defaultlayout/default-layout";
 import Contact from "./contact";
 import {useState} from "react";
 
@@ -52,7 +52,7 @@ export default function About({ settings }) {
                     business dashboarding, and loan decisioning.
                 </p>
                 <p>
-                    <Link href="/contact">Get in touch</Link>
+                    <Link href="/pages/contact">Get in touch</Link>
                 </p>
             </div>
         </Container>
