@@ -24,7 +24,7 @@ export default function DefaultLayout({children}) {
     const { t: tTranslation, i18n } = useTranslation();
     const { t: tError } = useTranslation('error');
     const snowObject = <Snowfall style={{ zIndex: 5, position: "fixed" }} />
-    const [snow, setSnow] = useState(snowObject);
+    const [snow, setSnow] = useState(null);
     const [isSnowEnable, setIsSnowEnable] = useState(false);
     useEffect(() => {
         if (pathname.includes('/home') || pathname === "/") {
