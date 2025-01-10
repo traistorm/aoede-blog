@@ -41,6 +41,7 @@
       "contact": "Contact",
       "login": "Login",
       "createPost": "Create post",
+      "adminDashboard": "Admin dashboard",
       "logout": "Logout",
       "changePassword": "Change password",
       "snow": "snow"
@@ -95,5 +96,19 @@
     "updateProfileFail": "Oops! Looks like something broke. Don't worry, it's not you—it's us. Please try again!",
     "editProfileButton": "Edit profile",
     "saveAvatarButton": "Save avatar"
+  },
+  "adminDashboard": {
+    "blogTraffic": "Blog traffic",
+    "noTrafficToday": "No traffic today",
+    "description": {
+      "blogTraffic": "Blog Traffic Information",
+      "articleInformation": "Article information",
+      "totalPost": "Total posts",
+      "highestViewsForArticles": "Highest views for articles",
+      "articleTitle": "Article Title",
+      "viewCount": "View Count",
+      "articleViewCount": "Article View Count",
+      "visitDataByCountry": "Visit Data by Country"
+    }
   }
 }

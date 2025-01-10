@@ -1,0 +1,299 @@
+import Head from "next/head";
+import Container from "../components/container";
+import ContainerPage from "../components/container-page";
+import React, {ReactNode, useEffect, useState} from "react";
+import DefaultLayout from "../layout/defaultlayout/default-layout";
+import {NextPageWithLayout} from "../layout/next-page-with-layout";
+import {getVisitByCountry} from "../api/visit.api";
+import { format } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
+import {
+    Chart as ChartJS,
+    ArcElement,
+    Tooltip,
+    Legend,
+    ChartOptions,
+    TooltipCallbacks,
+    CategoryScale,
+    LinearScale, BarElement, Title
+} from 'chart.js';
+import {useSelector} from "react-redux";
+import {useRouter} from "next/router";
+import {RootState} from "../components/root-state";
+import styles from "./admin.dashboard.module.scss";
+const cx = classNames.bind(styles)
+
+import { Pie } from 'react-chartjs-2';
+import { Bar } from 'react-chartjs-2';
+import type { DatePickerProps } from 'antd';
+import dynamic from "next/dynamic";
+import {useTranslation} from "react-i18next";
+const DatePicker = dynamic(() => import("antd/lib/date-picker"), { ssr: false });
+import dayjs from 'dayjs';
+import classNames from "classnames/bind";
+ChartJS.register(Title, ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement);
+
+interface AdminDashboardProps {}
+
+const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
+    const domain = process.env.NEXT_PUBLIC_DOMAIN;
+    const { t: tTranslation } = useTranslation();
+    const [visitData, setVisitData] = useState([])
+    const router = useRouter();
+    const user = useSelector((state: RootState) => state.user);
+    const [dateFilter, setDateFilter] = useState(null);
+    const [selectedDate, setSelectedDate] = useState(dayjs());
+    const [articleViewData, setArticleViewData] = useState([
+        { title: 'Bài viết 1', viewCount: 120 },
+        { title: 'Bài viết 2', viewCount: 250 },
+        { title: 'Bài viết 3', viewCount: 180 },
+        { title: 'Bài viết 4', viewCount: 90 },
+        { title: 'Bài viết 5', viewCount: 300 },
+    ])
+
+    const onChange: DatePickerProps['onChange'] = (date, dateString) => {
+        if (date) {
+            const formattedDate = date.format("DD/MM/YYYY");
+            console.log(formattedDate);
+            setDateFilter(formattedDate);
+        } else {
+            const currentDate = new Date();
+            const timeZone = 'Asia/Ho_Chi_Minh';
+            const zonedDate = toZonedTime(currentDate, timeZone);
+            const formattedDate = format(zonedDate, 'dd/MM/yyyy');
+            setDateFilter(formattedDate);
+        }
+    };
+
+    useEffect(() => {
+        const currentDate = new Date();
+        const timeZone = 'Asia/Ho_Chi_Minh';
+        const zonedDate = toZonedTime(currentDate, timeZone);
+        const formattedDate = format(zonedDate, 'dd/MM/yyyy');
+        // setSelectedDateString(formattedDate);
+        setDateFilter(formattedDate);
+        getVisitByCountry(formattedDate).then((res) => {
+            setVisitData(res);
+        }, (err) => {
+        })
+    }, []);
+
+    useEffect(() => {
+        getVisitByCountry(dateFilter).then((res) => {
+            setVisitData(res);
+        }, (err) => {
+        })
+    }, [dateFilter]);
+
+
+    const chartVisitData = {
+        labels: visitData.map(item => item.country),  // Mảng chứa tên các quốc gia
+        datasets: [
+            {
+                label: 'Visits by Country',
+                data: visitData.map(item => item.visitCount),  // Mảng chứa số lượt truy cập
+                backgroundColor: [
+                    'rgba(255,99,132,0.2)',
+                    'rgba(54,162,235,0.2)',
+                    'rgba(255,206,86,0.2)',
+                    'rgba(75,192,192,0.2)',
+                    'rgba(153,102,255,0.2)'
+                ],
+                borderColor: [
+                    'rgba(255,99,132,1)',
+                    'rgba(54,162,235,1)',
+                    'rgba(255,206,86,1)',
+                    'rgba(75,192,192,1)',
+                    'rgba(153,102,255,1)'
+                ],
+                borderWidth: 1
+            }
+        ]
+    };
+
+    const optionsChartVisit: ChartOptions<'pie'> = {
+        maintainAspectRatio: false,
+        responsive: true,
+        plugins: {
+            title: {
+                display: true,
+                text: 'Visit Data by Country',
+                font: {
+                    size: 16,  // Kích thước chữ tiêu đề biểu đồ
+                    weight: 'bold',
+                },
+                padding: {
+                    bottom: 20,  // Khoảng cách dưới tiêu đề
+                },
+            },
+            legend: {
+                position: 'right', // Di chuyển chú thích sang bên phải
+            },
+            tooltip: {
+                callbacks: {
+                    label: function (tooltipItem) {
+                        return `${tooltipItem.label}: ${tooltipItem.raw} visits`;
+                    } as TooltipCallbacks<'pie'>['label'], // Đảm bảo kiểu dữ liệu cho callback
+                }
+            }
+        }
+    };
+
+    const chartArticleViewData = {
+        labels: articleViewData.map(item => item.title),  // Lấy tên bài viết từ title
+        datasets: [
+            {
+                label: 'Số lượt xem bài viết',
+                data: articleViewData.map(item => item.viewCount),  // Số lượt xem từ viewCount
+                backgroundColor: 'rgba(75, 192, 192, 0.2)',  // Màu nền cho các cột
+                borderColor: 'rgba(75, 192, 192, 1)',        // Màu viền cho các cột
+                borderWidth: 1,                              // Độ dày của viền
+            },
+        ],
+    };
+
+    const optionsArticleView: ChartOptions<"bar"> = {
+        maintainAspectRatio: false,
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'top',  // Vị trí của legend
+            },
+            title: {
+                display: true,  // Đảm bảo hiển thị tiêu đề biểu đồ
+                text: tTranslation("adminDashboard.description.highestViewsForArticles"),  // Tiêu đề biểu đồ
+                font: {
+                    size: 16,  // Kích thước chữ tiêu đề biểu đồ
+                    weight: 'bold',
+                },
+                padding: {
+                    bottom: 20,  // Khoảng cách dưới tiêu đề
+                },
+            },
+        },
+        scales: {
+            x: {
+                type: 'category',  // Đảm bảo trục X là loại category
+                title: {
+                    display: true,  // Hiển thị tiêu đề cho trục hoành
+                    text: 'Tên bài viết',  // Tiêu đề trục hoành
+                    font: {
+                        size: 14,  // Kích thước chữ trục hoành
+                        weight: 'bold',
+                    },
+                },
+                ticks: {
+                    autoSkip: false,  // Không bỏ qua ticks nếu không đủ không gian
+                    maxRotation: 0,  // Góc quay của các label
+                    minRotation: 0,
+                },
+            },
+            y: {
+                type: 'linear',  // Đảm bảo trục Y là loại linear
+                title: {
+                    display: true,  // Hiển thị tiêu đề cho trục tung
+                    text: 'Số lượt xem',  // Tiêu đề trục tung
+                    font: {
+                        size: 14,  // Kích thước chữ trục tung
+                        weight: 'bold',
+                    },
+                }
+            },
+        },
+    };
+
+
+    const [isHydrated, setIsHydrated] = useState(false);
+    useEffect(() => {
+        setIsHydrated(true); // Đặt `isHydrated` thành true sau khi component render trên client
+    }, []);
+
+    if (!isHydrated) {
+        return null; // Hoặc có thể trả về một loading spinner
+    }
+
+    if (user === null) {
+        // Chuyển hướng người dùng tới trang 403
+        router.push('/403');
+        return null;
+    }
+
+    return (
+        <>
+            <Head>
+                <title>Admin dashboard - Age of Empires Blog</title>
+                <meta name="description" content="Admin dashboard - Age of Empires Blog"/>
+                <meta property="og:title" content="Admin dashboard - Age of Empires Blog"/>
+                <meta property="og:description" content="Admin dashboard - Age of Empires Blog"/>
+                <meta property="og:image" content="/images/bg-home.jpg"/>
+                <meta property="og:url" content={`${domain}/contact`}/>
+                <meta property="og:type" content="website"/>
+                <meta name="twitter:card" content="summary_large_image"/>
+                <meta name="twitter:title" content="Admin dashboard - Age of Empires Blog"/>
+                <meta name="twitter:description" content="Admin dashboard - Age of Empires Blog"/>
+                <meta name="twitter:image" content="/images/bg-home.jpg"/>
+                <link rel="canonical" href={`${domain}/contact`}/>
+                <link rel="icon" href="/favicon-48x48.ico" type="image/x-icon" sizes="48x48"/>
+                <link rel="icon" href="/favicon-96x96.ico" type="image/x-icon" sizes="96x96"/>
+                <link rel="icon" href="/favicon-144x144.ico" type="image/x-icon" sizes="144x144"/>
+                <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+            </Head>
+            {/* TODO: Khoảng ngày (date range) */}
+            {/* TODO: Khoảng ngày (date range) */}
+            {/* TODO: Khoảng ngày (date range) */}
+            {/* TODO: Khoảng ngày (date range) */}
+            <Container>
+                <ContainerPage>
+                    <div className="mb-5">
+                        <div className="text-2xl font-bold mb-5">{tTranslation("adminDashboard.description.blogTraffic")}</div>
+                        <div>
+                            <DatePicker
+                                value={selectedDate}
+                                onChange={onChange}
+                                format="DD/MM/YYYY"
+                                size="large"/>
+                        </div>
+                        <div className="mt-5">
+                            {visitData.length === 0 ? (
+                                <div>
+                                    <div
+                                        className="text-lg font-bold italic">{tTranslation("adminDashboard.noTrafficToday")}</div>
+                                </div>
+                            ) : (
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div className={cx("flex justify-center items-center chart-visit-container")}>
+                                        <Pie data={chartVisitData} options={optionsChartVisit}/>
+                                    </div>
+                                    <div className="flex justify-center items-center">
+                                        <div className="text-lg font-bold">
+                                            {tTranslation("adminDashboard.blogTraffic")} {visitData.length}
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                    <div>
+                        <div className="text-2xl font-bold mb-5">
+                            {tTranslation("adminDashboard.description.articleInformation")}
+                        </div>
+                        <div className="text-xl font-bold mb-5">
+                            {tTranslation("adminDashboard.description.totalPost")}
+                        </div>
+                        <div className={cx("chart-article-view-container")}>
+                            <Bar data={chartArticleViewData} options={optionsArticleView}/>
+                        </div>
+                    </div>
+                </ContainerPage>
+            </Container>
+        </>
+    )
+}
+
+export default AdminDashboard
+
+AdminDashboard.getLayout = (page: ReactNode) => {
+    return (
+        <DefaultLayout>{page}</DefaultLayout>
+    )
+}

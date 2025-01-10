@@ -10,3 +10,13 @@ export const countVisit = async (token) => {
         throw error;
     }
 };
+
+export const getVisitByCountry = async (date) => {
+    try {
+        const response = await axiosInstance.get('/api/visit/get-visit-by-country?date=' + date);
+        return response.data;
+    } catch (error) {
+        console.error('Error fetching data:', error);
+        throw error;
+    }
+};

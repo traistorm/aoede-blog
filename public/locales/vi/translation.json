@@ -40,6 +40,7 @@
       "contact": "Liên hệ",
       "login": "Đăng nhập",
       "createPost": "Tạo bài viết",
+      "adminDashboard": "Admin dashboard",
       "logout": "Đăng xuất",
       "changePassword": "Đổi mật khẩu"
     },
@@ -92,5 +93,19 @@
     "updateProfileFail": "Oops! Có vẻ như có gì đó bị hỏng. Đừng lo, không phải do bạn mà là do chúng tôi. Vui lòng thử lại!",
     "editProfileButton": "Sửa thông tin",
     "saveAvatarButton": "Cập nhật ảnh đại diện"
+  },
+  "adminDashboard": {
+    "blogTraffic": "Số lượt truy cập blog",
+    "noTrafficToday": "Không có truy cập blog hôm nay",
+    "description": {
+      "blogTraffic": "Thông tin lượng truy cập Blog",
+      "articleInformation": "Thông tin bài viết",
+      "totalPost": "Tổng số bài viết",
+      "highestViewsForArticles": "Số lượt xem cao nhất cho các bài viết",
+      "articleTitle": "Tên bài viết",
+      "viewCount": "Số lượt xem",
+      "articleViewCount": "Số lượt xem bài viết",
+      "visitDataByCountry": "Visit Data by Country"
+    }
   }
 }

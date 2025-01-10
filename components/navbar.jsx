@@ -53,6 +53,7 @@ export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, 
       children: [
         { title: user?.fullName, path: `/author/${user?.username}` },
         { title: tTranslation('blog.navbar.snow'), path: "/" },
+        ...(user?.isAdmin ? [{ title: tTranslation('blog.navbar.adminDashboard'), path: `/admin-dashboard` }] : []),
         ...(user?.isAdmin ? [{ title: tTranslation('blog.navbar.createPost'), path: `/create-post` }] : []),
         { title: tTranslation('blog.navbar.logout'), path: "/" },
         { title: tTranslation('blog.navbar.changePassword'), path: "/" }
@@ -386,7 +387,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                                   ? "text-blue-500"
                                                                   : "text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300"
                                                           )}>
-                                                        <span> {item.title}</span>
+                                                        <span className="whitespace-nowrap"> {item.title}</span>
                                                       </div>
                                                   )}
                                                 </Menu.Item>
@@ -404,7 +405,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                                     ? "text-blue-500"
                                                                     : "text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300"
                                                             )}>
-                                                          <span className="whitespace-nowrap"> {item.title}</span>
+                                                          <span className="whitespace-nowrap">{item.title}</span>
                                                         </div>
                                                     )}
                                                   </Menu.Item>
@@ -444,7 +445,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                                   ? "text-blue-500"
                                                                   : "text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300"
                                                           )}>
-                                                        <span> {item.title}</span>
+                                                        <span className="whitespace-nowrap"> {item.title}</span>
                                                       </Link>
                                                   )}
                                                 </Menu.Item>
