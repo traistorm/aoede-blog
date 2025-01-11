@@ -49,7 +49,6 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
     const onChange: DatePickerProps['onChange'] = (date, dateString) => {
         if (date) {
             const formattedDate = date.format("DD/MM/YYYY");
-            console.log(formattedDate);
             setDateFilter(formattedDate);
             setSelectedDate(date);
         } else {
@@ -114,6 +113,14 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
             }
         ]
     };
+
+    const countVisit = (): number => {
+        let visitCount = 0;
+        visitData.forEach((visit) => {
+            visitCount += visit.visitCount;
+        })
+        return visitCount;
+    }
 
     const optionsChartVisit: ChartOptions<'pie'> = {
         maintainAspectRatio: false,
@@ -270,7 +277,7 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
                                     </div>
                                     <div className="flex justify-center items-center">
                                         <div className="text-lg font-bold">
-                                            {tTranslation("adminDashboard.blogTraffic")}: {visitData.length}
+                                            {tTranslation("adminDashboard.blogTraffic")}: {countVisit()}
                                         </div>
                                     </div>
                                 </div>
