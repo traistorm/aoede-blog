@@ -23,7 +23,6 @@ export const signUp = async (username, password) => {
         const response = await axiosInstance.post('/api/user/sign-up', signUpDTO);
         return response.data;
     } catch (error) {
-        console.error('Error create article:', error);
         throw error;
     }
 };
@@ -44,7 +43,6 @@ export const getProfile = async (profileId) => {
         const response = await axiosInstance.get('/api/user/get-profile?profileId=' + profileId);
         return response.data;
     } catch (error) {
-        console.error('Error fetching data:', error);
         throw error;
     }
 };
@@ -54,7 +52,6 @@ export const getProfileByUsername = async (username) => {
         const response = await axiosInstance.get('/api/user/get-profile-by-username?username=' + username);
         return response.data;
     } catch (error) {
-        console.error('Error fetching data:', error);
         throw error;
     }
 };
@@ -64,7 +61,6 @@ export const updateProfileUser = async (profile) => {
         const response = await axiosInstance.post('/api/user/update-information', profile);
         return response.data;
     } catch (error) {
-        console.error('Error create article:', error);
         throw error;
     }
 };
@@ -74,7 +70,6 @@ export const updateAvatarUser = async (profile) => {
         const response = await axiosInstance.post('/api/user/update-avatar', profile);
         return response.data;
     } catch (error) {
-        console.error('Error create article:', error);
         throw error;
     }
 };

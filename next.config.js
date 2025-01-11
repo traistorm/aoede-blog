@@ -3,8 +3,7 @@ const { i18n } = require('./next-i18next.config')
 
 const nextConfig = {
   reactStrictMode: true,
-  swcMinify: true,
-  images: {
+    images: {
     /*formats: ["image/avif", "image/webp"],*/
     dangerouslyAllowSVG: true,
     remotePatterns: [{ hostname: "**" }]

@@ -4,7 +4,6 @@ import ContainerPage from "../components/container-page";
 import React, {ReactNode, useEffect, useState} from "react";
 import DefaultLayout from "../layout/defaultlayout/default-layout";
 import {NextPageWithLayout} from "../layout/next-page-with-layout";
-import {getVisitByCountry} from "../api/visit.api";
 import { format } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import {
@@ -31,6 +30,7 @@ import {useTranslation} from "react-i18next";
 const DatePicker = dynamic(() => import("antd/lib/date-picker"), { ssr: false });
 import dayjs from 'dayjs';
 import classNames from "classnames/bind";
+import {getTopArticleViewCount, getVisitByCountry} from "../api/dashboard.api";
 ChartJS.register(Title, ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement);
 
 interface AdminDashboardProps {}
@@ -38,24 +38,20 @@ interface AdminDashboardProps {}
 const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
     const domain = process.env.NEXT_PUBLIC_DOMAIN;
     const { t: tTranslation } = useTranslation();
-    const [visitData, setVisitData] = useState([])
-    const router = useRouter();
     const user = useSelector((state: RootState) => state.user);
+    const router = useRouter();
+
+    const [visitData, setVisitData] = useState([])
     const [dateFilter, setDateFilter] = useState(null);
     const [selectedDate, setSelectedDate] = useState(dayjs());
-    const [articleViewData, setArticleViewData] = useState([
-        { title: 'Bài viết 1', viewCount: 120 },
-        { title: 'Bài viết 2', viewCount: 250 },
-        { title: 'Bài viết 3', viewCount: 180 },
-        { title: 'Bài viết 4', viewCount: 90 },
-        { title: 'Bài viết 5', viewCount: 300 },
-    ])
+    const [articleViewData, setArticleViewData] = useState([])
 
     const onChange: DatePickerProps['onChange'] = (date, dateString) => {
         if (date) {
             const formattedDate = date.format("DD/MM/YYYY");
             console.log(formattedDate);
             setDateFilter(formattedDate);
+            setSelectedDate(date);
         } else {
             const currentDate = new Date();
             const timeZone = 'Asia/Ho_Chi_Minh';
@@ -66,23 +62,31 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
     };
 
     useEffect(() => {
-        const currentDate = new Date();
-        const timeZone = 'Asia/Ho_Chi_Minh';
-        const zonedDate = toZonedTime(currentDate, timeZone);
-        const formattedDate = format(zonedDate, 'dd/MM/yyyy');
-        // setSelectedDateString(formattedDate);
-        setDateFilter(formattedDate);
-        getVisitByCountry(formattedDate).then((res) => {
-            setVisitData(res);
-        }, (err) => {
-        })
-    }, []);
+        if (user) {
+            const currentDate = new Date();
+            const timeZone = 'Asia/Ho_Chi_Minh';
+            const zonedDate = toZonedTime(currentDate, timeZone);
+            const formattedDate = format(zonedDate, 'dd/MM/yyyy');
+            // setSelectedDateString(formattedDate);
+            setDateFilter(formattedDate);
+            getVisitByCountry(formattedDate).then((res) => {
+                setVisitData(res);
+            }, (err) => {
+            })
+            getTopArticleViewCount().then((res) => {
+                setArticleViewData(res);
+            }, (err) => {
+            })
+        }
+    }, [user]);
 
     useEffect(() => {
-        getVisitByCountry(dateFilter).then((res) => {
-            setVisitData(res);
-        }, (err) => {
-        })
+        if (user) {
+            getVisitByCountry(dateFilter).then((res) => {
+                setVisitData(res);
+            }, (err) => {
+            })
+        }
     }, [dateFilter]);
 
 
@@ -90,7 +94,7 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
         labels: visitData.map(item => item.country),  // Mảng chứa tên các quốc gia
         datasets: [
             {
-                label: 'Visits by Country',
+                label: tTranslation("adminDashboard.description.visitDataByCountry"),
                 data: visitData.map(item => item.visitCount),  // Mảng chứa số lượt truy cập
                 backgroundColor: [
                     'rgba(255,99,132,0.2)',
@@ -117,7 +121,7 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
         plugins: {
             title: {
                 display: true,
-                text: 'Visit Data by Country',
+                text: tTranslation("adminDashboard.description.visitDataByCountry"),
                 font: {
                     size: 16,  // Kích thước chữ tiêu đề biểu đồ
                     weight: 'bold',
@@ -140,10 +144,10 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
     };
 
     const chartArticleViewData = {
-        labels: articleViewData.map(item => item.title),  // Lấy tên bài viết từ title
+        labels: articleViewData.map(item => item.shortTitle),  // Lấy tên bài viết từ title
         datasets: [
             {
-                label: 'Số lượt xem bài viết',
+                label: tTranslation("adminDashboard.description.articleViewCount"),
                 data: articleViewData.map(item => item.viewCount),  // Số lượt xem từ viewCount
                 backgroundColor: 'rgba(75, 192, 192, 0.2)',  // Màu nền cho các cột
                 borderColor: 'rgba(75, 192, 192, 1)',        // Màu viền cho các cột
@@ -176,7 +180,7 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
                 type: 'category',  // Đảm bảo trục X là loại category
                 title: {
                     display: true,  // Hiển thị tiêu đề cho trục hoành
-                    text: 'Tên bài viết',  // Tiêu đề trục hoành
+                    text: tTranslation("adminDashboard.description.articleTitle"),  // Tiêu đề trục hoành
                     font: {
                         size: 14,  // Kích thước chữ trục hoành
                         weight: 'bold',
@@ -184,15 +188,15 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
                 },
                 ticks: {
                     autoSkip: false,  // Không bỏ qua ticks nếu không đủ không gian
-                    maxRotation: 0,  // Góc quay của các label
-                    minRotation: 0,
+                    maxRotation: 90,  // Góc quay của các label
+                    minRotation: 90,
                 },
             },
             y: {
                 type: 'linear',  // Đảm bảo trục Y là loại linear
                 title: {
                     display: true,  // Hiển thị tiêu đề cho trục tung
-                    text: 'Số lượt xem',  // Tiêu đề trục tung
+                    text: tTranslation("adminDashboard.description.viewCount"),  // Tiêu đề trục tung
                     font: {
                         size: 14,  // Kích thước chữ trục tung
                         weight: 'bold',
@@ -261,12 +265,12 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
                                 </div>
                             ) : (
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <div className={cx("flex justify-center items-center chart-visit-container")}>
+                                    <div className={cx("chart-visit-container")}>
                                         <Pie data={chartVisitData} options={optionsChartVisit}/>
                                     </div>
                                     <div className="flex justify-center items-center">
                                         <div className="text-lg font-bold">
-                                            {tTranslation("adminDashboard.blogTraffic")} {visitData.length}
+                                            {tTranslation("adminDashboard.blogTraffic")}: {visitData.length}
                                         </div>
                                     </div>
                                 </div>

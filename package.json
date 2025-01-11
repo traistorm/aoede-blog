@@ -25,6 +25,7 @@
     "axios": "^1.7.3",
     "bootstrap-icons": "^1.11.3",
     "chart.js": "^4.4.7",
+    "chartjs-plugin-datalabels": "^2.2.0",
     "class-variance-authority": "^0.7.1",
     "classnames": "^2.5.1",
     "clsx": "^2.1.1",

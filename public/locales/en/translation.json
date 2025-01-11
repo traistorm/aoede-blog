@@ -99,16 +99,16 @@
   },
   "adminDashboard": {
     "blogTraffic": "Blog traffic",
-    "noTrafficToday": "No traffic today",
+    "noTrafficToday": "No traffic in this date",
     "description": {
-      "blogTraffic": "Blog Traffic Information",
+      "blogTraffic": "Blog traffic information",
       "articleInformation": "Article information",
       "totalPost": "Total posts",
       "highestViewsForArticles": "Highest views for articles",
-      "articleTitle": "Article Title",
-      "viewCount": "View Count",
-      "articleViewCount": "Article View Count",
-      "visitDataByCountry": "Visit Data by Country"
+      "articleTitle": "Article title",
+      "viewCount": "View count",
+      "articleViewCount": "Article view count",
+      "visitDataByCountry": "Visit data by country"
     }
   }
 }

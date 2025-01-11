@@ -5,7 +5,6 @@ export const createContact = async (contact) => {
         const response = await axiosInstance.post('/api/contact', contact);
         return response.data;
     } catch (error) {
-        console.error('Error create contact:', error);
         throw error;
     }
 };

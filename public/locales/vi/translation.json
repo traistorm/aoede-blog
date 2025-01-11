@@ -96,7 +96,7 @@
   },
   "adminDashboard": {
     "blogTraffic": "Số lượt truy cập blog",
-    "noTrafficToday": "Không có truy cập blog hôm nay",
+    "noTrafficToday": "Không có truy cập blog ngày này",
     "description": {
       "blogTraffic": "Thông tin lượng truy cập Blog",
       "articleInformation": "Thông tin bài viết",
@@ -105,7 +105,7 @@
       "articleTitle": "Tên bài viết",
       "viewCount": "Số lượt xem",
       "articleViewCount": "Số lượt xem bài viết",
-      "visitDataByCountry": "Visit Data by Country"
+      "visitDataByCountry": "Truy cập theo quốc gia"
     }
   }
 }

@@ -52,7 +52,6 @@ export const getCategoryCombobox = async () => {
         const response = await axiosInstance.get('/api/post/get-category-combobox');
         return response.data;
     } catch (error) {
-        console.error('Error fetching data:', error);
         throw error;
     }
 };
@@ -63,7 +62,6 @@ export const createPost = async (post) => {
         const response = await axiosInstance.post('/api/post', post);
         return response.data;
     } catch (error) {
-        console.error('Error create article:', error);
         throw error;
     }
 };
