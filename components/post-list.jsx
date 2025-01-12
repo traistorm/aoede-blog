@@ -113,6 +113,10 @@ export default function PostList({post, aspect, minimal, pathPrefix, preloadImag
                                 dateTime={post?.created || post.created}>
                                 {formatDatePattern(post?.created, "MMMM dd, yyyy")}
                             </time>
+                            <span className="text-xs text-gray-300 dark:text-gray-600">
+                                &bull;
+                            </span>
+                            <span className="italic whitespace-nowrap">{post?.viewCount} views</span>
                         </div>
                     </div>
                 </div>

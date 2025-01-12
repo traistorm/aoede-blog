@@ -17,6 +17,7 @@ import dynamic from "next/dynamic";
 import {useSelector} from "react-redux";
 import Head from "next/head";
 import { Tooltip } from 'react-tooltip'
+import HtmlLoading from "../../components/hmtl-load/html-loading";
 
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
@@ -320,8 +321,7 @@ export default function PostDetail ({}) {
                             <article className="mx-auto max-w-screen-md">
                                 {
                                     post?.content && (
-                                        <div className="prose mx-auto my-3 dark:prose-invert dark:text-white prose-a:text-blue-600 article-content"
-                                             dangerouslySetInnerHTML={{__html: post.content}}></div>
+                                        <HtmlLoading htmlContent={post.content} className={"prose mx-auto my-3 dark:prose-invert dark:text-white prose-a:text-blue-600 article-content"} />
                                     )
                                 }
                                 <div className="prose mx-auto my-3 dark:prose-invert prose-a:text-blue-600 space-x-4">
@@ -375,7 +375,8 @@ export default function PostDetail ({}) {
                                                         {formatDatePattern(comment?.created, "MMMM dd, yyyy HH:mm:ss")}
                                                     </div>
                                                 </div>
-                                                <div dangerouslySetInnerHTML={{__html: comment?.content}} className=""></div>
+                                                <HtmlLoading htmlContent={comment?.content} className={""} />
+                                                {/*<div dangerouslySetInnerHTML={{__html: comment?.content}} className=""></div>*/}
                                             </div>
                                         </div>
                                     ))
