@@ -31,19 +31,30 @@ export default function PostList({post, aspect, minimal, pathPrefix, preloadImag
                         )}
                         href={`/article/${post.titleUrl}`}
                     >
-                        {post.thumbnailImageUrl ? (
-                            <Image
-                                src={post.thumbnailImageUrl}
-                                alt={"Thumbnail"}
-                                priority={preloadImage ? true : false}
-                                className="object-cover transition-all"
-                                fill
-                                sizes="(max-width: 768px) 30vw, 33vw"
-                            />
+                        {post.thumbnailImageUrlMobile && post.thumbnailImageUrl ? (
+                            <>
+                                {/* Ảnh dành cho mobile */}
+                                <Image
+                                    src={post.thumbnailImageUrlMobile}
+                                    alt={"Thumbnail"}
+                                    priority={preloadImage ? true : false}
+                                    className="object-cover transition-all md:hidden" // Ảnh chỉ hiển thị trên màn hình nhỏ
+                                    fill
+                                />
+
+                                {/* Ảnh dành cho desktop */}
+                                <Image
+                                    src={post.thumbnailImageUrl}
+                                    alt={"Thumbnail"}
+                                    priority={preloadImage ? true : false}
+                                    className="object-cover transition-all hidden md:block" // Ảnh chỉ hiển thị trên màn hình lớn
+                                    fill
+                                />
+                            </>
                         ) : (
                             <span
                                 className="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 text-gray-200">
-                                <PhotoIcon/>
+                                <PhotoIcon />
                             </span>
                         )}
                     </Link>
