@@ -156,7 +156,7 @@ export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, 
                 <div className="flex w-full items-center justify-between md:w-auto">
                   <Link href="/" className="w-28 dark:hidden">
                     <Image
-                        src="https://i.ibb.co/gFdFwcr/Ao-E-DE-DM-8-14-2024-2.png"
+                        src="https://i.ibb.co/W20Kf00/snake-logo-light.png"
                         alt="Logo"
                         priority={true}
                         width={160}
@@ -166,7 +166,7 @@ export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, 
                   </Link>
                   <Link href="/" className="hidden w-28 dark:block">
                     <Image
-                        src="https://i.ibb.co/dJqG1hp/Ao-E-DE-DM-8-14-2024-3.png"
+                        src="https://i.ibb.co/2gFbx6L/snake-logo-dark.png"
                         alt="Logo"
                         priority={true}
                         width={160}
