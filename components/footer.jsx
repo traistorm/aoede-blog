@@ -24,7 +24,7 @@ export default function Footer(props) {
       <Container className="flex justify-between items-center mt-10 border-t border-gray-100 dark:border-gray-800">
           <div className="flex space-x-3 flex-1 justify-start items-center">
               <i className="bi bi-github text-xl lg:text-2xl cursor-pointer transform transition duration-300 hover:scale-125"></i>
-              <i className="bi bi-youtube text-xl lg:text-2xl cursor-pointer transform transition duration-300 hover:scale-125"></i>
+              <Link href="https://www.youtube.com/@ageofempiresn00b" target="_blank" className="bi bi-youtube text-xl lg:text-2xl cursor-pointer transform transition duration-300 hover:scale-125"></Link>
               <Link href="https://discord.gg/gDURTXUW84" target="_blank" className="bi bi-discord text-xl lg:text-2xl cursor-pointer transform transition duration-300 hover:scale-125"></Link>
           </div>
           <div className="text-center items-center text-base lg:text-xl font-bold jacques-francois-shadow-regular-font flex-1">

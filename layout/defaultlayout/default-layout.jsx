@@ -101,7 +101,6 @@ export default function DefaultLayout({children}) {
                         handleErrorFunction: handleErrorFunction,
                     })}
                 </div>
-
                 <Footer/>
             </div>
             <Stack className="fixed" sx={{top: "10px", right: "10px", zIndex: 1000000, width: "400px"}} spacing={2}>
