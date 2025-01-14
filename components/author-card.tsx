@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import {useEffect, useState} from "react";
+import {User} from "../model/model";
 
 export default function AuthorCard({ author }) {
-  const [authorShow, setAuthorShow] = useState({});
+  const [authorShow, setAuthorShow] = useState<User>({});
   useEffect(() => {
     if (author) {
       setAuthorShow(JSON.parse(author));

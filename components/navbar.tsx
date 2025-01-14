@@ -13,11 +13,12 @@ import {useTranslation} from "react-i18next";
 import ChangePasswordPopup from "./change-password/change-password-popup";
 import {changePasswordUser} from "../api/user.api";
 import SnowSwitch from "./ui/snow-switch";
+import {NavbarModel, RootState} from "../model/model";
 
 export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, handleErrorFunction}) {
   const { t: tTranslation, i18n } = useTranslation();
   const { t: tSuccess } = useTranslation('success');
-  const user = useSelector(state => state.user);
+  const user = useSelector((state: RootState) => state.user);
   const router = useRouter()
   const [isPopupChangePasswordOpen, setIsPopupChangePasswordOpen] = useState(false);
 
@@ -31,7 +32,7 @@ export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, 
     return null; // Hoặc có thể trả về một loading spinner
   }
 
-  const leftMenu = [
+  const leftMenu: NavbarModel[] = [
     {
       label: tTranslation('blog.navbar.home'),
       href: "/",
@@ -42,7 +43,7 @@ export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, 
     }
   ];
 
-  const rightMenu = [
+  const rightMenu: NavbarModel[] = [
     {
       label: tTranslation('blog.navbar.contact'),
       href: "/contact"
@@ -137,6 +138,7 @@ export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, 
                           setIsPopupChangePasswordOpen={setIsPopupChangePasswordOpen}
                           isSnowEnable={isSnowEnable}
                           handleSnow={handleSnow}
+                          mobile={false}
                         />
                       ) : (
                         <Link
@@ -214,6 +216,7 @@ export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, 
                           setIsPopupChangePasswordOpen={setIsPopupChangePasswordOpen}
                           isSnowEnable={isSnowEnable}
                           handleSnow={handleSnow}
+                          mobile={false}
                         />
                       ) /*: item.label === 'Login' && user ? (
                           <Dropdown>

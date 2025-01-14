@@ -1,15 +1,14 @@
 import {useEffect, useState} from "react";
 import styles from "./login.module.scss";
 import classNames from "classnames/bind";
-import {checkLogin, login, signUp} from "../api/user.api";
+import {login, signUp} from "../api/user.api";
 import {useRouter} from "next/router";
 import {useDispatch, useSelector} from "react-redux";
 import {setUser} from "../redux/action";
-import DefaultLayout from "../layout/defaultlayout/default-layout";
-import Home from "./index";
 import NoLayout from "../layout/nolayout/no-layout";
 import {useTranslation} from "react-i18next";
 import Head from "next/head";
+import {RootState} from "../model/model";
 const cx = classNames.bind(styles)
 
 export default function Login({setAlertDataFunction, handleErrorFunction}) {
@@ -18,7 +17,7 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
     const { t: tTranslation } = useTranslation();
     const router = useRouter();
     const dispatch = useDispatch();
-    const user = useSelector(state => state.user);
+    const user = useSelector((state: RootState) => state.user);
     const [isFirstTypingPasswordRe, setIsFirstTypingPasswordRe] = useState(false);
 
     // username, password

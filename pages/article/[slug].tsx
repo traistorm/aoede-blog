@@ -8,7 +8,7 @@ import Link from "next/link";
 import {formatDatePattern} from "../../utils/dateUtils";
 import Image from "next/image";
 import { PortableText as PortableTextComponent } from "@portabletext/react";
-import AuthorCard from "../../components/authorCard";
+import AuthorCard from "../../components/author-card";
 import {useTranslation} from "react-i18next";
 import useFormValidate from "../../hook/use-form-validate";
 import {createComment, getCommentsForPost} from "../../api/comment.api";
@@ -18,6 +18,7 @@ import {useSelector} from "react-redux";
 import Head from "next/head";
 import { Tooltip } from 'react-tooltip'
 import HtmlLoading from "../../components/hmtl-load/html-loading";
+import {Post, RootState, User, Comment} from "../../model/model";
 
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
@@ -48,12 +49,12 @@ export default function PostDetail ({}) {
     } = useFormValidate(initDataFrom);
 
     const { t: tTranslation } = useTranslation();
-    const [post, setPost] = useState({})
+    const [post, setPost] = useState<Post>({})
     const router = useRouter();
     const [isLoading, setIsLoading] = useState(true);
     const [submittingComment, setSubmittingComment] = useState(false);
-    const [comments, setComments] = useState([])
-    const user = useSelector(state => state.user);
+    const [comments, setComments] = useState<Comment[]>([]);
+    const user = useSelector((state: RootState) => state.user);
     const [tooltipShareText, setTooltipShareText] = useState("Share this article");
     const [tooltipReportText, setTooltipReportText] = useState("Report this article");
     const [articleNotFound, setArticleNotFound] = useState(false);
@@ -88,7 +89,7 @@ export default function PostDetail ({}) {
     const submitComment = () => {
         // Build comment
         let comment = {
-            content: values.comment,
+            content: values.comment as string,
             postId: post.id,
             userId: user.id
         }
@@ -292,7 +293,7 @@ export default function PostDetail ({}) {
                                             <div className="flex items-center space-x-2 text-sm">
                                                 <time
                                                     className="truncate text-sm"
-                                                    dateTime={post?.created || post.created}>
+                                                    dateTime={post?.created.toString() || post.created.toString()}>
                                                     {formatDatePattern(post?.created, "MMMM dd, yyyy")}
                                                 </time>
                                                 <span className="italic">· {post?.readingTimeMinute || "5"} min read</span>
@@ -419,11 +420,11 @@ export default function PostDetail ({}) {
                                                     required: true,
                                                     minLength: 10,
                                                     maxLength: 255
-                                                }).onFocus()} // Gọi onFocus
+                                                }).onFocus(null)} // Gọi onFocus
                                                 onBlur={() => register('comment', 'input-react-quill', {
                                                     required: true,
                                                     minLength: 10, maxLength: 255
-                                                }).onBlur()}   // Gọi onBlur
+                                                }).onBlur(null)}   // Gọi onBlur
                                                 className={`border-2  ${
                                                     errors?.comment ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0' :
                                                         'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
@@ -447,7 +448,7 @@ export default function PostDetail ({}) {
                             ) : (
                                 <>
                                     <div className="mx-auto max-w-screen-md">
-                                        <Link href={`/login.jsx`} className="text-blue-600 underline hover:text-blue-800">
+                                        <Link href={`/login.tsx`} className="text-blue-600 underline hover:text-blue-800">
                                             Sign in to let us know what you think!
                                         </Link>
                                     </div>

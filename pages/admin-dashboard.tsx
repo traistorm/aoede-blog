@@ -18,9 +18,9 @@ import {
 } from 'chart.js';
 import {useSelector} from "react-redux";
 import {useRouter} from "next/router";
-import {RootState} from "../components/root-state";
 import styles from "./admin.dashboard.module.scss";
 const cx = classNames.bind(styles)
+import { RootState } from "../model/model";
 
 import { Pie } from 'react-chartjs-2';
 import { Bar } from 'react-chartjs-2';

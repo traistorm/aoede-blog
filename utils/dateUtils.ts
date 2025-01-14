@@ -4,7 +4,7 @@ import { fromUnixTime, format } from 'date-fns';
 export const calculateElapsedTimeAsString = (clock, time) => {
     const givenTimeDate = new Date(time);
     // Tính toán khoảng thời gian
-    const timeDifference = new Date() - givenTimeDate;
+    const timeDifference = new Date().getTime() - givenTimeDate.getTime();
     const minutesDifference = Math.floor(timeDifference / (1000 * 60));
 
     // Xác định chuỗi hiển thị tương ứng
@@ -55,10 +55,14 @@ export const convertLongToDateWithPattern = (time, pattern) => {
     }
 }
 
-export const convertDateStringToLong = (dateString) => {
+export const convertDateStringToLong = (dateString: string) => {
     const [year, month, day] = dateString.split('-');
 
-    const dateObject = new Date(year, month - 1, day); // Lưu ý: Tháng bắt đầu từ 0, nên trừ đi 1
+    const dateObject = new Date(
+        parseInt(year, 10),
+        parseInt(month, 10) - 1, // Tháng bắt đầu từ 0
+        parseInt(day, 10)
+    );
 
     return dateObject.getTime();
 }

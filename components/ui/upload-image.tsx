@@ -12,7 +12,7 @@ interface UploadImageProps {
 
     onChange?: (file: any) => void;
 
-    onFocus?: () => void;
+    onFocus?: (param: any) => void;
 
     setAlertDataFunction?: (type, message) => void;
 

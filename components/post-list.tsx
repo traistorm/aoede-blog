@@ -6,9 +6,10 @@ import CategoryLabel from "./category";
 import {formatDatePattern} from "../utils/dateUtils";
 import {useEffect, useState} from "react";
 import images from "../public/images";
+import {User} from "../model/model";
 
 export default function PostList({post, aspect, minimal, pathPrefix, preloadImage, fontSize, fontWeight, isLoading}) {
-    const [authorShow, setAuthorShow] = useState({});
+    const [authorShow, setAuthorShow] = useState<User>({});
     useEffect(() => {
         if (post) {
             setAuthorShow(JSON.parse(post.author));
@@ -127,7 +128,7 @@ export default function PostList({post, aspect, minimal, pathPrefix, preloadImag
                             <span className="text-xs text-gray-300 dark:text-gray-600">
                                 &bull;
                             </span>
-                            <span className="italic whitespace-nowrap">{post?.viewCount} views</span>
+                            <span className="truncate text-sm whitespace-nowrap">{post?.viewCount} views</span>
                         </div>
                     </div>
                 </div>

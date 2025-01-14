@@ -17,11 +17,11 @@ interface DropdownProps {
 
     setSelectedOptions: any;
 
-    onChange?: (selectedOptions: string[]) => void; // Hàm gọi khi thay đổi
+    onChange?: (selectedOptions: string[]) => any; // Hàm gọi khi thay đổi
 
-    onFocus?: () => void; // Hàm gọi khi focus
+    onFocus?: (param: any) => any; // Hàm gọi khi focus
 
-    onBlur?: () => void; // Hàm gọi khi blur
+    onBlur?: (param: any) => any; // Hàm gọi khi blur
 }
 
 const Dropdown: React.FC<DropdownProps> = ({ options , placeholder, onChange, onFocus, onBlur, errors, selectedOptions, setSelectedOptions}) => {
@@ -50,14 +50,14 @@ const Dropdown: React.FC<DropdownProps> = ({ options , placeholder, onChange, on
         if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
             setIsOpen(false);
             if (onBlur) {
-                onBlur();
+                onBlur(null);
             }
         }
     };
 
     const handleFocus = () => {
         if (onFocus) {
-            onFocus();
+            onFocus(null);
         }
     };
 

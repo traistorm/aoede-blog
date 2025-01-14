@@ -20,7 +20,7 @@ export default function Home({user}) {
     const [posts, setPosts] = useState([])
     const [isLoading, setIsLoading] = useState(true);
     useEffect(() => {
-        getPosts(postPage, sizePerPage).then((res) => {
+        getPosts(postPage, sizePerPage, null, null).then((res) => {
             setPosts(prevState => [...prevState, ...res.data])
             if (res.data.length < 10) {
                 // Load 10 article per Call API
@@ -31,7 +31,6 @@ export default function Home({user}) {
             setIsLoading(false);
         })
         countVisit().then((res) => {
-
         })
     }, [postPage]);
 
@@ -143,14 +142,16 @@ export default function Home({user}) {
                                 key={post.id}
                                 post={post}
                                 aspect="landscape"
-                                preloadImage={true}
-                            />
+                                preloadImage={true} minimal={undefined} pathPrefix={undefined} fontSize={undefined}
+                                fontWeight={undefined} isLoading={undefined}                            />
                         ))}
                     </div>
                     {/* Second grid for square */}
                     <div className="mt-10 grid gap-10 md:grid-cols-2 lg:gap-10 xl:grid-cols-3">
                         {posts.slice(2, 11).map(post => (
-                            <PostList key={post.id} post={post} aspect="square" />
+                            <PostList key={post.id} post={post} aspect="square" minimal={undefined}
+                                      pathPrefix={undefined} preloadImage={undefined} fontSize={undefined}
+                                      fontWeight={undefined} isLoading={undefined} />
                         ))}
                     </div>
                     {/* View all posts link */}

@@ -4,12 +4,13 @@ import Link from "next/link";
 import DefaultLayout from "../layout/defaultlayout/default-layout";
 import Contact from "./contact";
 import {useState} from "react";
+import {User} from "../model/model";
 
 export default function About({ settings }) {
-    const [authors, setAuthors] = useState([
-        {id: 1, name: "Traistorm", avatarUrl: "https://static.vecteezy.com/system/resources/previews/027/245/487/non_2x/male-3d-avatar-free-png.png"},
-        {id: 2, name: "Traistorm", avatarUrl: "https://cdn3d.iconscout.com/3d/premium/thumb/boy-3d-icon-download-in-png-blend-fbx-gltf-file-formats--young-male-man-people-character-avatar-pack-avatars-icons-5618502.png?f=webp"},
-        {id: 3, name: "Traistorm", avatarUrl: "https://cdn3d.iconscout.com/3d/premium/thumb/woman-avatar-3d-icon-download-in-png-blend-fbx-gltf-file-formats--profile-character-pack-avatars-icons-5187873.png?f=webp"}])
+    const [authors, setAuthors] = useState<User[]>([
+        {id: 1, fullName: "Traistorm", avatarUrl: "https://static.vecteezy.com/system/resources/previews/027/245/487/non_2x/male-3d-avatar-free-png.png"},
+        {id: 2, fullName: "Traistorm", avatarUrl: "https://cdn3d.iconscout.com/3d/premium/thumb/boy-3d-icon-download-in-png-blend-fbx-gltf-file-formats--young-male-man-people-character-avatar-pack-avatars-icons-5618502.png?f=webp"},
+        {id: 3, fullName: "Traistorm", avatarUrl: "https://cdn3d.iconscout.com/3d/premium/thumb/woman-avatar-3d-icon-download-in-png-blend-fbx-gltf-file-formats--profile-character-pack-avatars-icons-5187873.png?f=webp"}])
     return (
         <Container>
             <h1 className="text-brand-primary mb-3 mt-2 text-center text-3xl font-semibold tracking-tight dark:text-white lg:text-4xl lg:leading-snug">
@@ -25,10 +26,10 @@ export default function About({ settings }) {
                         <div
                             key={author.id}
                             className="relative aspect-square overflow-hidden rounded-md bg-slate-50 odd:translate-y-10 odd:md:translate-y-16">
-                            <Link href={`/author/${author?.slug}`}>
+                            <Link href={`/author/${author?.fullName}`}>
                                 <Image
                                     src={author.avatarUrl}
-                                    alt={author?.name || " "}
+                                    alt={author?.fullName || " "}
                                     fill
                                     sizes="(max-width: 320px) 100vw, 320px"
                                     className="object-cover"

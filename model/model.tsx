@@ -1,0 +1,77 @@
+export interface RootState {
+    user?: User | null;
+
+    videoUrl?: string | null;
+
+    isAdmin?: boolean;
+
+    fullName?: string;
+}
+
+export interface User {
+    id?: number;
+
+    isAdmin?: boolean;
+
+    fullName?: string;
+
+    username?: string;
+
+    avatarUrl?: string;
+
+    bio?: string;
+}
+
+export interface Comment {
+    id?: number;
+
+    content?: string;
+
+    avatarUrl?: string;
+
+    fullName?: string;
+
+    created?: number;
+}
+
+export interface Post {
+    id?: number;
+
+    title?: string;
+
+    content?: string;
+
+    author?: string;
+
+    created?: number;
+
+    readingTimeMinute?: number;
+
+    viewCount?: number;
+
+    thumbnailImageUrl?: string;
+
+    categories?: Category[];
+}
+
+export interface Category {
+    id?: number;
+}
+
+export interface NavbarModel {
+    label?: string;
+
+    href?: string;
+
+    external?: string;
+
+    badge?: string;
+
+    children?: NavbarChildrenModel[];
+}
+
+export interface NavbarChildrenModel {
+    title?: string;
+
+    path?: string;
+}

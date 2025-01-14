@@ -1,6 +1,4 @@
 import Image from "next/image";
-import { myLoader } from "../utils/all";
-import VercelLogo from "../public/img/vercel.svg";
 import Container from "./container";
 import {useTheme} from "next-themes";
 import {useEffect, useState} from "react";

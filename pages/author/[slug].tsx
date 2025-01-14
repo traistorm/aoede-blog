@@ -14,6 +14,7 @@ import {uploadFile} from "../../api/file.api";
 import {setUser} from "../../redux/action";
 import {Tooltip} from "react-tooltip";
 import GradientCircularProgress from "../../components/loading/gradient-circular-progress";
+import {RootState, User} from "../../model/model";
 
 const initDataFrom = {
     fields: ["fullName", "bio"],
@@ -34,9 +35,9 @@ const initDataFrom = {
 export default function Author({ settings, setAlertDataFunction, handleErrorFunction }) {
     const domain = process.env.NEXT_PUBLIC_DOMAIN;
     const { t: tTranslation } = useTranslation();
-    const user = useSelector(state => state.user);
+    const user = useSelector((state: RootState) => state.user);
     const dispatch = useDispatch();
-    const [profile, setProfile] = useState({})
+    const [profile, setProfile] = useState<User>({})
     const router = useRouter();
     const [isLoading, setIsLoading] = useState(true);
     const [isEditingProfile, setIsEditingProfile] = useState(false);

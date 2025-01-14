@@ -13,6 +13,7 @@ import {useApiContext} from "../provider/apiContext";
 import {useTranslation} from "react-i18next";
 import {useSelector} from "react-redux";
 import Head from "next/head";
+import {RootState} from "../model/model";
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
 const initDataFrom = {
@@ -48,7 +49,7 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
     const [categoryOptions, setCategoryOptions] = useState([])
     const [selectedCategories, setSelectedCategories] = useState([]);
     const { callApi, toggleApiCall } = useApiContext();
-    const user = useSelector(state => state.user);
+    const user = useSelector((state: RootState) => state.user);
     const {
         values,
         errors,
@@ -282,10 +283,10 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
                                 required: true,
                                 minLength: 100,
                                 maxLength: 2000
-                            }).onFocus()} // Gọi onFocus
+                            }).onFocus(null)} // Gọi onFocus
                             onBlur={() => register('content', 'input-react-quill', {
                                 required: true,
-                                minLength: 100, maxLength: 2000}).onBlur()}   // Gọi onBlur
+                                minLength: 100, maxLength: 2000}).onBlur(null)}   // Gọi onBlur
                             className={`border-2  ${
                                 errors?.content ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0' :
                                     'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'

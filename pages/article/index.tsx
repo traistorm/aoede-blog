@@ -50,10 +50,10 @@ export default function Post({}) {
         if (router.query.page) {
             getPosts(router.query.page, sizePerPage, searchValue, selectedIds).then((res) => {
                 setPosts(res.data)
-                setPage(parseInt(router.query.page, 10))
+                setPage(parseInt(router.query.page as string, 10))
 
                 // Check end page
-                setIsFirstPage(router.query.page == 0);
+                setIsFirstPage(router.query.page as string === "0");
                 setIsLastPage(res.data.length < sizePerPage);
                 setIsLoading(false);
             }, (err) => {
@@ -147,8 +147,10 @@ export default function Post({}) {
                             Search
                         </button>*/}
                     </div>
-                    <DropdownSearch onChange={onSelectCategory} options={categoryOptions} placeholder={tTranslation('blog.description.article.selectCategory')}
-                                    selectedOptions={selectedOptions} setSelectedOptions={setSelectedOptions}/>
+                    <DropdownSearch onChange={onSelectCategory} options={categoryOptions}
+                                    placeholder={tTranslation('blog.description.article.selectCategory')}
+                                    selectedOptions={selectedOptions} setSelectedOptions={setSelectedOptions}
+                                    errors={{}}/>
                 </div>
                 {/*<div className="grid grid-cols-1 md:grid-cols-4 gap-4 pt-2">
 
@@ -187,7 +189,9 @@ export default function Post({}) {
                             ))
                         ) : (
                             posts.map(post => (
-                                <PostList key={post.id} post={post} aspect="square" isLoading={isLoading}/>
+                                <PostList key={post.id} post={post} aspect="square" isLoading={isLoading}
+                                          minimal={undefined} pathPrefix={undefined} preloadImage={undefined}
+                                          fontSize={undefined} fontWeight={undefined}/>
                             ))
                         )
                     }

@@ -143,7 +143,7 @@ const useFormValidate = (initialData) => {
                 }
             }
         },
-        onFocus: () => {
+        onFocus: (event) => {
             /*if (!isFirstFocus[name]) {
                 setIsFirstFocus((prev) => ({ ...prev, [name]: true }));
                 if (types[name] === "dropdown") {
@@ -151,7 +151,7 @@ const useFormValidate = (initialData) => {
                 }
             }*/
         },
-        onBlur: () => {
+        onBlur: (event) => {
             if (isFirstFocus[name]) {
                 validate(name, values[name], rules);
             }
