@@ -140,17 +140,26 @@ export default function PostDetail ({}) {
                           content="Get expert tips and strategies to master Age of Empires (AoE) and dominate your opponents with ease."/>
                     <meta name="twitter:image" content="/images/bg-home.jpg.jpg"/>
                     <link rel="canonical" href={`${domain}/article/${post.title}`}/>
-                    <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
+                    <link rel="icon" href="/favicon-16x16.ico" sizes="16x16"/>
+                    <link rel="icon" href="/favicon-32x32.ico" sizes="32x32"/>
+                    <link rel="icon" href="/favicon-48x48.ico" sizes="48x48"/>
+                    <link rel="icon" href="/favicon-96x96.ico" sizes="96x96"/>
+                    <link rel="icon" href="/favicon-144x144.ico" sizes="144x144"/>
+                    <link rel="icon" href="/favicon-192x192.ico" sizes="192x192"/>
+                    <link rel="icon" href="/favicon-256x256.ico" sizes="256x256"/>
+                    <link rel="icon" href="/favicon.ico"/>
+                    <link rel="manifest" href="/manifest.json"/>
                 </Head>
                 <Container className="!pt-0">
-                <div className="mx-auto max-w-screen-md">
+                    <div className="mx-auto max-w-screen-md">
                         {/* Skeleton cho Category Label */}
                         <div className="flex justify-center mb-2">
                             <div className="h-4 w-32 bg-gray-300 dark:bg-gray-700 rounded animate-pulse"></div>
                         </div>
 
                         {/* Skeleton cho Title */}
-                        <div className="h-8 w-3/4 bg-gray-300 dark:bg-gray-700 mx-auto rounded mb-4 animate-pulse"></div>
+                        <div
+                            className="h-8 w-3/4 bg-gray-300 dark:bg-gray-700 mx-auto rounded mb-4 animate-pulse"></div>
 
                         {/* Skeleton cho Author và Date */}
                         <div className="mt-3 flex justify-center space-x-3 text-gray-500">
@@ -220,11 +229,16 @@ export default function PostDetail ({}) {
                 <meta name="twitter:description"
                       content="Get expert tips and strategies to master Age of Empires (AoE) and dominate your opponents with ease."/>
                 <meta name="twitter:image" content="/images/bg-home.jpg"/>
-                <link rel="canonical" href="https://traistorm.io.vn"/>
-                <link rel="icon" href="/favicon-48x48.ico" type="image/x-icon" sizes="48x48"/>
-                <link rel="icon" href="/favicon-96x96.ico" type="image/x-icon" sizes="96x96"/>
-                <link rel="icon" href="/favicon-144x144.ico" type="image/x-icon" sizes="144x144"/>
-                <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+                <link rel="canonical" href={`${domain}/article/${post.title}`}/>
+                <link rel="icon" href="/favicon-16x16.ico" sizes="16x16"/>
+                <link rel="icon" href="/favicon-32x32.ico" sizes="32x32"/>
+                <link rel="icon" href="/favicon-48x48.ico" sizes="48x48"/>
+                <link rel="icon" href="/favicon-96x96.ico" sizes="96x96"/>
+                <link rel="icon" href="/favicon-144x144.ico" sizes="144x144"/>
+                <link rel="icon" href="/favicon-192x192.ico" sizes="192x192"/>
+                <link rel="icon" href="/favicon-256x256.ico" sizes="256x256"/>
+                <link rel="icon" href="/favicon.ico"/>
+                <link rel="manifest" href="/manifest.json"/>
             </Head>
             {
                 articleNotFound ? (
@@ -232,7 +246,7 @@ export default function PostDetail ({}) {
                         <Container className="!pt-0 min-h-[70vh]">
                             <div className="mx-auto max-w-screen-md">
                                 <div className="p-5 flex items-center justify-center h-[60vh] rounded-lg">
-                                <div className="text-center">
+                                    <div className="text-center">
                                         <img
                                             src="/images/not-found-article-no-bg.gif"
                                             alt="Article Not Found"

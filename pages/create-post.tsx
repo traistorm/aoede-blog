@@ -113,21 +113,29 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
         <>
             <Head>
                 <title>Create Post - Age of Empires Blog</title>
-                <meta name="description" content="Create a new post on Age of Empires Blog. Share your strategies, tips, and gameplay experiences with the community."/>
+                <meta name="description"
+                      content="Create a new post on Age of Empires Blog. Share your strategies, tips, and gameplay experiences with the community."/>
                 <meta property="og:title" content="Create Post - Age of Empires Blog"/>
-                <meta property="og:description" content="Share your expert tips and strategies by creating a new post on Age of Empires Blog."/>
+                <meta property="og:description"
+                      content="Share your expert tips and strategies by creating a new post on Age of Empires Blog."/>
                 <meta property="og:image" content="/images/bg-home.jpg"/>
                 <meta property="og:url" content={`${domain}/create-post`}/>
                 <meta property="og:type" content="website"/>
                 <meta name="twitter:card" content="summary_large_image"/>
                 <meta name="twitter:title" content="Create Post - Age of Empires Blog"/>
-                <meta name="twitter:description" content="Contribute your insights and strategies by creating a post on Age of Empires Blog."/>
+                <meta name="twitter:description"
+                      content="Contribute your insights and strategies by creating a post on Age of Empires Blog."/>
                 <meta name="twitter:image" content="/images/bg-home.jpg"/>
                 <link rel="canonical" href={`${domain}/create-post`}/>
-                <link rel="icon" href="/favicon-48x48.ico" type="image/x-icon" sizes="48x48"/>
-                <link rel="icon" href="/favicon-96x96.ico" type="image/x-icon" sizes="96x96"/>
-                <link rel="icon" href="/favicon-144x144.ico" type="image/x-icon" sizes="144x144"/>
-                <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+                <link rel="icon" href="/favicon-16x16.ico" sizes="16x16"/>
+                <link rel="icon" href="/favicon-32x32.ico" sizes="32x32"/>
+                <link rel="icon" href="/favicon-48x48.ico" sizes="48x48"/>
+                <link rel="icon" href="/favicon-96x96.ico" sizes="96x96"/>
+                <link rel="icon" href="/favicon-144x144.ico" sizes="144x144"/>
+                <link rel="icon" href="/favicon-192x192.ico" sizes="192x192"/>
+                <link rel="icon" href="/favicon-256x256.ico" sizes="256x256"/>
+                <link rel="icon" href="/favicon.ico"/>
+                <link rel="manifest" href="/manifest.json"/>
             </Head>
             <Container>
                 <ContainerPage>

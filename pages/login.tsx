@@ -248,21 +248,29 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
         <>
             <Head>
                 <title>Login - Age of Empires Blog</title>
-                <meta name="description" content="Log in to your Age of Empires Blog account to access exclusive strategies, tips, and guides."/>
+                <meta name="description"
+                      content="Log in to your Age of Empires Blog account to access exclusive strategies, tips, and guides."/>
                 <meta property="og:title" content="Login - Age of Empires Blog"/>
-                <meta property="og:description" content="Log in to explore premium AoE content and enhance your gameplay."/>
+                <meta property="og:description"
+                      content="Log in to explore premium AoE content and enhance your gameplay."/>
                 <meta property="og:image" content="/images/bg-home.jpg"/>
                 <meta property="og:url" content={`${domain}/login`}/>
                 <meta property="og:type" content="website"/>
                 <meta name="twitter:card" content="summary_large_image"/>
                 <meta name="twitter:title" content="Login - Age of Empires Blog"/>
-                <meta name="twitter:description" content="Access your AoE account for personalized strategies and tips."/>
+                <meta name="twitter:description"
+                      content="Access your AoE account for personalized strategies and tips."/>
                 <meta name="twitter:image" content="/images/bg-home.jpg"/>
                 <link rel="canonical" href={`${domain}/login`}/>
-                <link rel="icon" href="/favicon-48x48.ico" type="image/x-icon" sizes="48x48"/>
-                <link rel="icon" href="/favicon-96x96.ico" type="image/x-icon" sizes="96x96"/>
-                <link rel="icon" href="/favicon-144x144.ico" type="image/x-icon" sizes="144x144"/>
-                <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+                <link rel="icon" href="/favicon-16x16.ico" sizes="16x16"/>
+                <link rel="icon" href="/favicon-32x32.ico" sizes="32x32"/>
+                <link rel="icon" href="/favicon-48x48.ico" sizes="48x48"/>
+                <link rel="icon" href="/favicon-96x96.ico" sizes="96x96"/>
+                <link rel="icon" href="/favicon-144x144.ico" sizes="144x144"/>
+                <link rel="icon" href="/favicon-192x192.ico" sizes="192x192"/>
+                <link rel="icon" href="/favicon-256x256.ico" sizes="256x256"/>
+                <link rel="icon" href="/favicon.ico"/>
+                <link rel="manifest" href="/manifest.json"/>
             </Head>
             {/*<div>
                 <div className="loading-container">
@@ -271,9 +279,9 @@ export default function Login({setAlertDataFunction, handleErrorFunction}) {
                 </div>
             </div>*/}
             <section className={cx("bg-gray-100 min-h-screen flex box-border justify-center items-center", "bg-login")}>
-            <div className="m-5 bg-gray-200 rounded-2xl flex max-w-3xl p-5 items-center">
+                <div className="m-5 bg-gray-200 rounded-2xl flex max-w-3xl p-5 items-center">
                     {
-                        isLoginPanel? (
+                        isLoginPanel ? (
                             <div className="md:w-1/2 px-8">
                                 <h2 className="font-bold text-3xl text-[#002D74]">{tTranslation("SignUp.Login")}</h2>
                                 <p className="text-sm mt-4 text-[#002D74] italic">{tTranslation("SignUp.AlreadyAMember")}</p>

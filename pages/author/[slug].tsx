@@ -172,22 +172,27 @@ export default function Author({ settings, setAlertDataFunction, handleErrorFunc
                       content="Get expert tips and strategies to master Age of Empires (AoE) and dominate your opponents with ease."/>
                 <meta name="twitter:image" content="/images/bg-home.jpg"/>
                 <link rel="canonical" href={`${domain}/contact`}/>
-                <link rel="icon" href="/favicon-48x48.ico" type="image/x-icon" sizes="48x48"/>
-                <link rel="icon" href="/favicon-96x96.ico" type="image/x-icon" sizes="96x96"/>
-                <link rel="icon" href="/favicon-144x144.ico" type="image/x-icon" sizes="144x144"/>
-                <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+                <link rel="icon" href="/favicon-16x16.ico" sizes="16x16"/>
+                <link rel="icon" href="/favicon-32x32.ico" sizes="32x32"/>
+                <link rel="icon" href="/favicon-48x48.ico" sizes="48x48"/>
+                <link rel="icon" href="/favicon-96x96.ico" sizes="96x96"/>
+                <link rel="icon" href="/favicon-144x144.ico" sizes="144x144"/>
+                <link rel="icon" href="/favicon-192x192.ico" sizes="192x192"/>
+                <link rel="icon" href="/favicon-256x256.ico" sizes="256x256"/>
+                <link rel="icon" href="/favicon.ico"/>
+                <link rel="manifest" href="/manifest.json"/>
             </Head>
-            { isAuthorNotFound ? (
-            <>
-                <Container className="!pt-0 min-h-[70vh]">
-                    <div className="mx-auto max-w-screen-md">
-                        <div className="p-5 flex items-center justify-center h-[60vh] rounded-lg">
-                            <div className="text-center">
-                                <img
-                                    src="/images/not-found-article-no-bg.gif"
-                                    alt="Article Not Found"
-                                    className="mx-auto mb-5"
-                                    style={{ maxWidth: '100%', maxHeight: '300px' }}
+            {isAuthorNotFound ? (
+                <>
+                    <Container className="!pt-0 min-h-[70vh]">
+                        <div className="mx-auto max-w-screen-md">
+                            <div className="p-5 flex items-center justify-center h-[60vh] rounded-lg">
+                                <div className="text-center">
+                                    <img
+                                        src="/images/not-found-article-no-bg.gif"
+                                        alt="Article Not Found"
+                                        className="mx-auto mb-5"
+                                        style={{maxWidth: '100%', maxHeight: '300px' }}
                                 />
                                 <h2 className="text-4xl font-bold text-red-500 mb-4">
                                     {tTranslation('blog.description.author.notFoundAuthor')}
