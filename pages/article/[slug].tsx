@@ -19,6 +19,8 @@ import Head from "next/head";
 import { Tooltip } from 'react-tooltip'
 import HtmlLoading from "../../components/hmtl-load/html-loading";
 import {Post, RootState, User, Comment} from "../../model/model";
+import images from "../../public/images";
+import avtarDefault from "../../public/images/avatar-default.png";
 
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
@@ -285,7 +287,7 @@ export default function PostDetail ({}) {
                                             {post?.author && (
                                                 <Link href={`/author/${JSON.parse(post?.author).username}`}>
                                                     <Image
-                                                        src={JSON.parse(post?.author).avatarUrl}
+                                                        src={JSON.parse(post?.author)?.avatarUrl || images.avtarDefault}
                                                         alt={JSON.parse(post?.author).fullName}
                                                         className="rounded-full object-cover"
                                                         fill
@@ -322,7 +324,7 @@ export default function PostDetail ({}) {
                         <div className="relative z-0 mx-auto aspect-video max-w-screen-lg overflow-hidden lg:rounded-lg">
                             {post?.thumbnailImageUrl && (
                                 <Image
-                                    src={post.thumbnailImageUrl}
+                                    src={post.thumbnailImageUrl || images.bgLoginSub}
                                     alt={"Thumbnail"}
                                     loading="eager"
                                     fill
@@ -376,8 +378,8 @@ export default function PostDetail ({}) {
                                         <div className="flex gap-3" key={comment.id}>
                                             <Link href={`/author/${comment.fullName}`}>
                                                 <img
-                                                    src={comment.avatarUrl}
-                                                    alt={comment.fullName}
+                                                    src={comment.avatarUrl || "/images/avatar-default.png"}
+                                                    alt={"avatar"}
                                                     className="rounded-full object-cover h-10 w-10"
                                                 />
                                             </Link>

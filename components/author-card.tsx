@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {useEffect, useState} from "react";
 import {User} from "../model/model";
+import images from "../public/images";
 
 export default function AuthorCard({ author }) {
   const [authorShow, setAuthorShow] = useState<User>({});
@@ -16,8 +17,8 @@ export default function AuthorCard({ author }) {
         <div className="relative mt-1 h-24 w-24 flex-shrink-0 ">
           <Link href={`/author/${authorShow?.username}`}>
             <Image
-                src={authorShow?.avatarUrl}
-                alt={authorShow?.fullName}
+                src={authorShow?.avatarUrl || images.avtarDefault}
+                alt={authorShow?.fullName || "author"}
                 className="rounded-full object-cover"
                 fill
                 sizes="96px"
