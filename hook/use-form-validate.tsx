@@ -181,24 +181,24 @@ const useFormValidate = (initialData) => {
                     return false; // Trả về false nếu vi phạm điều kiện required
                 }
             } else {
-                if (rulesData[key]?.required && (!values[key] || values[key].length === 0)) {
+                if (rulesData[key]?.required && (!values[key] || values[key]?.length === 0)) {
                     return false; // Trả về false nếu vi phạm điều kiện required
                 }
             }
 
             // Kiểm tra điều kiện minLength
-            if (rulesData[key]?.minLength && values[key].length < rulesData[key].minLength) {
+            if (rulesData[key]?.minLength && values[key]?.length < rulesData[key]?.minLength) {
                 return false; // Trả về false nếu vi phạm điều kiện minLength
             }
 
             // Kiểm tra điều kiện maxLength
-            if (rulesData[key]?.maxLength && values[key].length > rulesData[key].maxLength) {
+            if (rulesData[key]?.maxLength && values[key]?.length > rulesData[key]?.maxLength) {
                 return false; // Trả về false nếu vi phạm điều kiện maxLength
             }
         }
 
         // Nếu tất cả đều hợp lệ, trả về true
-        console.log("True")
+        // console.log("True")
         return true;
     };
 

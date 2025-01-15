@@ -30,7 +30,7 @@ const HtmlLoading: React.FC<HtmlLoadingProps> = ({ htmlContent, className }) => 
                 img.classList.add('lozad'); // Thêm class để Lozad.js nhận diện
             }
         });
-        console.log(doc)
+        // console.log(doc)
 
         return doc.body.innerHTML; // Trả về HTML đã chỉnh sửa
     };
