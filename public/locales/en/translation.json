@@ -108,7 +108,13 @@
       "articleTitle": "Article title",
       "viewCount": "View count",
       "articleViewCount": "Article view count",
-      "visitDataByCountry": "Visit data by country"
+      "visitDataByCountry": "Visit data by country",
+      "visitCountDate": "Daily visit count",
+      "totalVisit": "Total visit",
+      "visitCountDateChartInformation": "Visit information",
+      "visitCountDateChartTitle": "Daily visit count",
+      "visitCountTitle": "Visit count",
+      "dateTitle": "Date"
     }
   }
 }

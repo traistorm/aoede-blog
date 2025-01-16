@@ -17,3 +17,12 @@ export const getTopArticleViewCount = async () => {
         throw error;
     }
 };
+
+export const getVisitCountDate = async () => {
+    try {
+        const response = await axiosInstance.get('/api/dashboard/get-visit-count-date');
+        return response.data;
+    } catch (error) {
+        throw error;
+    }
+};

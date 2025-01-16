@@ -1,0 +1,41 @@
+/* admin.dashboard.module.scss */
+.loadingContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 150px;
+  height: 150px;
+}
+
+.loadingLine {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%); /* Định hình thành tam giác */
+  background: linear-gradient(45deg, #3498db, #e74c3c); /* Gradient màu sắc */
+  animation: drawTriangle 2s ease-in-out infinite;
+  border-radius: 5px;
+}
+
+.loadingLine:nth-child(2) {
+  animation-delay: 0.5s;
+  background: linear-gradient(45deg, #f39c12, #1abc9c); /* Gradient khác cho đường thứ 2 */
+}
+
+.loadingLine:nth-child(3) {
+  animation-delay: 1s;
+  background: linear-gradient(45deg, #9b59b6, #2ecc71); /* Gradient khác cho đường thứ 3 */
+}
+
+@keyframes drawTriangle {
+  0% {
+    transform: rotate(0deg) scale(0);
+  }
+  50% {
+    transform: rotate(180deg) scale(1);
+  }
+  100% {
+    transform: rotate(360deg) scale(0);
+  }
+}

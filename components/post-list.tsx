@@ -41,15 +41,17 @@ export default function PostList({post, aspect, minimal, pathPrefix, preloadImag
                                     priority={preloadImage ? true : false}
                                     className="object-cover transition-all md:hidden" // Ảnh chỉ hiển thị trên màn hình nhỏ
                                     fill
+                                    sizes="(min-width: 768px) 100vw"
                                 />
 
-                                {/* Ảnh dành cho desktop */}
+                                {/*Ảnh dành cho desktop*/}
                                 <Image
                                     src={post.thumbnailImageUrl}
                                     alt={"Thumbnail"}
                                     priority={preloadImage ? true : false}
                                     className="object-cover transition-all hidden md:block" // Ảnh chỉ hiển thị trên màn hình lớn
                                     fill
+                                    sizes="(min-width: 768px) 100vw"
                                 />
                             </>
                         ) : (

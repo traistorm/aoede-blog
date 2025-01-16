@@ -105,7 +105,13 @@
       "articleTitle": "Tên bài viết",
       "viewCount": "Số lượt xem",
       "articleViewCount": "Số lượt xem bài viết",
-      "visitDataByCountry": "Truy cập theo quốc gia"
+      "visitDataByCountry": "Dữ liệu lượt truy cập theo quốc gia",
+      "visitCountDate": "Số lượt truy cập theo ngày",
+      "totalVisit": "Tổng lượt truy cập",
+      "visitCountDateChartInformation": "Thông tin lượt truy cập",
+      "visitCountDateChartTitle": "Số lượt truy cập theo ngày",
+      "visitCountTitle": "Lượt truy cập",
+      "dateTitle": "Ngày"
     }
   }
 }

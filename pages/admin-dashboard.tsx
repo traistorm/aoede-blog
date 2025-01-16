@@ -6,6 +6,7 @@ import DefaultLayout from "../layout/defaultlayout/default-layout";
 import {NextPageWithLayout} from "../layout/next-page-with-layout";
 import { format } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
+
 import {
     Chart as ChartJS,
     ArcElement,
@@ -14,8 +15,14 @@ import {
     ChartOptions,
     TooltipCallbacks,
     CategoryScale,
-    LinearScale, BarElement, Title
+    LinearScale,
+    BarElement,
+    Title,
+    LineElement,   // Thêm LineElement
+    PointElement   // Thêm PointElement
 } from 'chart.js';
+import { Line } from 'react-chartjs-2';
+
 import {useSelector} from "react-redux";
 import {useRouter} from "next/router";
 import styles from "./admin.dashboard.module.scss";
@@ -30,8 +37,19 @@ import {useTranslation} from "react-i18next";
 const DatePicker = dynamic(() => import("antd/lib/date-picker"), { ssr: false });
 import dayjs from 'dayjs';
 import classNames from "classnames/bind";
-import {getTopArticleViewCount, getVisitByCountry} from "../api/dashboard.api";
-ChartJS.register(Title, ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement);
+import {getTopArticleViewCount, getVisitByCountry, getVisitCountDate} from "../api/dashboard.api";
+import LoadingAnimation from "../components/loading/loading-animation";
+ChartJS.register(
+    Title,
+    ArcElement,
+    Tooltip,
+    Legend,
+    CategoryScale,
+    LinearScale,
+    BarElement,
+    LineElement,   // Đăng ký LineElement
+    PointElement   // Đăng ký PointElement
+);
 
 interface AdminDashboardProps {}
 
@@ -42,6 +60,8 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
     const router = useRouter();
 
     const [visitData, setVisitData] = useState([])
+    const [visitCountDateData, setVisitCountDateData] = useState([]);
+    const [totalVisit, setTotalVisit] = useState(0);
     const [dateFilter, setDateFilter] = useState(null);
     const [selectedDate, setSelectedDate] = useState(dayjs());
     const [articleViewData, setArticleViewData] = useState([])
@@ -72,8 +92,15 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
                 setVisitData(res);
             }, (err) => {
             })
+
             getTopArticleViewCount().then((res) => {
                 setArticleViewData(res);
+            }, (err) => {
+            })
+
+            getVisitCountDate().then((res) => {
+                setVisitCountDateData(res.visitCountDates);
+                setTotalVisit(res.totalVisit);
             }, (err) => {
             })
         }
@@ -213,6 +240,70 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
         },
     };
 
+    const chartVisitCountDate = {
+        labels: visitCountDateData.map(item => item.date),  // Lấy ngày từ date (dd/MM/yyyy)
+        datasets: [
+            {
+                label: tTranslation("adminDashboard.description.visitCountDate"),
+                data: visitCountDateData.map(item => item.visitCount),  // Số lượt xem từ viewCount
+                backgroundColor: 'rgba(75, 192, 192, 0.2)',  // Màu nền cho các điểm dữ liệu
+                borderColor: 'rgb(0,111,255)',        // Màu đường viền của các điểm dữ liệu
+                borderWidth: 2,                              // Độ dày của đường viền
+                fill: true,                                   // Điền màu dưới đường (tùy chọn)
+            },
+        ],
+    };
+
+    const optionsVisitCountDate: ChartOptions<"line"> = {
+        maintainAspectRatio: false,
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'top',  // Vị trí của legend
+            },
+            title: {
+                display: true,  // Đảm bảo hiển thị tiêu đề biểu đồ
+                text: tTranslation("adminDashboard.description.visitCountDateChartTitle"),  // Tiêu đề biểu đồ
+                font: {
+                    size: 16,  // Kích thước chữ tiêu đề biểu đồ
+                    weight: 'bold',
+                },
+                padding: {
+                    bottom: 20,  // Khoảng cách dưới tiêu đề
+                },
+            },
+        },
+        scales: {
+            x: {
+                type: 'category',  // Trục X là loại category
+                title: {
+                    display: true,  // Hiển thị tiêu đề cho trục hoành
+                    text: tTranslation("adminDashboard.description.dateTitle"),  // Tiêu đề trục hoành (date)
+                    font: {
+                        size: 14,  // Kích thước chữ trục hoành
+                        weight: 'bold',
+                    },
+                },
+                ticks: {
+                    autoSkip: true,  // Tự động bỏ qua ticks khi không đủ không gian
+                    maxRotation: 45,  // Góc quay của các label (để dễ đọc)
+                    minRotation: 45,
+                },
+            },
+            y: {
+                type: 'linear',  // Trục Y là loại linear
+                title: {
+                    display: true,  // Hiển thị tiêu đề cho trục tung
+                    text: tTranslation("adminDashboard.description.visitCountTitle"),  // Tiêu đề trục tung
+                    font: {
+                        size: 14,  // Kích thước chữ trục tung
+                        weight: 'bold',
+                    },
+                },
+            },
+        },
+    };
+
 
     const [isHydrated, setIsHydrated] = useState(false);
     useEffect(() => {
@@ -260,6 +351,7 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
             {/* TODO: Khoảng ngày (date range) */}
             <Container>
                 <ContainerPage>
+                    {/*<LoadingAnimation />*/}
                     <div className="mb-5">
                         <div
                             className="text-2xl font-bold mb-5">{tTranslation("adminDashboard.description.blogTraffic")}</div>
@@ -288,6 +380,17 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
                                     </div>
                                 </div>
                             )}
+                        </div>
+                    </div>
+                    <div>
+                        <div className="text-2xl font-bold mb-5">
+                            {tTranslation("adminDashboard.description.visitCountDateChartInformation")}
+                        </div>
+                        <div className="text-xl font-bold mb-5">
+                            {tTranslation("adminDashboard.description.totalVisit")}: 98
+                        </div>
+                        <div className={cx("chart-visit-count-date-container")}>
+                            <Line data={chartVisitCountDate} options={optionsVisitCountDate}/>
                         </div>
                     </div>
                     <div>

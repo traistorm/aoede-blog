@@ -9,7 +9,8 @@ const WatchRoute = () => {
             // Kiểm tra nếu người dùng chuyển đến trang /login
             if (url === '/login' && router.pathname !== '/login') {
                 // Lưu lại trang trước khi chuyển đến login
-                localStorage.setItem('lastVisitedPage', router.pathname);
+                // console.log(router.asPath);
+                localStorage.setItem('lastVisitedPage', router.asPath);
             }
         };
 
