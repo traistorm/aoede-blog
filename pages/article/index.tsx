@@ -126,11 +126,11 @@ export default function Post({}) {
                 <link rel="manifest" href="/manifest.json"/>
             </Head>
             <Container className="relative">
-                <h1 className="playpen-sans-font text-center text-xl font-semibold tracking-tight dark:text-white lg:text-2xl lg:leading-snug">
+                <h1 className="playpen-sans-font text-center text-xl font-semibold tracking-tight text-black dark:text-white lg:text-2xl lg:leading-snug">
                     {tTranslation('blog.description.blog.tacticsSkillsAndMore')}
                 </h1>
                 <div className="text-center">
-                    <p className="playpen-sans-font mt-2 text-lg">
+                    <p className="playpen-sans-font mt-2 text-lg text-black dark:text-white">
                         {tTranslation('blog.description.blog.readWhatYouLikeHere')}
                     </p>
                 </div>

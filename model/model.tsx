@@ -75,3 +75,19 @@ export interface NavbarChildrenModel {
 
     path?: string;
 }
+
+export interface TwitchChannel {
+    id: number;
+
+    displayName: string;
+
+    login: string;
+
+    isLive: number;
+
+    lastLiveTime: number;
+
+    userId: number;
+
+    profileImageUrl: string;
+}

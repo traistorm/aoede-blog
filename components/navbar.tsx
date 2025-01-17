@@ -40,10 +40,18 @@ export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, 
     {
       label: tTranslation('blog.navbar.article'),
       href: "/article"
+    },
+    {
+      label: tTranslation('blog.navbar.twitch'),
+      href: "/twitch"
     }
   ];
 
   const rightMenu: NavbarModel[] = [
+    {
+      label: tTranslation('blog.navbar.tournament'),
+      href: "/contact"
+    },
     {
       label: tTranslation('blog.navbar.contact'),
       href: "/contact"
@@ -144,7 +152,7 @@ export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, 
                         <Link
                           href={item.href}
                           key={`${item.label}${index}`}
-                          className={`px-5 py-2 text-base font-medium text-gray-600 hover:text-blue-500 dark:text-gray-400 ${
+                          className={`px-5 py-2 text-base font-medium hover:text-blue-500 text-black dark:text-white ${
                               router.pathname === item.href ? "active-link" : ""
                           }`}
                           target={item.external ? "_blank" : ""}
@@ -178,7 +186,7 @@ export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, 
                   </Link>
                   <Disclosure.Button
                     aria-label="Toggle Menu"
-                    className="ml-auto rounded-md px-2 py-1 text-gray-500 focus:text-blue-500 focus:outline-none dark:text-gray-300 md:hidden ">
+                    className="ml-auto rounded-md px-2 py-1 focus:text-blue-500 focus:outline-none text-black dark:text-white md:hidden ">
                     <svg
                       className="h-6 w-6 fill-current"
                       xmlns="http://www.w3.org/2000/svg"
@@ -244,7 +252,7 @@ export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, 
                         <Link
                           href={item.href}
                           key={`${item.label}${index}`}
-                          className={`px-5 py-2 text-base font-medium text-gray-600 hover:text-blue-500 dark:text-gray-400 ${
+                          className={`px-5 py-2 text-base font-medium hover:text-blue-500 text-black dark:text-white ${
                               router.pathname === item.href ? "active-link" : ""
                           }`}
                           target={item.external ? "_blank" : ""}
@@ -284,7 +292,7 @@ export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, 
                           <Link
                               href={item.href}
                               key={`${item.label}${index}`}
-                              className={`w-full px-5 py-2 text-base font-medium text-gray-600 hover:text-blue-500 dark:text-gray-400 ${
+                              className={`w-full px-5 py-2 text-base font-medium hover:text-blue-500 text-black dark:text-white ${
                                   isActiveLink(item) ? "mobile-active-link" : ""
                               }`}
                               target={item.external ? "_blank" : ""}
@@ -296,7 +304,7 @@ export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, 
                         <Link
                           href={item.href}
                           key={`${item.label}${index}`}
-                          className={`w-full px-5 py-2 text-base font-medium text-gray-600 hover:text-blue-500 dark:text-gray-400 
+                          className={`w-full px-5 py-2 text-base font-medium hover:text-blue-500 text-black dark:text-white  
                           ${router.pathname === item.href ? "mobile-active-link" : ""}
                           `}
                           target={item.external ? "_blank" : ""}
@@ -345,7 +353,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                   "text-base flex items-center gap-x-1 rounded-md px-5 py-2 font-medium outline-none transition-all focus:outline-none focus-visible:text-indigo-500 focus-visible:ring-1 dark:focus-visible:bg-gray-800",
                                   open
                                       ? "text-blue-500 hover:text-blue-500"
-                                      : "text-gray-600 dark:text-gray-400",
+                                      : "text-black dark:text-white",
                                   mobile ? "w-full px-4 py-2" : "inline-block px-4 py-2"
                               )}
                           >
@@ -388,7 +396,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                               "flex items-center space-x-2 px-5 py-2 text-base lg:space-x-4 cursor-pointer",
                                                               active
                                                                   ? "text-blue-500"
-                                                                  : "text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300"
+                                                                  : "hover:text-blue-500 focus:text-blue-500 text-black dark:text-white"
                                                           )}>
                                                         <span className="whitespace-nowrap"> {item.title}</span>
                                                       </div>
@@ -406,7 +414,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                                 "flex items-center space-x-2 px-5 py-2 text-base lg:space-x-4 cursor-pointer",
                                                                 active
                                                                     ? "text-blue-500"
-                                                                    : "text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300"
+                                                                    : "hover:text-blue-500 focus:text-blue-500 text-black dark:text-white"
                                                             )}>
                                                           <span className="whitespace-nowrap">{item.title}</span>
                                                         </div>
@@ -424,12 +432,12 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                                     "flex items-center space-x-2 px-5 py-2 text-base lg:space-x-4 cursor-pointer",
                                                                     active
                                                                         ? "text-blue-500"
-                                                                        : "text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300"
+                                                                        : "hover:text-blue-500 focus:text-blue-500 text-black dark:text-white"
                                                                 )}>
                                                               <div className="whitespace-nowrap">Snow</div>
                                                               <i className={cx(
                                                                       "bi bi-snow text-xl transition-opacity duration-300",
-                                                                      isSnowEnable ? "text-blue-500" : "text-gray-300 opacity-50"
+                                                                      isSnowEnable ? "text-blue-500" : "text-black dark:text-white opacity-50"
                                                                   )}
                                                               ></i>
                                                             </div>
@@ -446,7 +454,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                               "flex items-center space-x-2 px-5 py-2 text-base lg:space-x-4",
                                                               active
                                                                   ? "text-blue-500"
-                                                                  : "text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300"
+                                                                  : "hover:text-blue-500 focus:text-blue-500 text-black dark:text-white"
                                                           )}>
                                                         <span className="whitespace-nowrap"> {item.title}</span>
                                                       </Link>
@@ -480,7 +488,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                                     "flex justify-items-start items-center px-5 py-2 text-base lg:space-x-1",
                                                                     active
                                                                         ? "text-blue-500"
-                                                                        : "text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300"
+                                                                        : "hover:text-blue-500 focus:text-blue-500 text-black dark:text-white"
                                                                 )}
                                                                 onClick={(e) => {
                                                                   const newLang = i18n.language === 'en' ? 'vi' : 'en';
@@ -497,7 +505,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                                     "flex items-center space-x-1 px-5 py-2 text-base lg:space-x-1",
                                                                     active
                                                                         ? "text-blue-500"
-                                                                        : "text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300"
+                                                                        : "hover:text-blue-500 focus:text-blue-500 text-black dark:text-white"
                                                                 )}
                                                                 onClick={(e) => {
                                                                   const newLang = i18n.language === 'en' ? 'vi' : 'en';
@@ -521,7 +529,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                             "flex items-center space-x-2 px-5 py-2 text-base lg:space-x-4 cursor-pointer",
                                                             active
                                                                 ? "text-blue-500"
-                                                                : "text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300"
+                                                                : "hover:text-blue-500 focus:text-blue-500 text-black dark:text-white"
                                                         )}>
                                                       <span> {item.title}</span>
                                                     </div>
@@ -536,7 +544,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                             "flex items-center space-x-2 px-5 py-2 text-base lg:space-x-4",
                                                             active
                                                                 ? "text-blue-500"
-                                                                : "text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300"
+                                                                : "hover:text-blue-500 focus:text-blue-500 text-black dark:text-white"
                                                         )}>
                                                       <span> {item.title}</span>
                                                     </Link>
@@ -557,7 +565,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
           ) : (
               <Link
                   href={menu.href}
-                  className="w-full px-5 py-2 text-base font-medium text-gray-600 hover:text-blue-500 dark:text-gray-400"
+                  className="w-full px-5 py-2 text-base font-medium hover:text-blue-500 text-black dark:text-white"
                   target={menu.external ? "_blank" : ""}
                   rel={menu.external ? "noopener" : ""}>
                 {menu.label}

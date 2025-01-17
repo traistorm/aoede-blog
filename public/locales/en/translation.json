@@ -44,7 +44,9 @@
       "adminDashboard": "Admin dashboard",
       "logout": "Logout",
       "changePassword": "Change password",
-      "snow": "snow"
+      "snow": "snow",
+      "twitch": "Twitch",
+      "tournament": "Tournament"
     },
     "footer": {
       "previous": "Previous",
@@ -116,5 +118,12 @@
       "visitCountTitle": "Visit count",
       "dateTitle": "Date"
     }
+  },
+  "twitch": {
+    "title": "Hey, come on in and let’s uncover some cool stuff",
+    "selectViews": "Select number of displays"
+  },
+  "tournament": {
+    "noTournament": "No tournaments currently available"
   }
 }

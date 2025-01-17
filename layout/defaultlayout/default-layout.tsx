@@ -12,6 +12,7 @@ import {useDispatch} from "react-redux";
 import {Alert, Stack} from "@mui/material";
 import {useTranslation} from "react-i18next";
 import {Snowfall} from "react-snowfall";
+import {useTheme} from "next-themes";
 const cx = classNames.bind(styles)
 
 export default function DefaultLayout({children}) {
@@ -26,6 +27,14 @@ export default function DefaultLayout({children}) {
     const snowObject = <Snowfall style={{ zIndex: 5, position: "fixed" }} />
     const [snow, setSnow] = useState(null);
     const [isSnowEnable, setIsSnowEnable] = useState(false);
+
+    const { theme } = useTheme(); // Lấy theme hiện tại (light hoặc dark)
+    const [backgroundImage, setBackgroundImage] = useState("");
+    /*const [backgroundImage, setBackgroundImage] = useState("https://unblast.com/wp-content/uploads/2021/01/Space-Background-Image-2.jpg");*/
+    const changeBackgroundImage = (imageUrl) => {
+        setBackgroundImage(imageUrl); // Cập nhật URL của background
+    };
+
     useEffect(() => {
         if (pathname.includes('/home') || pathname === "/") {
             setSelectedPage("home");
@@ -92,16 +101,41 @@ export default function DefaultLayout({children}) {
 
     return (
         <>
-            <div className="flex flex-col min-h-screen">
-                <Navbar isSnowEnable={isSnowEnable} handleSnow={handleSnow} setAlertDataFunction={setAlertDataFunction} handleErrorFunction={handleErrorFunction} />
-                {/* Nội dung trang chính */}
-                <div className="flex-1">
-                    {React.cloneElement(children, {
-                        setAlertDataFunction: setAlertDataFunction,
-                        handleErrorFunction: handleErrorFunction,
-                    })}
+            <div
+                className="relative flex flex-col min-h-screen"
+                style={{
+                    backgroundImage: backgroundImage ? `url(${backgroundImage})` : "none",
+                    backgroundSize: "cover",
+                    backgroundRepeat: "no-repeat",
+                    backgroundPosition: "center",
+                }}
+            >
+                {/* Chỉ thêm overlay nếu có background image */}
+                {backgroundImage && (
+                    <div
+                        className={`absolute inset-0 transition-colors duration-300 ${
+                            theme === "dark" ? "bg-black/50" : "bg-white/50"
+                        }`}
+                    ></div>
+                )}
+
+                {/* Nội dung chính */}
+                <div className="relative z-10 flex flex-col min-h-screen">
+                    <Navbar
+                        isSnowEnable={isSnowEnable}
+                        handleSnow={handleSnow}
+                        setAlertDataFunction={setAlertDataFunction}
+                        handleErrorFunction={handleErrorFunction}
+                    />
+                    <div className="flex-1">
+                        {React.cloneElement(children, {
+                            setAlertDataFunction: setAlertDataFunction,
+                            handleErrorFunction: handleErrorFunction,
+                            changeBackgroundImage: changeBackgroundImage,
+                        })}
+                    </div>
+                    <Footer/>
                 </div>
-                <Footer/>
             </div>
             <Stack className="fixed" sx={{top: "10px", right: "10px", zIndex: 1000000, width: "400px"}} spacing={2}>
                 {alertData.map((alert, index) => {

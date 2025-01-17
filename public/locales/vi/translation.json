@@ -42,7 +42,11 @@
       "createPost": "Tạo bài viết",
       "adminDashboard": "Admin dashboard",
       "logout": "Đăng xuất",
-      "changePassword": "Đổi mật khẩu"
+      "changePassword": "Đổi mật khẩu",
+      "snow": "Snow",
+      "twitch": "Twitch",
+      "tournament": "Giải đấu"
+
     },
     "footer": {
       "previous": "Trang trước",
@@ -113,5 +117,12 @@
       "visitCountTitle": "Lượt truy cập",
       "dateTitle": "Ngày"
     }
+  },
+  "twitch": {
+    "title": "Đến ngay đi! Có rất nhiều điều hài hước đang chờ bạn khám phá đấy",
+    "selectViews": "Chọn số lượng hiển thị"
+  },
+  "tournament": {
+    "noTournament": "Không có giải đấu nào hiện tại"
   }
 }

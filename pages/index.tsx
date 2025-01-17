@@ -73,7 +73,7 @@ export default function Home({user}) {
             {isLoading ? (
                 <Container>
                     <div className="mb-10">
-                        <p className="playpen-sans-font text-center text-xl font-semibold tracking-tight dark:text-white lg:text-2xl lg:leading-snug">
+                        <p className="playpen-sans-font text-center text-xl font-semibold tracking-tight text-black dark:text-white lg:text-2xl lg:leading-snug">
                             {tTranslation('blog.description.home.helloHopeYouFindSomethingInteresting')}
                         </p>
                     </div>
@@ -129,7 +129,7 @@ export default function Home({user}) {
                     <div className="mt-10 flex justify-center">
                         <Link
                             href="#"
-                            className="relative inline-flex items-center gap-1 rounded-md border border-gray-300 bg-white px-3 py-2 pl-4 text-sm font-medium text-gray-500 hover:bg-gray-50 focus:z-20 disabled:pointer-events-none disabled:opacity-40 dark:border-gray-500 dark:bg-gray-800 dark:text-gray-300">
+                            className="relative inline-flex items-center gap-1 rounded-md border border-gray-300 bg-white px-3 py-2 pl-4 text-sm font-medium text-black dark:text-white hover:bg-gray-50 focus:z-20 disabled:pointer-events-none disabled:opacity-40 dark:border-gray-500 dark:bg-gray-800">
                             <span>{tTranslation('blog.footer.viewOtherPosts')}</span>
                         </Link>
                     </div>
@@ -137,7 +137,7 @@ export default function Home({user}) {
             ) : (
                 <Container>
                     <div className="mb-10">
-                        <p className="playpen-sans-font text-center text-xl font-semibold tracking-tight dark:text-white lg:text-2xl lg:leading-snug">
+                        <p className="playpen-sans-font text-center text-xl font-semibold tracking-tight text-black dark:text-white lg:text-2xl lg:leading-snug">
                             {tTranslation('blog.description.home.helloHopeYouFindSomethingInteresting')}
                         </p>
                     </div>
@@ -164,7 +164,7 @@ export default function Home({user}) {
                     <div className="mt-10 flex justify-center">
                         <Link
                             href="/article"
-                            className="relative inline-flex items-center gap-1 rounded-md border border-gray-300 bg-white px-3 py-2 pl-4 text-sm font-medium text-gray-500 hover:bg-gray-50 focus:z-20 disabled:pointer-events-none disabled:opacity-40 dark:border-gray-500 dark:bg-gray-800 dark:text-gray-300">
+                            className="relative inline-flex items-center gap-1 rounded-md border border-gray-300 bg-white px-3 py-2 pl-4 text-sm font-medium text-black dark:text-white hover:bg-gray-50 focus:z-20 disabled:pointer-events-none disabled:opacity-40 dark:border-gray-500 dark:bg-gray-800 ">
                             <span>{tTranslation('blog.footer.viewOtherPosts')}</span>
                         </Link>
                     </div>
