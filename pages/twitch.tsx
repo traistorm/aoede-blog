@@ -1,18 +1,21 @@
 import React, {useEffect, useState} from 'react';
-import dynamic from 'next/dynamic';
 import DefaultLayout from "../layout/defaultlayout/default-layout";
 import Head from "next/head";
 import {getAllTwitchChanel} from "../api/twitch-chanel.api";
 import Link from "next/link";
-import DropdownSearch from "../components/ui/dropdown-search";
 import {useTranslation} from "react-i18next";
 import DropdownSingle from "../components/ui/dropdown-single";
+import Option from "../model/component";
+import { Tooltip } from "react-tooltip";
+import "react-tooltip/dist/react-tooltip.css";
+
 
 interface TwitchProps {
 }
 
 export default function Twitch(twitchProps: TwitchProps)  {
     const domain = process.env.NEXT_PUBLIC_DOMAIN;
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
     const { t: tTranslation } = useTranslation();
     const [twitchChannels, setTwitchChannels] = useState([])
     useEffect(() => {
@@ -60,16 +63,15 @@ export default function Twitch(twitchProps: TwitchProps)  {
         console.log(e)
     };
 
-    const [options, setOptions] = useState([
-        {label: 1, value: 1},
-        {label: 2, value: 2},
-        {label: 3, value: 3}
+    const [options, setOptions] = useState<Option[]>([
+        {label: '1', value: 1},
+        {label: '2', value: 2},
+        {label: '3', value: 3},
     ])
 
     const [selectedOption, setSelectedOption] = useState(null)
 
     const handleSelectViews = (value) => {
-        console.log(value)
         if (value) {
             setColumns(value);
         }
@@ -122,8 +124,8 @@ export default function Twitch(twitchProps: TwitchProps)  {
                 </div>
                 <div className="relative">
                     {/* Dropdown Select cho chọn số cột */}
-                    <div className="hidden md:block w-full p-5">
-                        <div className="w-60 flex justify-end ml-auto">
+                    <div className="hidden md:block w-full ml-5">
+                        <div className="w-60 flex justify-start ml-4">
                             <DropdownSingle
                                 onChange={handleSelectViews}
                                 options={options}
@@ -134,6 +136,7 @@ export default function Twitch(twitchProps: TwitchProps)  {
                             />
                         </div>
                     </div>
+
 
                     {/* Grid container */}
                     <div className={`grid grid-cols-1 md:grid-cols-${columns} lg:grid-cols-${columns} gap-5 p-5`}>
@@ -146,7 +149,7 @@ export default function Twitch(twitchProps: TwitchProps)  {
                                 <div className="relative w-full aspect-w-16 aspect-h-9 mb-4 overflow-hidden rounded-lg">
                                     <iframe
                                         loading="lazy"
-                                        src={`https://player.twitch.tv/?channel=${channel.login}&parent=localhost`} // Cập nhật domain thật nếu cần
+                                        src={`https://player.twitch.tv/?channel=${channel.login}&parent=${baseUrl}`} // Cập nhật domain thật nếu cần
                                         title={`Twitch Embed for ${channel.displayName}`}
                                         frameBorder="0"
                                         allowFullScreen
@@ -158,27 +161,36 @@ export default function Twitch(twitchProps: TwitchProps)  {
                                 <div className="absolute bottom-2 right-2 flex space-x-2 z-10">
                                     {/* Button di chuyển sang trái */}
                                     <button
+                                        data-tooltip-id={`tooltip-left-${channel.id}`}
+                                        data-tooltip-content="Move left"
                                         onClick={() => handleMoveLeft(channel.id)}
                                         className="text-gray-500 hover:text-blue-500 p-2 rounded-full"
                                     >
                                         <i className="bi bi-arrow-left-circle"/>
                                     </button>
+                                    <Tooltip className="z-50" id={`tooltip-left-${channel.id}`}/>
 
                                     {/* Button di chuyển sang phải */}
                                     <button
+                                        data-tooltip-id={`tooltip-right-${channel.id}`}
+                                        data-tooltip-content="Move right"
                                         onClick={() => handleMoveRight(channel.id)}
                                         className="text-gray-500 hover:text-blue-500 p-2 rounded-full"
                                     >
                                         <i className="bi bi-arrow-right-circle"/>
                                     </button>
+                                    <Tooltip id={`tooltip-right-${channel.id}`}/>
 
                                     {/* Button xoá */}
                                     <button
+                                        data-tooltip-id={`tooltip-delete-${channel.id}`}
+                                        data-tooltip-content="Delete channel"
                                         onClick={() => handleDelete(channel.id)}
                                         className="text-gray-500 hover:text-red-500 p-2 rounded-full"
                                     >
                                         <i className="bi bi-trash"/>
                                     </button>
+                                    <Tooltip id={`tooltip-delete-${channel.id}`} place="left"/>
                                 </div>
 
                                 <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-200">
@@ -188,6 +200,8 @@ export default function Twitch(twitchProps: TwitchProps)  {
                                     {channel.description || "No description available."}
                                 </p>
                                 <Link
+                                    data-tooltip-id={`tooltip-visit-twitch-${channel.id}`}
+                                    data-tooltip-content="Visit channel"
                                     href={channel.twitchUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
@@ -195,6 +209,7 @@ export default function Twitch(twitchProps: TwitchProps)  {
                                 >
                                     Visit Channel
                                 </Link>
+                                <Tooltip id={`tooltip-visit-twitch-${channel.id}`} />
                             </div>
                         ))}
                     </div>

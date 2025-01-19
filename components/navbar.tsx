@@ -4,15 +4,12 @@ import Link from "next/link";
 import Image from "next/image";
 import cx from "clsx";
 import { ChevronDownIcon } from "@heroicons/react/24/solid";
-import { myLoader } from "../utils/all";
 import Container from "./container";
-import {Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, Button} from "@nextui-org/react";
 import {useSelector} from "react-redux";
 import {useRouter} from "next/router";
 import {useTranslation} from "react-i18next";
 import ChangePasswordPopup from "./change-password/change-password-popup";
 import {changePasswordUser} from "../api/user.api";
-import SnowSwitch from "./ui/snow-switch";
 import {NavbarModel, RootState} from "../model/model";
 
 export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, handleErrorFunction}) {
@@ -50,7 +47,7 @@ export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, 
   const rightMenu: NavbarModel[] = [
     {
       label: tTranslation('blog.navbar.tournament'),
-      href: "/contact"
+      href: "/tournament"
     },
     {
       label: tTranslation('blog.navbar.contact'),

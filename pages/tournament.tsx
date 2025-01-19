@@ -1,10 +1,22 @@
 import Head from "next/head";
-import React from "react";
+import React, {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
+import DefaultLayout from "../layout/defaultlayout/default-layout";
+import Twitch from "./twitch";
+import Container from "../components/container";
 
 export default function Tournament() {
     const domain = process.env.NEXT_PUBLIC_DOMAIN;
     const { t: tTranslation } = useTranslation();
+
+    const [isHydrated, setIsHydrated] = useState(false);
+    useEffect(() => {
+        setIsHydrated(true); // Đặt `isHydrated` thành true sau khi component render trên client
+    }, []);
+
+    if (!isHydrated) {
+        return null; // Hoặc có thể trả về một loading spinner
+    }
     return (
         <>
             <Head>
@@ -33,9 +45,19 @@ export default function Tournament() {
                 <link rel="icon" href="/favicon.ico"/>
                 <link rel="manifest" href="/manifest.json"/>
             </Head>
-            <div className="">
-                {tTranslation('blog.tournament.noTournament')}
-            </div>
+            <Container>
+                <div className="mb-10">
+                    <p className="playpen-sans-font text-center text-xl font-semibold tracking-tight text-black dark:text-white lg:text-2xl lg:leading-snug">
+                        {tTranslation('tournament.noTournament')}
+                    </p>
+                </div>
+            </Container>
         </>
+    )
+}
+
+Tournament.getLayout = function getLayout(page) {
+    return (
+        <DefaultLayout>{page}</DefaultLayout>
     )
 }
