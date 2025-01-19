@@ -321,7 +321,7 @@ export default function PostDetail ({}) {
                             </div>
                         </Container>
 
-                        <div className="relative z-0 mx-auto aspect-video max-w-screen-lg overflow-hidden lg:rounded-lg">
+                        <div className="relative z-0 mx-auto aspect-w-16 aspect-h-4 max-w-screen-lg overflow-hidden lg:rounded-lg">
                             {post?.thumbnailImageUrl && (
                                 <Image
                                     src={post.thumbnailImageUrl || images.bgLoginSub}
@@ -329,7 +329,7 @@ export default function PostDetail ({}) {
                                     loading="eager"
                                     fill
                                     sizes="100vw"
-                                    className="object-cover"
+                                    className="object-cover w-full h-full"
                                 />
                             )}
                         </div>
