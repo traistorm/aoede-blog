@@ -10,5 +10,9 @@
     "passwordNotChange": "Password is the same as current password",
     "currentPasswordNotCorrect": "Current passwords do not match",
     "reEnterPasswordNotMatch": "Re-entered password does not match"
+  },
+  "Image": {
+    "imageDeleteNotExists": "Image delete not exists",
+    "deleteImageFailed": "Delete image failed"
   }
 }

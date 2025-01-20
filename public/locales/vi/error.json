@@ -10,5 +10,9 @@
     "passwordNotChange": "Mật khẩu giống với mật khẩu hiện tại",
     "currentPasswordNotCorrect": "Mật khẩu hiện tại không khớp",
     "reEnterPasswordNotMatch": "Mật khẩu nhập lại không khớp"
+  },
+  "Image": {
+    "imageDeleteNotExists": "Hình ảnh cần xóa không tồn tại",
+    "deleteImageFailed": "Xóa hình ảnh thất bại"
   }
 }

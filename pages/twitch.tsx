@@ -5,7 +5,7 @@ import {getAllTwitchChanel} from "../api/twitch-chanel.api";
 import Link from "next/link";
 import {useTranslation} from "react-i18next";
 import DropdownSingle from "../components/ui/dropdown-single";
-import Option from "../model/component";
+import {Option} from "../model/component";
 import { Tooltip } from "react-tooltip";
 import "react-tooltip/dist/react-tooltip.css";
 

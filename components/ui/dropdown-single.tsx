@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import Option from "../../model/component";
+import {Option} from "../../model/component";
 
 interface DropdownProps {
     options: Option[];

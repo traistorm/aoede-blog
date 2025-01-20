@@ -12,6 +12,8 @@ interface UploadImageProps {
 
     onChange?: (file: any) => void;
 
+    onUploadSuccess?: (file: any) => void;
+
     onFocus?: (param: any) => void;
 
     setAlertDataFunction?: (type, message) => void;
@@ -19,14 +21,18 @@ interface UploadImageProps {
     setValues?: (prevValues) => void;
 
     field?: string;
+
+    previewImage?: boolean;
+
+    type?: string;
 }
 
-const UploadImage: React.FC<UploadImageProps> = ({error, onChange, onFocus, placeholder, setValues, field, setAlertDataFunction}) => {
+const UploadImage: React.FC<UploadImageProps> = ({error, onChange, onUploadSuccess, onFocus, placeholder, setValues, field, setAlertDataFunction, previewImage = true, type}) => {
     const [uploadingImage, setUploadingImage] = useState(false);
     const [preview, setPreview] = useState<string | null>(null);
     const [isHovered, setIsHovered] = useState(false);
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const { theme, setTheme } = useTheme()
+    const { theme, setTheme } = useTheme();
 
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files ? e.target.files[0] : null;
@@ -41,33 +47,46 @@ const UploadImage: React.FC<UploadImageProps> = ({error, onChange, onFocus, plac
             }
             // Call APiI upload image
             setUploadingImage(true);
-            uploadFile(file).then((res) => {
+            uploadFile(file, type).then((res) => {
                 if (onChange) {
                     onChange(res);
                 }
+                if (onUploadSuccess) {
+                    onUploadSuccess(res);
+                }
                 const reader = new FileReader();
                 reader.onloadend = () => {
-                    setPreview(reader.result as string);
+                    if (previewImage) {
+                        setPreview(reader.result as string);
+                    }
                 };
                 reader.readAsDataURL(file);
                 setUploadingImage(false);
-                setAlertDataFunction("success", "Image upload successful");
-                setValues((prevValues) => ({
-                    ...prevValues, // giữ nguyên các trường khác
-                    [field]: res // thay đổi giá trị của field được truyền vào
-                }));
+                if (setAlertDataFunction) {
+                    setAlertDataFunction("success", "Image upload successful");
+                }
+                if (setValues) {
+                    setValues((prevValues) => ({
+                        ...prevValues, // giữ nguyên các trường khác
+                        [field]: res // thay đổi giá trị của field được truyền vào
+                    }));
+                }
             }, (err) => {
                 if (onChange) {
                     onChange(null);
                 }
-                setPreview(null);
+                if (previewImage) {
+                    setPreview(null);
+                }
                 setAlertDataFunction("uploadingFail", "Image upload failed");
                 setUploadingImage(false);
                 const fileInput = document.getElementById('upload-image') as HTMLInputElement;
                 fileInput.value = null; // Reset giá trị của input file
             })
         } else {
-            setPreview(null);
+            if (previewImage) {
+                setPreview(null);
+            }
             if (onChange) {
                 onChange(null);
             }
@@ -75,7 +94,9 @@ const UploadImage: React.FC<UploadImageProps> = ({error, onChange, onFocus, plac
     };
 
     const handleRemoveImage = () => {
-        setPreview(null);
+        if (previewImage) {
+            setPreview(null);
+        }
 
         if (onChange) {
             onChange(null);

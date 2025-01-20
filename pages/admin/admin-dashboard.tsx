@@ -1,9 +1,9 @@
 import Head from "next/head";
-import Container from "../components/container";
-import ContainerPage from "../components/container-page";
+import Container from "../../components/container";
+import ContainerPage from "../../components/container-page";
 import React, {ReactNode, useEffect, useState} from "react";
-import DefaultLayout from "../layout/defaultlayout/default-layout";
-import {NextPageWithLayout} from "../layout/next-page-with-layout";
+import DefaultLayout from "../../layout/defaultlayout/default-layout";
+import {NextPageWithLayout} from "../../layout/next-page-with-layout";
 import { format } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 
@@ -27,7 +27,7 @@ import {useSelector} from "react-redux";
 import {useRouter} from "next/router";
 import styles from "./admin.dashboard.module.scss";
 const cx = classNames.bind(styles)
-import { RootState } from "../model/model";
+import { RootState } from "../../model/model";
 
 import { Pie } from 'react-chartjs-2';
 import { Bar } from 'react-chartjs-2';
@@ -37,8 +37,8 @@ import {useTranslation} from "react-i18next";
 const DatePicker = dynamic(() => import("antd/lib/date-picker"), { ssr: false });
 import dayjs from 'dayjs';
 import classNames from "classnames/bind";
-import {getTopArticleViewCount, getVisitByCountry, getVisitCountDate} from "../api/dashboard.api";
-import LoadingAnimation from "../components/loading/loading-animation";
+import {getTopArticleViewCount, getVisitByCountry, getVisitCountDate} from "../../api/dashboard.api";
+import LoadingAnimation from "../../components/loading/loading-animation";
 ChartJS.register(
     Title,
     ArcElement,

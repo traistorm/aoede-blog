@@ -1,19 +1,19 @@
-import Container from "../components/container";
-import DefaultLayout from "../layout/defaultlayout/default-layout";
-import ContainerPage from "../components/container-page";
+import Container from "../../components/container";
+import DefaultLayout from "../../layout/defaultlayout/default-layout";
+import ContainerPage from "../../components/container-page";
 import React, {useEffect, useState} from "react";
 import dynamic from 'next/dynamic';
 import 'react-quill/dist/quill.snow.css';
-import useFormValidate from "../hook/use-form-validate";
-import Dropdown from "../components/ui/dropdown";
-import {createPost, getCategoryCombobox} from "../api/blogs.api";
-import UploadImage from "../components/ui/upload-image";
+import useFormValidate from "../../hook/use-form-validate";
+import Dropdown from "../../components/ui/dropdown";
+import {createPost, getCategoryCombobox} from "../../api/blogs.api";
+import UploadImage from "../../components/ui/upload-image";
 import {useRouter} from "next/router";
-import {useApiContext} from "../provider/apiContext";
+import {useApiContext} from "../../provider/apiContext";
 import {useTranslation} from "react-i18next";
 import {useSelector} from "react-redux";
 import Head from "next/head";
-import {RootState} from "../model/model";
+import {RootState} from "../../model/model";
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
 const initDataFrom = {

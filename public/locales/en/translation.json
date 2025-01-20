@@ -42,6 +42,7 @@
       "login": "Login",
       "createPost": "Create post",
       "adminDashboard": "Admin dashboard",
+      "imageManager": "Image manager",
       "logout": "Logout",
       "changePassword": "Change password",
       "snow": "snow",
@@ -125,5 +126,24 @@
   },
   "tournament": {
     "noTournament": "No tournaments, but you're still a champion in your dreams"
+  },
+  "imageManager": {
+    "copyButton": "Copy",
+    "imageListUploaded": "Image uploaded",
+    "copiedLink": "Copied link",
+    "deleteImageSuccess": "Delete image success",
+    "fileName": "File name",
+    "imageType": "Image type",
+    "status": "Status",
+    "usedYes": "Used",
+    "usedNo": "Contains usage",
+    "action": "Action"
+  },
+  "table": {
+    "no": "No",
+    "pagination": {
+      "previous": "Prev",
+      "next": "Next"
+    }
   }
 }

@@ -41,6 +41,7 @@
       "login": "Đăng nhập",
       "createPost": "Tạo bài viết",
       "adminDashboard": "Admin dashboard",
+      "imageManager": "Quản lý hình ảnh",
       "logout": "Đăng xuất",
       "changePassword": "Đổi mật khẩu",
       "snow": "Snow",
@@ -124,5 +125,24 @@
   },
   "tournament": {
     "noTournament": "Không có giải đấu, nhưng bạn vẫn là nhà vô địch trong mơ"
+  },
+  "imageManager": {
+    "copyButton": "Sao chép",
+    "imageListUploaded": "Danh sách hình ảnh đã tải lên",
+    "copiedLink": "Đã sao chép liên kết",
+    "deleteImageSuccess": "Xóa hình ảnh thành công",
+    "fileName": "Tên tệp",
+    "imageType": "Loại hình ảnh",
+    "status": "Trạng thái sử dụng",
+    "usedYes": "Đã sử dụng",
+    "usedNo": "Chưa sử dụng",
+    "action": "Hành động"
+  },
+  "table": {
+    "no": "STT",
+    "pagination": {
+      "previous": "Trước",
+      "next": "Sau"
+    }
   }
 }

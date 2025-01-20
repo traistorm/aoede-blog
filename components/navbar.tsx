@@ -59,8 +59,9 @@ export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, 
       children: [
         { title: user?.fullName, path: `/author/${user?.username}` },
         { title: tTranslation('blog.navbar.snow'), path: "/" },
-        ...(user?.isAdmin ? [{ title: tTranslation('blog.navbar.adminDashboard'), path: `/admin-dashboard` }] : []),
-        ...(user?.isAdmin ? [{ title: tTranslation('blog.navbar.createPost'), path: `/create-post` }] : []),
+        ...(user?.isAdmin ? [{ title: tTranslation('blog.navbar.adminDashboard'), path: `/admin/admin-dashboard` }] : []),
+        ...(user?.isAdmin ? [{ title: tTranslation('blog.navbar.imageManager'), path: `/admin/image-manager` }] : []),
+        ...(user?.isAdmin ? [{ title: tTranslation('blog.navbar.createPost'), path: `/admin/create-post` }] : []),
         { title: tTranslation('blog.navbar.changePassword'), path: "/" },
         { title: tTranslation('blog.navbar.logout'), path: "/" }
       ],

@@ -134,7 +134,7 @@ export default function Author({ settings, setAlertDataFunction, handleErrorFunc
             }
             // Call APiI upload image
             setUploadingImage(true);
-            uploadFile(file).then((res) => {
+            uploadFile(file, "thumbnailImage").then((res) => {
                 setAvatarUrlUpload(res);
                 setUploadingImage(false);
             }, (err) => {
