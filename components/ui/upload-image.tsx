@@ -39,10 +39,10 @@ const UploadImage: React.FC<UploadImageProps> = ({error, onChange, onUploadSucce
         if (file) {
             const fileSizeInMB = file.size / (1024 * 1024); // Kích thước tệp tính bằng MB
 
-            if (fileSizeInMB > 1) {
+            if (fileSizeInMB > 3) {
                 const fileInput = document.getElementById('upload-image') as HTMLInputElement;
                 fileInput.value = null; // Reset giá trị của input file
-                setAlertDataFunction("uploadingFail", "Maximum image size 1MB");
+                setAlertDataFunction("uploadingFail", "Maximum image size 3MB");
                 return;
             }
             // Call APiI upload image
