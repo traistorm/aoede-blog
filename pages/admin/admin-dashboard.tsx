@@ -115,7 +115,6 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
         }
     }, [dateFilter]);
 
-
     const chartVisitData = {
         labels: visitData.map(item => item.country),  // Mảng chứa tên các quốc gia
         datasets: [
@@ -315,6 +314,11 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
     }
 
     if (user === null) {
+        // Chuyển hướng người dùng tới trang 403
+        router.push('/403');
+        return null;
+    }
+    if (user && !user?.isAdmin) {
         // Chuyển hướng người dùng tới trang 403
         router.push('/403');
         return null;

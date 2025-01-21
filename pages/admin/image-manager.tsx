@@ -10,6 +10,9 @@ import {useTranslation} from "react-i18next";
 import {deleteImage, getImageUploaded} from "../../api/file.api";
 import Swal from 'sweetalert2';
 import {Tooltip} from "react-tooltip";
+import {useSelector} from "react-redux";
+import {RootState} from "../../model/model";
+import {useRouter} from "next/router";
 
 const cx = classNames.bind(styles);
 
@@ -19,6 +22,8 @@ export default function ImageManager({ setAlertDataFunction, handleErrorFunction
     const [imageUrl, setImageUrl] = useState<string | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false); // Trạng thái modal
     const [isCopied, setIsCopied] = useState(false); // Trạng thái thông báo copy link
+    const user = useSelector((state: RootState) => state.user);
+    const router = useRouter();
 
     const handleCopyUrl = () => {
         if (imageUrl) {
@@ -26,6 +31,14 @@ export default function ImageManager({ setAlertDataFunction, handleErrorFunction
             setIsCopied(true); // Hiển thị thông báo
             setTimeout(() => setIsCopied(false), 10000); // Tự động ẩn sau 10 giây
         }
+    };
+
+    const [previewImageModal, setPreviewImageModal] = useState(false);
+    const [previewImageUrl, setPreviewImageUrl] = useState("");
+
+    const handlePreviewImage = (data) => {
+        setPreviewImageUrl(data.imageUrl);
+        setPreviewImageModal(true);
     };
 
     const [currentPage, setCurrentPage] = useState<number>(0);
@@ -40,19 +53,31 @@ export default function ImageManager({ setAlertDataFunction, handleErrorFunction
             key: "action",
             label: tTranslation("imageManager.action"),
             body: (row, index) => (
-                <>
+                <div className="">
+                    {/* Delete Button */}
                     <button
-                        data-tooltip-id={`tooltip-left-${index}`}
-                        data-tooltip-content="Delete image"
-                        className="btn btn-danger btn-sm d-flex align-items-center gap-1"
+                        data-tooltip-id={`tooltip-delete-${index}`}
+                        data-tooltip-content={tTranslation("imageManager.deleteImage")}
+                        className="btn btn-danger btn-sm d-flex align-items-center gap-1 mr-3"
                         onClick={() => handleDelete(row)}
                     >
                         <i className="bi bi-trash text-red-500 hover:text-blue-500"></i>
                     </button>
-                    <Tooltip className="z-50" id={`tooltip-left-${index}`}/>
-                </>
+                    <Tooltip className="z-50" id={`tooltip-delete-${index}`} />
+
+                    {/* View Button */}
+                    <button
+                        data-tooltip-id={`tooltip-view-${index}`}
+                        data-tooltip-content={tTranslation("imageManager.previewImage")}
+                        className="btn btn-primary btn-sm d-flex align-items-center gap-1"
+                        onClick={() => handlePreviewImage(row)}
+                    >
+                        <i className="bi bi-eye text-green-500 hover:text-blue-500"></i>
+                    </button>
+                    <Tooltip className="z-50" id={`tooltip-view-${index}`} />
+                </div>
             ),
-        },
+        }
     ];
 
     const handleDelete = (row) => {
@@ -102,6 +127,17 @@ export default function ImageManager({ setAlertDataFunction, handleErrorFunction
 
     if (!isHydrated) {
         return null; // Hoặc có thể trả về một loading spinner
+    }
+
+    if (user === null) {
+        // Chuyển hướng người dùng tới trang 403
+        router.push('/403');
+        return null;
+    }
+    if (user && !user?.isAdmin) {
+        // Chuyển hướng người dùng tới trang 403
+        router.push('/403');
+        return null;
     }
 
     return (
@@ -198,7 +234,20 @@ export default function ImageManager({ setAlertDataFunction, handleErrorFunction
                     <img
                         src={imageUrl}
                         alt="Full Screen Preview"
-                        className="min-h-60 max-w-full max-h-full object-contain"
+                        className="max-w-[80%] max-h-[80%] min-h-60 object-contain"
+                        onClick={(e) => e.stopPropagation()} // Ngăn sự kiện đóng modal khi click vào ảnh
+                    />
+                </div>
+            )}
+            {previewImageModal && (
+                <div
+                    className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50"
+                    onClick={() => setPreviewImageModal(false)} // Đóng modal khi click ra ngoài
+                >
+                    <img
+                        src={previewImageUrl}
+                        alt="Full Screen Preview"
+                        className="max-w-[80%] max-h-[80%] min-h-60 object-contain"
                         onClick={(e) => e.stopPropagation()} // Ngăn sự kiện đóng modal khi click vào ảnh
                     />
                 </div>

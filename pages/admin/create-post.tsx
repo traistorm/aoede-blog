@@ -106,6 +106,11 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
         router.push('/403');
         return null;
     }
+    if (user && !user?.isAdmin) {
+        // Chuyển hướng người dùng tới trang 403
+        router.push('/403');
+        return null;
+    }
 
     // toggleApiCall(true);
 

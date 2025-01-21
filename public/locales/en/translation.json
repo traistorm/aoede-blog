@@ -136,8 +136,10 @@
     "imageType": "Image type",
     "status": "Status",
     "usedYes": "Used",
-    "usedNo": "Contains usage",
-    "action": "Action"
+    "usedNo": "Not used",
+    "action": "Action",
+    "deleteImage": "Delete image",
+    "previewImage": "Preview image"
   },
   "table": {
     "no": "No",

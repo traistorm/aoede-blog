@@ -136,7 +136,9 @@
     "status": "Trạng thái sử dụng",
     "usedYes": "Đã sử dụng",
     "usedNo": "Chưa sử dụng",
-    "action": "Hành động"
+    "action": "Hành động",
+    "deleteImage": "Xóa ảnh",
+    "previewImage": "Xem trước ảnh"
   },
   "table": {
     "no": "STT",
