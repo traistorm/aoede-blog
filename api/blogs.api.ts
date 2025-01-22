@@ -47,6 +47,15 @@ export const getPostByTitle = async (title) => {
     );
 };
 
+export const getPostSuggest = async (postId: number) => {
+    try {
+        const response = await axiosInstance.get('/api/post/get-post-suggest?postId=' + postId);
+        return response.data;
+    } catch (error) {
+        throw error;
+    }
+};
+
 export const getCategoryCombobox = async () => {
     try {
         const response = await axiosInstance.get('/api/post/get-category-combobox');

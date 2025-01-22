@@ -171,6 +171,33 @@ p {
   color: white !important; /* Màu chữ trắng cho đoạn văn trong dark mode */
 }
 
+/*.swiper-pagination {
+  margin-top: 20px !important; !* Tăng khoảng cách giữa pagination và slide *!
+}*/
+
+/* Light mode - mặc định */
+.custom-swiper .swiper-pagination-bullet {
+  background: #cccccc; /* Màu xám nhạt cho light mode */
+  opacity: 0.6; /* Giảm độ trong suốt */
+  transition: background 0.3s ease, opacity 0.3s ease;
+}
+
+.custom-swiper .swiper-pagination-bullet-active {
+  background: #000000; /* Màu đen cho chấm đang hoạt động */
+  opacity: 1; /* Hiển thị rõ ràng */
+}
+
+/* Dark mode */
+.dark .custom-swiper .swiper-pagination-bullet {
+  background: #555555; /* Màu xám đậm cho dark mode */
+  opacity: 0.6;
+}
+
+.dark .custom-swiper .swiper-pagination-bullet-active {
+  background: #ffffff; /* Màu trắng cho chấm đang hoạt động */
+  opacity: 1;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

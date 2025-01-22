@@ -1,7 +1,7 @@
 import DefaultLayout from "../../layout/defaultlayout/default-layout";
 import {useRouter} from "next/router";
 import {useEffect, useState} from "react";
-import {getPostByTitle} from "../../api/blogs.api";
+import {getPostByTitle, getPostSuggest} from "../../api/blogs.api";
 import Container from "../../components/container";
 import CategoryLabel from "../../components/category";
 import Link from "next/link";
@@ -21,6 +21,12 @@ import HtmlLoading from "../../components/hmtl-load/html-loading";
 import {Post, RootState, User, Comment} from "../../model/model";
 import images from "../../public/images";
 import avtarDefault from "../../public/images/avatar-default.png";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import "swiper/css/pagination";
+import { Pagination } from "swiper/modules";
+import PostList from "../../components/post-list";
+import PostListSuggest from "../../components/post-list-suggest";
 
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
@@ -52,6 +58,7 @@ export default function PostDetail ({}) {
 
     const { t: tTranslation } = useTranslation();
     const [post, setPost] = useState<Post>({})
+    const [suggestPosts, setSuggestPosts] = useState<Post[]>([]);
     const router = useRouter();
     const [isLoading, setIsLoading] = useState(true);
     const [submittingComment, setSubmittingComment] = useState(false);
@@ -66,6 +73,11 @@ export default function PostDetail ({}) {
             getPostByTitle(router.query.slug).then((res) => {
                 if (res.data) {
                     setPost(res.data);
+                    // Get post suggest
+                    getPostSuggest(res.data.id).then((res) => {
+                        setSuggestPosts(res);
+                    }, (err) => {
+                    })
                 } else {
                     setArticleNotFound(true);
                 }
@@ -313,6 +325,10 @@ export default function PostDetail ({}) {
                                                     {formatDatePattern(post?.created, "MMMM dd, yyyy")}
                                                 </time>
                                                 <span className="italic">· {post?.readingTimeMinute || "5"} min read</span>
+                                                {/*<span className="italic flex items-center gap-2 text-sm leading-none text-black dark:text-white">
+                                                    · {post?.viewCount}
+                                                    <i className="bi bi-eye text-base"></i>
+                                                </span>*/}
                                                 <span className="italic">· {post?.viewCount} views</span>
                                             </div>
                                         </div>
@@ -321,7 +337,8 @@ export default function PostDetail ({}) {
                             </div>
                         </Container>
 
-                        <div className="relative z-0 mx-auto aspect-w-16 aspect-h-4 max-w-screen-lg overflow-hidden lg:rounded-lg">
+                        <div
+                            className="relative z-0 mx-auto aspect-w-16 aspect-h-4 max-w-screen-lg overflow-hidden lg:rounded-lg">
                             {post?.thumbnailImageUrl && (
                                 <Image
                                     src={post.thumbnailImageUrl || images.bgLoginSub}
@@ -470,6 +487,33 @@ export default function PostDetail ({}) {
                                     </div>
                                 </>
                             )}
+
+                            {/* Bổ sung danh sách bài viết gợi ý */}
+                            <div className="mt-10">
+                                <h2 className="text-xl font-semibold mb-5 dark:text-white">
+                                    Recommended Posts
+                                </h2>
+                                <Swiper
+                                    modules={[Pagination]}
+                                    spaceBetween={20}
+                                    slidesPerView={1}
+                                    pagination={{ clickable: true }}
+                                    breakpoints={{
+                                        640: { slidesPerView: 2 }, // Hiển thị 2 bài viết trên màn hình >= 640px
+                                        1024: { slidesPerView: 3 }, // Hiển thị 3 bài viết trên màn hình >= 1024px
+                                    }}
+                                    className="custom-swiper"
+                                    style={{ paddingBottom: '40px' }} // Tăng khoảng cách toàn phần dưới cho dễ kiểm tra
+                                >
+                                    {suggestPosts.map((post, index) => (
+                                        <SwiperSlide key={index}>
+                                            <PostListSuggest key={post.id} post={post} aspect="square" isLoading={isLoading}
+                                                      minimal={undefined} pathPrefix={undefined} preloadImage={undefined}
+                                                      fontSize={undefined} fontWeight={undefined}/>
+                                        </SwiperSlide>
+                                    ))}
+                                </Swiper>
+                            </div>
                         </Container>
                     </>
                 )

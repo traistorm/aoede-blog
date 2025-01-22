@@ -131,7 +131,10 @@ export default function PostList({post, aspect, minimal, pathPrefix, preloadImag
                             <span className="text-xs text-black dark:text-white">
                                 &bull;
                             </span>
-                            <span className="truncate text-sm whitespace-nowrap text-black dark:text-white">{post?.viewCount} views</span>
+                            <span className="flex items-center gap-2 text-sm leading-none text-black dark:text-white">
+                                {post?.viewCount}
+                                <i className="bi bi-eye text-base"></i>
+                            </span>
                         </div>
                     </div>
                 </div>
