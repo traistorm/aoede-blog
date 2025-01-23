@@ -98,14 +98,14 @@ const ApricotBlossom = () => {
                 <div className={cx('branch')}>
                     <img
                         className={cx('branch-image')}
-                        src="https://hanoicomputercdn.com/media/lib/13-01-2025/hoa-mai.png"
+                        src="/images/cherry/hoa-mai.png"
                         alt="Branch"
                     />
                 </div>
                 <div className={cx('light')}>
                     <img
                         className={cx('branch-image')}
-                        src="https://hanoicomputercdn.com/media/lib/13-01-2025/denlong.png"
+                        src="/images/cherry/denlong.png"
                         alt="light"
                     />
                 </div>
