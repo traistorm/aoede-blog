@@ -13,6 +13,8 @@ import {Alert, Stack} from "@mui/material";
 import {useTranslation} from "react-i18next";
 import {Snowfall} from "react-snowfall";
 import {useTheme} from "next-themes";
+import CherryBlossom from "../../components/cherry/falling-cherry-blossom";
+import ApricotBlossom from '../../components/cherry/falling-apricot-blossom';
 const cx = classNames.bind(styles)
 
 export default function DefaultLayout({children}) {
@@ -99,9 +101,21 @@ export default function DefaultLayout({children}) {
         }
     }
 
+    const handlePaste = (event) => {
+        /*const items = event.clipboardData.items;
+        console.log(items)
+        for (const item of items) {
+            if (item.type.startsWith('image/')) {
+                const file = item.getAsFile();
+                console.log(file);
+            }
+        }*/
+    };
+
     return (
         <>
             <div
+                onPaste={handlePaste}
                 className="relative flex flex-col min-h-screen"
                 style={{
                     backgroundImage: backgroundImage ? `url(${backgroundImage})` : "none",
@@ -127,6 +141,8 @@ export default function DefaultLayout({children}) {
                         setAlertDataFunction={setAlertDataFunction}
                         handleErrorFunction={handleErrorFunction}
                     />
+                    <CherryBlossom />
+                    <ApricotBlossom />
                     <div className="flex-1">
                         {React.cloneElement(children, {
                             setAlertDataFunction: setAlertDataFunction,

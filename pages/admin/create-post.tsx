@@ -112,6 +112,42 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
         return null;
     }
 
+    const handleCustomImageInsert = (quill) => {
+        const url = prompt('Enter the image URL:');
+
+        if (url) {
+            // Kiểm tra xem URL có phải là một hình ảnh không
+            const isImage = /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(url);
+
+            if (isImage) {
+                const range = quill.getSelection(); // Vị trí con trỏ hiện tại
+                quill.insertEmbed(range.index, 'image', url); // Chèn hình ảnh
+            } else {
+                alert('The URL provided is not a valid image link.');
+            }
+        }
+    };
+
+    const modules = {
+        toolbar: {
+            container: [
+                ['bold', 'italic', 'underline'],
+                ['link'],
+                ['image'],
+                ['custom-image'] // Nút chèn hình ảnh
+            ],
+            handlers: {
+                'custom-image': function () {
+                    handleCustomImageInsert(this.quill);
+                }
+            }
+        }
+    };
+
+    const formats = [
+        'bold', 'italic', 'underline', 'link', 'image'
+    ];
+
     // toggleApiCall(true);
 
     return (
@@ -281,6 +317,8 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
                     </div>
                     <div className="mb-5 custom-quill-editor">
                         <ReactQuill
+                            modules={modules}
+                            formats={formats}
                             placeholder="Enter the content of the post here..."
                             id="content"
                             value={values.content}

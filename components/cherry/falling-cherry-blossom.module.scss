@@ -1,0 +1,65 @@
+.falling-cherry-blossom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Hiệu ứng đung đưa cho cành cây */
+.branch {
+  position: absolute;
+  top: 50px; /* Giữ cành cây ở vị trí top là 100px */
+  left: -5px; /* Cành cây vẫn nằm ở phía trái */
+  transform-origin: center center; /* Đảm bảo cành cây quay quanh trung tâm */
+  width: 300px;
+  height: 200px;
+  animation: swing 3s ease-in-out infinite; /* Đung đưa qua lại */
+  z-index: 10;
+}
+
+.light {
+  position: absolute;
+  top: 200px; /* Giữ cành cây ở vị trí top là 100px */
+  left: 100px; /* Cành cây vẫn nằm ở phía trái */
+  transform-origin: center center; /* Đảm bảo cành cây quay quanh trung tâm */
+  width: 80px;
+  height: 80px;
+  animation: swing 3s ease-in-out infinite; /* Đung đưa qua lại */
+  z-index: 9;
+}
+
+/* Animation để tạo hiệu ứng đung đưa */
+@keyframes swing {
+  0% {
+    transform: rotate(-1deg); /* Xoay sang trái */
+  }
+  50% {
+    transform: rotate(1deg); /* Xoay sang phải */
+  }
+  100% {
+    transform: rotate(-1deg); /* Xoay trở lại sang trái */
+  }
+}
+
+.branch-image {
+  width: 100%;
+  display: block;
+}
+
+/* Cánh hoa */
+.petal {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-image: url('/images/cherry/cherry.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.8;
+  top: 0; /* Cánh hoa sẽ bắt đầu từ vị trí top là 0 */
+  left: 50%; /* Vị trí trái của cánh hoa sẽ ở giữa */
+  transform: translateX(-50%); /* Canh giữa cánh hoa */
+}
