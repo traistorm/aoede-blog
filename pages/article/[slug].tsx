@@ -1,13 +1,12 @@
 import DefaultLayout from "../../layout/defaultlayout/default-layout";
 import {useRouter} from "next/router";
-import {useEffect, useState} from "react";
+import React, {useEffect, useState} from "react";
 import {getPostByTitle, getPostSuggest} from "../../api/blogs.api";
 import Container from "../../components/container";
 import CategoryLabel from "../../components/category";
 import Link from "next/link";
 import {formatDatePattern} from "../../utils/dateUtils";
 import Image from "next/image";
-import { PortableText as PortableTextComponent } from "@portabletext/react";
 import AuthorCard from "../../components/author-card";
 import {useTranslation} from "react-i18next";
 import useFormValidate from "../../hook/use-form-validate";
@@ -17,17 +16,19 @@ import dynamic from "next/dynamic";
 import {useSelector} from "react-redux";
 import Head from "next/head";
 import { Tooltip } from 'react-tooltip'
-import HtmlLoading from "../../components/hmtl-load/html-loading";
+import HtmlLoading from "../../components/html-load/html-loading";
 import {Post, RootState, User, Comment} from "../../model/model";
 import images from "../../public/images";
-import avtarDefault from "../../public/images/avatar-default.png";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
 import { Pagination } from "swiper/modules";
 import PostList from "../../components/post-list";
 import PostListSuggest from "../../components/post-list-suggest";
-
+import CustomEditor from "../../components/html-load/custom-editor";
+import Button from "../../components/ui/button";
+import Dropdown from "../../components/ui/dropdown";
+import UploadImage from "../../components/ui/upload-image";
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
 const initDataFrom = {
@@ -67,6 +68,9 @@ export default function PostDetail ({}) {
     const [tooltipShareText, setTooltipShareText] = useState("Share this article");
     const [tooltipReportText, setTooltipReportText] = useState("Report this article");
     const [articleNotFound, setArticleNotFound] = useState(false);
+
+    const [isEditArticle, setIsEditArticle] = useState(false);
+
     useEffect(() => {
         if (router.query.slug) {
             // Get article when slug ready
@@ -130,6 +134,14 @@ export default function PostDetail ({}) {
         setTimeout(() => {
             setTooltipReportText("Report this article");
         }, 2000);
+    }
+
+    const saveArticle = () => {
+        setIsEditArticle(false);
+    }
+
+    const editArticle = () => {
+        setIsEditArticle(true);
     }
 
     if (!isHydrated) {
@@ -283,110 +295,240 @@ export default function PostDetail ({}) {
                     </>
                 ) : (
                     <>
-                        <Container className="!pt-0">
-                            <div className="mx-auto max-w-screen-md">
-                                <div className="flex justify-center">
-                                    <CategoryLabel categories={post.categories}/>
-                                </div>
+                        <div className="text-center">
+                            <Button
+                                label={isEditArticle ? 'Save Article' : 'Edit Article'}
+                                onClick={isEditArticle ? saveArticle : editArticle}
+                                icon={isEditArticle ? 'bi bi-check2-square' : 'bi bi-pencil-fill'}
+                                hasBackground={true}  // Có nền
+                                className=""
+                            />
+                        </div>
+                        {
+                            !isEditArticle ? (
+                                <>
+                                    <Container className="!pt-0">
+                                        <div className="mx-auto max-w-screen-md">
+                                            <div className="flex justify-center">
+                                                <CategoryLabel categories={post.categories}/>
+                                            </div>
 
-                                <h1 className="text-brand-primary mb-3 mt-2 text-center text-3xl font-semibold tracking-tight dark:text-white lg:text-4xl lg:leading-snug">
-                                    {post.title}
-                                </h1>
+                                            <h1 className="text-brand-primary mb-3 mt-2 text-center text-3xl font-semibold tracking-tight dark:text-white lg:text-4xl lg:leading-snug">
+                                                {post.title}
+                                            </h1>
 
-                                <div className="mt-3 flex justify-center space-x-3 text-gray-500 ">
-                                    <div className="flex items-center gap-3">
-                                        <div className="relative h-10 w-10 flex-shrink-0">
-                                            {post?.author && (
-                                                <Link href={`/author/${JSON.parse(post?.author).username}`}>
-                                                    <Image
-                                                        src={JSON.parse(post?.author)?.avatarUrl || images.avtarDefault}
-                                                        alt={JSON.parse(post?.author).fullName}
-                                                        className="rounded-full object-cover"
-                                                        fill
-                                                        sizes="40px"
-                                                    />
-                                                </Link>
-                                            )}
-                                        </div>
-                                        <div>
-                                            <p className="text-gray-800 dark:text-gray-400">
-                                                {
-                                                    post?.author && (
-                                                        <Link href={`/author/${JSON.parse(post?.author).username}`}>
-                                                            {JSON.parse(post?.author).fullName}
-                                                        </Link>
-                                                    )
-                                                }
-                                            </p>
-                                            <div className="flex items-center space-x-2 text-sm">
-                                                <time
-                                                    className="truncate text-sm"
-                                                    dateTime={post?.created.toString() || post.created.toString()}>
-                                                    {formatDatePattern(post?.created, "MMMM dd, yyyy")}
-                                                </time>
-                                                <span className="italic">· {post?.readingTimeMinute || "5"} min read</span>
-                                                {/*<span className="italic flex items-center gap-2 text-sm leading-none text-black dark:text-white">
+                                            <div className="mt-3 flex justify-center space-x-3 text-gray-500 ">
+                                                <div className="flex items-center gap-3">
+                                                    <div className="relative h-10 w-10 flex-shrink-0">
+                                                        {post?.author && (
+                                                            <Link href={`/author/${JSON.parse(post?.author).username}`}>
+                                                                <Image
+                                                                    src={JSON.parse(post?.author)?.avatarUrl || images.avtarDefault}
+                                                                    alt={JSON.parse(post?.author).fullName}
+                                                                    className="rounded-full object-cover"
+                                                                    fill
+                                                                    sizes="40px"
+                                                                />
+                                                            </Link>
+                                                        )}
+                                                    </div>
+                                                    <div>
+                                                        <p className="text-gray-800 dark:text-gray-400">
+                                                            {
+                                                                post?.author && (
+                                                                    <Link href={`/author/${JSON.parse(post?.author).username}`}>
+                                                                        {JSON.parse(post?.author).fullName}
+                                                                    </Link>
+                                                                )
+                                                            }
+                                                        </p>
+                                                        <div className="flex items-center space-x-2 text-sm">
+                                                            <time
+                                                                className="truncate text-sm"
+                                                                dateTime={post?.created.toString() || post.created.toString()}>
+                                                                {formatDatePattern(post?.created, "MMMM dd, yyyy")}
+                                                            </time>
+                                                            <span className="italic">· {post?.readingTimeMinute || "5"} min read</span>
+                                                            <span className="italic flex items-center gap-2 text-sm leading-none text-black dark:text-white">
                                                     · {post?.viewCount}
                                                     <i className="bi bi-eye text-base"></i>
-                                                </span>*/}
-                                                <span className="italic">· {post?.viewCount} views</span>
+                                                </span>
+                                                            <span className="italic">· {post?.viewCount} views</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
+                                    </Container>
+
+                                    <div
+                                        className="relative z-0 mx-auto aspect-w-16 aspect-h-4 max-w-screen-lg overflow-hidden lg:rounded-lg">
+                                        {post?.thumbnailImageUrl && (
+                                            <Image
+                                                src={post.thumbnailImageUrl || images.bgLoginSub}
+                                                alt={"Thumbnail"}
+                                                loading="eager"
+                                                fill
+                                                sizes="100vw"
+                                                className="object-cover w-full h-full"
+                                            />
+                                        )}
                                     </div>
-                                </div>
-                            </div>
-                        </Container>
 
-                        <div
-                            className="relative z-0 mx-auto aspect-w-16 aspect-h-4 max-w-screen-lg overflow-hidden lg:rounded-lg">
-                            {post?.thumbnailImageUrl && (
-                                <Image
-                                    src={post.thumbnailImageUrl || images.bgLoginSub}
-                                    alt={"Thumbnail"}
-                                    loading="eager"
-                                    fill
-                                    sizes="100vw"
-                                    className="object-cover w-full h-full"
-                                />
-                            )}
-                        </div>
+                                    <Container>
+                                        <article className="mx-auto max-w-screen-md">
+                                            {
+                                                post?.content && (
+                                                    <HtmlLoading htmlContent={post.content} className={"prose mx-auto my-3 dark:prose-invert dark:text-white prose-a:text-blue-600 article-content"} />
+                                                )
+                                            }
+                                            <div className="prose mx-auto my-3 dark:prose-invert prose-a:text-blue-600 space-x-4">
+                                                <i
+                                                    id={"share-icon"}
+                                                    onClick={copyLinkThisPost}
+                                                    className="bi bi-share text-xl cursor-pointer text-gray-600 dark:text-white hover:text-blue-500 transition-colors duration-300"
+                                                ></i>
+                                                <i
+                                                    id={"report-icon"}
+                                                    onClick={reportThisArticle}
+                                                    className="bi bi-flag text-xl cursor-pointer text-gray-600 dark:text-white hover:text-blue-500 transition-colors duration-300"
+                                                ></i>
+                                                <Tooltip anchorSelect="#share-icon" place="top">
+                                                    {tooltipShareText}
+                                                </Tooltip>
+                                                <Tooltip anchorSelect="#report-icon" place="top">
+                                                    {tooltipReportText}
+                                                </Tooltip>
+                                            </div>
 
-                        <Container>
-                            <article className="mx-auto max-w-screen-md">
-                                {
-                                    post?.content && (
-                                        <HtmlLoading htmlContent={post.content} className={"prose mx-auto my-3 dark:prose-invert dark:text-white prose-a:text-blue-600 article-content"} />
-                                    )
-                                }
-                                <div className="prose mx-auto my-3 dark:prose-invert prose-a:text-blue-600 space-x-4">
-                                    <i
-                                        id={"share-icon"}
-                                        onClick={copyLinkThisPost}
-                                        className="bi bi-share text-xl cursor-pointer text-gray-600 dark:text-white hover:text-blue-500 transition-colors duration-300"
-                                    ></i>
-                                    <i
-                                        id={"report-icon"}
-                                        onClick={reportThisArticle}
-                                        className="bi bi-flag text-xl cursor-pointer text-gray-600 dark:text-white hover:text-blue-500 transition-colors duration-300"
-                                    ></i>
-                                    <Tooltip anchorSelect="#share-icon" place="top">
-                                        {tooltipShareText}
-                                    </Tooltip>
-                                    <Tooltip anchorSelect="#report-icon" place="top">
-                                        {tooltipReportText}
-                                    </Tooltip>
-                                </div>
+                                            <div className="mb-7 mt-7 flex justify-center">
+                                                <Link
+                                                    href="/article"
+                                                    className="bg-brand-secondary/20 rounded-full px-5 py-2 text-sm text-blue-600 dark:text-blue-500 ">
+                                                    ← {tTranslation('blog.footer.viewOtherPosts')}
+                                                </Link>
+                                            </div>
+                                            {post.author && <AuthorCard author={post.author}/>}
+                                        </article>
+                                    </Container>
+                                </>
+                            ) : (
+                                <>
+                                    <Container className="!pt-0 mt-2">
+                                        <div className="mb-2">
+                                            <Dropdown
+                                                selectedOptions={selectedCategories}
+                                                setSelectedOptions={setSelectedCategories}
+                                                errors={errors}
+                                                options={categoryOptions}
+                                                placeholder={"Select a article category"}
+                                                onChange={(selectedOptions) => {
+                                                    const event = {
+                                                        target: {name: 'categories', value: selectedOptions || []},
+                                                    };
+                                                    register('categories', 'dropdown', {required: true}).onChange(event);
+                                                }}
+                                                onFocus={(selectedOptions) => {
+                                                    const event = {
+                                                        target: {name: 'categories', value: selectedOptions || []},
+                                                    };
+                                                    register('categories', 'dropdown', {required: true}).onFocus(event);
+                                                }}
+                                                onBlur={(selectedOptions) => {
+                                                    const event = {
+                                                        target: {name: 'categories', value: selectedOptions || []},
+                                                    };
+                                                    register('categories', 'dropdown', {required: true}).onBlur(event);
+                                                }}
+                                            >
+                                            </Dropdown>
+                                            {errors?.categories && (
+                                                <div className="mt-1 text-red-600">
+                                                    <small>{errors?.categories}</small>
+                                                </div>
+                                            )}
+                                        </div>
+                                        <div className="mb-2">
+                                            <input
+                                                type="text"
+                                                placeholder={tTranslation("contact.YourName")}
+                                                value={values?.name}
+                                                {...register('name', 'input', initDataFrom.rules.name)}
+                                                className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
+                                                    errors?.name
+                                                        ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
+                                                        : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
+                                                }`}
+                                            />
+                                        </div>
+                                        <div className="mb-2">
+                                            <input
+                                                type="text"
+                                                placeholder={tTranslation("contact.YourName")}
+                                                value={values?.name}
+                                                {...register('name', 'input', initDataFrom.rules.name)}
+                                                className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
+                                                    errors?.name
+                                                        ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
+                                                        : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
+                                                }`}
+                                            />
+                                        </div>
+                                        <div>
+                                            <UploadImage
+                                                setAlertDataFunction={setAlertDataFunction}
+                                                value={values?.thumbnailImage}
+                                                placeholder="Choose a thumbnail"
+                                                error={errors?.thumbnailImage}
+                                                field={"thumbnailImageUrl"}
+                                                setValues={setValues}
+                                                onChange={(value) => {
+                                                    // Gọi onChange từ register
+                                                    const event = {
+                                                        target: {name: 'thumbnailImage', value: value || null},
+                                                    };
+                                                    register('thumbnailImage', 'image', {required: true,}).onChange({target: {value}});
+                                                }}
+                                                onFocus={(value) => {
+                                                    // Gọi onChange từ register
+                                                    const event = {
+                                                        target: {name: 'thumbnailImage', value: value || null},
+                                                    };
+                                                    register('thumbnailImage', 'image', {required: true,}).onFocus({target: {value}});
+                                                }}
+                                            >
 
-                                <div className="mb-7 mt-7 flex justify-center">
-                                    <Link
-                                        href="/article"
-                                        className="bg-brand-secondary/20 rounded-full px-5 py-2 text-sm text-blue-600 dark:text-blue-500 ">
-                                        ← {tTranslation('blog.footer.viewOtherPosts')}
-                                    </Link>
-                                </div>
-                                {post.author && <AuthorCard author={post.author}/>}
-                            </article>
-                        </Container>
+                                            </UploadImage>
+                                            {errors?.thumbnailImage && (
+                                                <div className="mt-1 text-red-600">
+                                                    <small>{errors?.thumbnailImage}</small>
+                                                </div>
+                                            )}
+                                        </div>
+                                    </Container>
+
+                                    {/*<div
+                                        className="relative z-0 mx-auto aspect-w-16 aspect-h-4 max-w-screen-lg overflow-hidden lg:rounded-lg">
+                                        {post?.thumbnailImageUrl && (
+                                            <Image
+                                                src={post.thumbnailImageUrl || images.bgLoginSub}
+                                                alt={"Thumbnail"}
+                                                loading="eager"
+                                                fill
+                                                sizes="100vw"
+                                                className="object-cover w-full h-full"
+                                            />
+                                        )}
+                                    </div>*/}
+
+                                    <Container>
+                                        <article className="mx-auto max-w-screen-md">
+                                            <CustomEditor initContent={post?.content}/>
+                                        </article>
+                                    </Container>
+                                </>
+                            )
+                        }
                         <div className="mx-auto max-w-screen-md border-t"></div>
                         <Container>
                             <div className="mx-auto max-w-screen-md space-y-5">

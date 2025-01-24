@@ -109,10 +109,10 @@ export default function Contact({ settings, setAlertDataFunction, handleErrorFun
             </Head>
             <Container>
                 <ContainerPage>
-                    <h1 className="mt-2 mb-3 text-3xl font-semibold tracking-tight text-center lg:leading-snug text-brand-primary lg:text-4xl dark:text-white">
+                    <h1 className="playpen-sans-font text-center text-xl font-semibold tracking-tight text-black dark:text-white lg:text-2xl lg:leading-snug">
                         {tTranslation('blog.description.contact.weWouldLoveToHearFromYou')}
                     </h1>
-                    <div className="text-center">
+                    <div className="playpen-sans-font text-center text-xl font-semibold tracking-tight text-black dark:text-white lg:text-2xl lg:leading-snug">
                         <p className="text-lg">
                             {tTranslation('blog.description.contact.letUsKnowHowWeCanHelpYou')}
                         </p>
