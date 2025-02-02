@@ -141,6 +141,12 @@
     "deleteImage": "Delete image",
     "previewImage": "Preview image"
   },
+  "article": {
+    "savePostSuccess": "Post updated successfully",
+    "savePostFailed": "Post updated failed",
+    "createPostSuccess": "Post created successfully",
+    "createPostFailed": "Post created failed"
+  },
   "table": {
     "no": "No",
     "pagination": {

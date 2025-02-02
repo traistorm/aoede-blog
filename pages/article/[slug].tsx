@@ -1,7 +1,7 @@
 import DefaultLayout from "../../layout/defaultlayout/default-layout";
 import {useRouter} from "next/router";
 import React, {useEffect, useState} from "react";
-import {getPostByTitle, getPostSuggest} from "../../api/blogs.api";
+import {getCategoryCombobox, getPostByTitle, getPostSuggest, updatePost} from "../../api/blogs.api";
 import Container from "../../components/container";
 import CategoryLabel from "../../components/category";
 import Link from "next/link";
@@ -23,39 +23,25 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
 import { Pagination } from "swiper/modules";
-import PostList from "../../components/post-list";
 import PostListSuggest from "../../components/post-list-suggest";
 import CustomEditor from "../../components/html-load/custom-editor";
 import Button from "../../components/ui/button";
 import Dropdown from "../../components/ui/dropdown";
 import UploadImage from "../../components/ui/upload-image";
-const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
+const DatePicker = dynamic(() => import("antd/lib/date-picker"), { ssr: false });
+import {getAuthorCombobox} from "../../api/user.api";
+import DropdownSingle from "../../components/ui/dropdown-single";
+import {toZonedTime} from "date-fns-tz";
+import {format} from "date-fns";
+import type {DatePickerProps} from "antd";
+import dayjs, {Dayjs} from "dayjs";
+import ArticleComment from "./article-comment";
+import ControllerValidate from "../../hook/controller-validate";
+import { Editor } from '@tinymce/tinymce-react';
+import EditArticle from "../../components/article/edit-article";
 
-const initDataFrom = {
-    fields: ["comment"],
-    value: {
-        comment: ''
-    },
-    rules: {
-        comment: { required: true, minLength: 10, maxLength: 255 },
-    },
-    types: {
-        name: 'input',
-    },
-};
-
-export default function PostDetail ({}) {
+export default function PostDetail ({setAlertDataFunction}) {
     const domain = process.env.NEXT_PUBLIC_DOMAIN;
-    const {
-        values,
-        errors,
-        setErrors,
-        register,
-        handleSubmit,
-        isValid,
-        setValues,
-        reloadForm
-    } = useFormValidate(initDataFrom);
 
     const { t: tTranslation } = useTranslation();
     const [post, setPost] = useState<Post>({})
@@ -74,21 +60,7 @@ export default function PostDetail ({}) {
     useEffect(() => {
         if (router.query.slug) {
             // Get article when slug ready
-            getPostByTitle(router.query.slug).then((res) => {
-                if (res.data) {
-                    setPost(res.data);
-                    // Get post suggest
-                    getPostSuggest(res.data.id).then((res) => {
-                        setSuggestPosts(res);
-                    }, (err) => {
-                    })
-                } else {
-                    setArticleNotFound(true);
-                }
-                setIsLoading(false);
-            }, (err) => {
-                setIsLoading(false);
-            })
+            callApiGetPost();
         }
     }, [router.query.slug]); // Chạy khi slug thay đổi
     useEffect(() => {
@@ -99,14 +71,43 @@ export default function PostDetail ({}) {
         }
     }, [post]);
 
+    function callApiGetPost() {
+        getPostByTitle(router.query.slug).then((res) => {
+            if (res.data) {
+                setPost({...res.data, categories: JSON.parse(res.data.categories)});
+                // Date
+                const currentDate = new Date(res.data.created);
+                const timeZone = 'Asia/Ho_Chi_Minh';
+                const zonedDate = toZonedTime(currentDate, timeZone);
+                const formattedDate = format(zonedDate, 'dd/MM/yyyy');
+                // setSelectedDateString(formattedDate);
+                // setDateFilter(formattedDate);
+                // Get post suggest
+                getPostSuggest(res.data.id).then((res) => {
+                    setSuggestPosts(res);
+                }, (err) => {
+                })
+            } else {
+                setArticleNotFound(true);
+            }
+            setIsLoading(false);
+        }, (err) => {
+            setIsLoading(false);
+        })
+    }
+
     const [isHydrated, setIsHydrated] = useState(false);
     useEffect(() => {
         setIsHydrated(true); // Đặt `isHydrated` thành true sau khi component render trên client
     }, []);
 
+    const handleSelectAuthor = () => {
+
+    }
+
     const submitComment = () => {
         // Build comment
-        let comment = {
+        /*let comment = {
             content: values.comment as string,
             postId: post.id,
             userId: user.id
@@ -116,7 +117,7 @@ export default function PostDetail ({}) {
             setSubmittingComment(false);
             setComments(prevComments  => [...prevComments, res]);
             reloadForm();
-        })
+        })*/
     }
 
     const copyLinkThisPost = () => {
@@ -136,12 +137,48 @@ export default function PostDetail ({}) {
         }, 2000);
     }
 
-    const saveArticle = () => {
+    const saveArticle = (e) => {
+        /*validateForm(e);
+        if (isValid()) {
+            // Call api save
+            const originTitle = post.title;
+            let data = {
+                ...post,
+                ...values,
+                authorId: values.author.id,
+                categoryIds: values.categories.map(category => category.value).join(',')
+            }
+            updatePost(data).then((res) => {
+                setAlertDataFunction("success", tTranslation("article.savePostSuccess"));
+                const titleUrl = res.title.replaceAll(" ", "-").toLowerCase();
+                if (data.title !== originTitle) {
+                    router.push("/article/" + titleUrl)
+                } else {
+                    callApiGetPost();
+                }
+                // reloadPostData(data)
+            }, (err) => {
+                setAlertDataFunction("error", tTranslation("article.savePostFailed"));
+            })
+            setIsEditArticle(false);
+        }*/
+    }
+
+    const callBackSavePost = (isChangeTitle: boolean, newPostTitle: string) => {
+        if (isChangeTitle) {
+            router.push("/article/" + newPostTitle)
+        } else {
+            callApiGetPost();
+        }
         setIsEditArticle(false);
     }
 
-    const editArticle = () => {
+    const editArticle = (e) => {
         setIsEditArticle(true);
+    }
+
+    const cancelEditPost = () => {
+        setIsEditArticle(false);
     }
 
     if (!isHydrated) {
@@ -295,18 +332,24 @@ export default function PostDetail ({}) {
                     </>
                 ) : (
                     <>
-                        <div className="text-center">
-                            <Button
-                                label={isEditArticle ? 'Save Article' : 'Edit Article'}
-                                onClick={isEditArticle ? saveArticle : editArticle}
-                                icon={isEditArticle ? 'bi bi-check2-square' : 'bi bi-pencil-fill'}
-                                hasBackground={true}  // Có nền
-                                className=""
-                            />
-                        </div>
                         {
                             !isEditArticle ? (
                                 <>
+                                    {
+                                        user?.isAdmin && (
+                                            <div className="text-center">
+                                                <Button
+                                                    label={"Edit Article"}
+                                                    onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
+                                                        editArticle(e);
+                                                    }}
+                                                    icon={"bi bi-pencil-fill"}
+                                                    hasBackground={true}  // Có nền
+                                                    className=""
+                                                />
+                                            </div>
+                                        )
+                                    }
                                     <Container className="!pt-0">
                                         <div className="mx-auto max-w-screen-md">
                                             <div className="flex justify-center">
@@ -314,7 +357,7 @@ export default function PostDetail ({}) {
                                             </div>
 
                                             <h1 className="text-brand-primary mb-3 mt-2 text-center text-3xl font-semibold tracking-tight dark:text-white lg:text-4xl lg:leading-snug">
-                                                {post.title}
+                                            {post.title}
                                             </h1>
 
                                             <div className="mt-3 flex justify-center space-x-3 text-gray-500 ">
@@ -336,7 +379,8 @@ export default function PostDetail ({}) {
                                                         <p className="text-gray-800 dark:text-gray-400">
                                                             {
                                                                 post?.author && (
-                                                                    <Link href={`/author/${JSON.parse(post?.author).username}`}>
+                                                                    <Link
+                                                                        href={`/author/${JSON.parse(post?.author).username}`}>
                                                                         {JSON.parse(post?.author).fullName}
                                                                     </Link>
                                                                 )
@@ -348,11 +392,13 @@ export default function PostDetail ({}) {
                                                                 dateTime={post?.created.toString() || post.created.toString()}>
                                                                 {formatDatePattern(post?.created, "MMMM dd, yyyy")}
                                                             </time>
-                                                            <span className="italic">· {post?.readingTimeMinute || "5"} min read</span>
-                                                            <span className="italic flex items-center gap-2 text-sm leading-none text-black dark:text-white">
-                                                    · {post?.viewCount}
-                                                    <i className="bi bi-eye text-base"></i>
-                                                </span>
+                                                            <span
+                                                                className="italic">· {post?.readingTimeMinute || "5"} min read</span>
+                                                            <span
+                                                                className="italic flex items-center gap-2 text-sm leading-none text-black dark:text-white">
+                                                                · {post?.viewCount}
+                                                                <i className="bi bi-eye text-base"></i>
+                                                            </span>
                                                             <span className="italic">· {post?.viewCount} views</span>
                                                         </div>
                                                     </div>
@@ -379,10 +425,12 @@ export default function PostDetail ({}) {
                                         <article className="mx-auto max-w-screen-md">
                                             {
                                                 post?.content && (
-                                                    <HtmlLoading htmlContent={post.content} className={"prose mx-auto my-3 dark:prose-invert dark:text-white prose-a:text-blue-600 article-content"} />
+                                                    <HtmlLoading htmlContent={post.content}
+                                                                 className={"prose mx-auto my-3 dark:prose-invert dark:text-white prose-a:text-blue-600 article-content"}/>
                                                 )
                                             }
-                                            <div className="prose mx-auto my-3 dark:prose-invert prose-a:text-blue-600 space-x-4">
+                                            <div
+                                                className="prose mx-auto my-3 dark:prose-invert prose-a:text-blue-600 space-x-4">
                                                 <i
                                                     id={"share-icon"}
                                                     onClick={copyLinkThisPost}
@@ -411,101 +459,42 @@ export default function PostDetail ({}) {
                                             {post.author && <AuthorCard author={post.author}/>}
                                         </article>
                                     </Container>
+                                    <div className="mx-auto max-w-screen-md border-t"></div>
+                                    <ArticleComment comments={comments} user={user}
+                                                    submittingComment={submittingComment}
+                                                    submitComment={submitComment}/>
+                                    {/* Bổ sung danh sách bài viết gợi ý */}
+                                    <Container className="">
+                                        <h2 className="text-xl font-semibold mb-5 dark:text-white">
+                                            Recommended Posts
+                                        </h2>
+                                        <Swiper
+                                            modules={[Pagination]}
+                                            spaceBetween={20}
+                                            slidesPerView={1}
+                                            pagination={{clickable: true}}
+                                            breakpoints={{
+                                                640: {slidesPerView: 2}, // Hiển thị 2 bài viết trên màn hình >= 640px
+                                                1024: {slidesPerView: 3}, // Hiển thị 3 bài viết trên màn hình >= 1024px
+                                            }}
+                                            className="custom-swiper"
+                                            style={{paddingBottom: '40px'}} // Tăng khoảng cách toàn phần dưới cho dễ kiểm tra
+                                        >
+                                            {suggestPosts.map((post, index) => (
+                                                <SwiperSlide key={index}>
+                                                    <PostListSuggest key={post.id} post={post} aspect="square"
+                                                                     isLoading={isLoading}
+                                                                     minimal={undefined} pathPrefix={undefined}
+                                                                     preloadImage={undefined}
+                                                                     fontSize={undefined} fontWeight={undefined}/>
+                                                </SwiperSlide>
+                                            ))}
+                                        </Swiper>
+                                    </Container>
                                 </>
                             ) : (
                                 <>
-                                    <Container className="!pt-0 mt-2">
-                                        <div className="mb-2">
-                                            <Dropdown
-                                                selectedOptions={selectedCategories}
-                                                setSelectedOptions={setSelectedCategories}
-                                                errors={errors}
-                                                options={categoryOptions}
-                                                placeholder={"Select a article category"}
-                                                onChange={(selectedOptions) => {
-                                                    const event = {
-                                                        target: {name: 'categories', value: selectedOptions || []},
-                                                    };
-                                                    register('categories', 'dropdown', {required: true}).onChange(event);
-                                                }}
-                                                onFocus={(selectedOptions) => {
-                                                    const event = {
-                                                        target: {name: 'categories', value: selectedOptions || []},
-                                                    };
-                                                    register('categories', 'dropdown', {required: true}).onFocus(event);
-                                                }}
-                                                onBlur={(selectedOptions) => {
-                                                    const event = {
-                                                        target: {name: 'categories', value: selectedOptions || []},
-                                                    };
-                                                    register('categories', 'dropdown', {required: true}).onBlur(event);
-                                                }}
-                                            >
-                                            </Dropdown>
-                                            {errors?.categories && (
-                                                <div className="mt-1 text-red-600">
-                                                    <small>{errors?.categories}</small>
-                                                </div>
-                                            )}
-                                        </div>
-                                        <div className="mb-2">
-                                            <input
-                                                type="text"
-                                                placeholder={tTranslation("contact.YourName")}
-                                                value={values?.name}
-                                                {...register('name', 'input', initDataFrom.rules.name)}
-                                                className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
-                                                    errors?.name
-                                                        ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
-                                                        : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
-                                                }`}
-                                            />
-                                        </div>
-                                        <div className="mb-2">
-                                            <input
-                                                type="text"
-                                                placeholder={tTranslation("contact.YourName")}
-                                                value={values?.name}
-                                                {...register('name', 'input', initDataFrom.rules.name)}
-                                                className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
-                                                    errors?.name
-                                                        ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
-                                                        : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
-                                                }`}
-                                            />
-                                        </div>
-                                        <div>
-                                            <UploadImage
-                                                setAlertDataFunction={setAlertDataFunction}
-                                                value={values?.thumbnailImage}
-                                                placeholder="Choose a thumbnail"
-                                                error={errors?.thumbnailImage}
-                                                field={"thumbnailImageUrl"}
-                                                setValues={setValues}
-                                                onChange={(value) => {
-                                                    // Gọi onChange từ register
-                                                    const event = {
-                                                        target: {name: 'thumbnailImage', value: value || null},
-                                                    };
-                                                    register('thumbnailImage', 'image', {required: true,}).onChange({target: {value}});
-                                                }}
-                                                onFocus={(value) => {
-                                                    // Gọi onChange từ register
-                                                    const event = {
-                                                        target: {name: 'thumbnailImage', value: value || null},
-                                                    };
-                                                    register('thumbnailImage', 'image', {required: true,}).onFocus({target: {value}});
-                                                }}
-                                            >
-
-                                            </UploadImage>
-                                            {errors?.thumbnailImage && (
-                                                <div className="mt-1 text-red-600">
-                                                    <small>{errors?.thumbnailImage}</small>
-                                                </div>
-                                            )}
-                                        </div>
-                                    </Container>
+                                    <EditArticle post={post} setAlertDataFunction={setAlertDataFunction} callBackSavePost={callBackSavePost} cancelEditPost={cancelEditPost} />
 
                                     {/*<div
                                         className="relative z-0 mx-auto aspect-w-16 aspect-h-4 max-w-screen-lg overflow-hidden lg:rounded-lg">
@@ -520,143 +509,9 @@ export default function PostDetail ({}) {
                                             />
                                         )}
                                     </div>*/}
-
-                                    <Container>
-                                        <article className="mx-auto max-w-screen-md">
-                                            <CustomEditor initContent={post?.content}/>
-                                        </article>
-                                    </Container>
                                 </>
                             )
                         }
-                        <div className="mx-auto max-w-screen-md border-t"></div>
-                        <Container>
-                            <div className="mx-auto max-w-screen-md space-y-5">
-                                {comments?.length > 0 ? (
-                                    comments.map((comment) => (
-                                        <div className="flex gap-3" key={comment.id}>
-                                            <Link href={`/author/${comment.fullName}`}>
-                                                <img
-                                                    src={comment.avatarUrl || "/images/avatar-default.png"}
-                                                    alt={"avatar"}
-                                                    className="rounded-full object-cover h-10 w-10"
-                                                />
-                                            </Link>
-                                            <div>
-                                                <div className="flex items-center gap-3">
-                                                    <div>
-                                                        <div>{comment.fullName}</div>
-                                                    </div>
-                                                    <div className="text-gray-800 dark:text-gray-400 text-sm italic">
-                                                        {formatDatePattern(comment?.created, "MMMM dd, yyyy HH:mm:ss")}
-                                                    </div>
-                                                </div>
-                                                <HtmlLoading htmlContent={comment?.content} className={""} />
-                                                {/*<div dangerouslySetInnerHTML={{__html: comment?.content}} className=""></div>*/}
-                                            </div>
-                                        </div>
-                                    ))
-                                ) : (
-                                    <div className="text-gray-500 dark:text-gray-400 italic">
-                                        No comments available yet.
-                                    </div>
-                                )}
-                            </div>
-                        </Container>
-                        <Container>
-                            {user ? (
-                                <>
-                                    <div className="mx-auto max-w-screen-md">
-                                        {/*<input
-                            type="checkbox"
-                            id=""
-                            value={values.name}
-                            {...register('name', 'input', initDataFrom.rules.name)}
-                            className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
-                                errors?.name
-                                    ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
-                                    : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
-                            }`}*/}
-
-                                        <div className="mb-3 custom-quill-editor">
-                                            <ReactQuill
-                                                placeholder="Share your thoughts..."
-                                                id="comment"
-                                                value={values.comment}
-                                                onChange={(value) => {
-                                                    // Gọi onChange từ register
-                                                    register('comment', 'input-react-quill', {
-                                                        required: true,
-                                                        minLength: 10,
-                                                        maxLength: 2000
-                                                    }).onChange({target: {value}});
-                                                }}
-                                                onFocus={() => register('comment', 'input-react-quill', {
-                                                    required: true,
-                                                    minLength: 10,
-                                                    maxLength: 255
-                                                }).onFocus(null)} // Gọi onFocus
-                                                onBlur={() => register('comment', 'input-react-quill', {
-                                                    required: true,
-                                                    minLength: 10, maxLength: 255
-                                                }).onBlur(null)}   // Gọi onBlur
-                                                className={`border-2  ${
-                                                    errors?.comment ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0' :
-                                                        'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
-                                                }`}
-                                            />
-                                            {errors?.comment && (
-                                                <div className="mt-1 text-red-600">
-                                                    <small>{errors?.comment}</small>
-                                                </div>
-                                            )}
-                                        </div>
-                                        <button
-                                            onClick={submitComment}
-                                            disabled={!isValid() || submittingComment}
-                                            className={`cursor-pointer w-28 p-2 font-semibold text-white transition-colors bg-gray-900 rounded-md hover:bg-gray-800 focus:outline-none focus:ring-offset-2 focus:ring focus:ring-gray-200  dark:bg-white dark:text-black 
-                ${!isValid() || submittingComment ? 'opacity-50 cursor-not-allowed' : ''}`}>
-                                            Submit
-                                        </button>
-                                    </div>
-                                </>
-                            ) : (
-                                <>
-                                    <div className="mx-auto max-w-screen-md">
-                                        <Link href={`/login.tsx`} className="text-blue-600 underline hover:text-blue-800">
-                                            Sign in to let us know what you think!
-                                        </Link>
-                                    </div>
-                                </>
-                            )}
-
-                            {/* Bổ sung danh sách bài viết gợi ý */}
-                            <div className="mt-10">
-                                <h2 className="text-xl font-semibold mb-5 dark:text-white">
-                                    Recommended Posts
-                                </h2>
-                                <Swiper
-                                    modules={[Pagination]}
-                                    spaceBetween={20}
-                                    slidesPerView={1}
-                                    pagination={{ clickable: true }}
-                                    breakpoints={{
-                                        640: { slidesPerView: 2 }, // Hiển thị 2 bài viết trên màn hình >= 640px
-                                        1024: { slidesPerView: 3 }, // Hiển thị 3 bài viết trên màn hình >= 1024px
-                                    }}
-                                    className="custom-swiper"
-                                    style={{ paddingBottom: '40px' }} // Tăng khoảng cách toàn phần dưới cho dễ kiểm tra
-                                >
-                                    {suggestPosts.map((post, index) => (
-                                        <SwiperSlide key={index}>
-                                            <PostListSuggest key={post.id} post={post} aspect="square" isLoading={isLoading}
-                                                      minimal={undefined} pathPrefix={undefined} preloadImage={undefined}
-                                                      fontSize={undefined} fontWeight={undefined}/>
-                                        </SwiperSlide>
-                                    ))}
-                                </Swiper>
-                            </div>
-                        </Container>
                     </>
                 )
             }

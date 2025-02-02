@@ -52,6 +52,8 @@ export interface Post {
     thumbnailImageUrl?: string;
 
     categories?: Category[];
+
+    datePosted?: number;
 }
 
 export interface Category {

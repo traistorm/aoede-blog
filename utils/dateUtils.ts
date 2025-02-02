@@ -55,17 +55,32 @@ export const convertLongToDateWithPattern = (time, pattern) => {
     }
 }
 
-export const convertDateStringToLong = (dateString: string) => {
-    const [year, month, day] = dateString.split('-');
+export const convertDateStringToLong = (dateString: string): number => {
+    const [year, month, day] = dateString.split('-').map(part => parseInt(part, 10));
 
-    const dateObject = new Date(
-        parseInt(year, 10),
-        parseInt(month, 10) - 1, // Tháng bắt đầu từ 0
-        parseInt(day, 10)
+    // Tạo một đối tượng Date
+    const date = new Date(Date.UTC(year, month - 1, day, 0, 0, 0));
+
+    // Định dạng lại ngày theo múi giờ HCM
+    const formatter = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+    });
+
+    // Chuyển đổi múi giờ HCM về timestamp
+    const parts = formatter.formatToParts(date);
+    const hcmDate = new Date(
+        `${parts.find(p => p.type === 'year')?.value}-${parts.find(p => p.type === 'month')?.value}-${parts.find(p => p.type === 'day')?.value}T${parts.find(p => p.type === 'hour')?.value}:${parts.find(p => p.type === 'minute')?.value}:${parts.find(p => p.type === 'second')?.value}+07:00`
     );
 
-    return dateObject.getTime();
-}
+    return hcmDate.getTime();
+};
 
 export const formatTimeForChessClock = (time) => {
     const hours = Math.floor(time / 3600);

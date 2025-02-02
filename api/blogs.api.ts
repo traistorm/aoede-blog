@@ -74,3 +74,12 @@ export const createPost = async (post) => {
         throw error;
     }
 };
+
+export const updatePost = async (post) => {
+    try {
+        const response = await axiosInstance.put(`/api/post/${post.id}`, post);
+        return response.data;
+    } catch (error) {
+        throw error;
+    }
+};

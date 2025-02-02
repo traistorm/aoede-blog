@@ -6,7 +6,8 @@ export default function CategoryLabel({categories, nomargin = false}) {
   const [categoriesShow, setCategoriesShow] = useState([]);
   useEffect(() => {
     if (categories) {
-      setCategoriesShow(JSON.parse(categories));
+      const parsedCategories = typeof categories === "string" ? JSON.parse(categories) : categories;
+      setCategoriesShow(parsedCategories);
     }
   }, [categories]);
   return (

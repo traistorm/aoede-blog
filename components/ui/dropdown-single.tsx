@@ -2,35 +2,29 @@ import { useEffect, useRef, useState } from 'react';
 import {Option} from "../../model/component";
 
 interface DropdownProps {
-    options: Option[];
+    valueField?: string;
+    displayField?: string;
+    options: any[];
     placeholder: string;
     errors: any;
     selectedOption: string | null;
-    setSelectedOption: (selectedOption: string | null) => void;
+    setSelectedOption: (selectedOption: any) => void;
     onChange?: (selectedOption: string) => void; // Hàm gọi khi thay đổi
     onFocus?: () => void; // Hàm gọi khi focus
     onBlur?: () => void; // Hàm gọi khi blur
 }
 
-const DropdownSingle: React.FC<DropdownProps> = ({
-                                                     options,
-                                                     placeholder,
-                                                     onChange,
-                                                     onFocus,
-                                                     onBlur,
-                                                     errors,
-                                                     selectedOption,
-                                                     setSelectedOption
+const DropdownSingle: React.FC<DropdownProps> = ({valueField, displayField, options, placeholder, onChange, onFocus, onBlur, errors, selectedOption, setSelectedOption
                                                  }) => {
     const [isOpen, setIsOpen] = useState<boolean>(false);
-    const [displayOptions, setDisplayOptions] = useState<Option[]>([...options]); // Tạo bản sao của options
+    const [displayOptions, setDisplayOptions] = useState<any>([...options]); // Tạo bản sao của options
     const dropdownRef = useRef<HTMLDivElement | null>(null); // Reference để kiểm tra click ra ngoài
 
     const toggleDropdown = () => {
         setIsOpen((prev) => !prev);
     };
 
-    const handleOptionChange = (value: string) => {
+    const handleOptionChange = (value) => {
         setSelectedOption(value); // Cập nhật giá trị đã chọn
         setIsOpen(false); // Đóng dropdown
 
@@ -73,7 +67,7 @@ const DropdownSingle: React.FC<DropdownProps> = ({
 
     useEffect(() => {
         // Cập nhật lại displayOptions mỗi khi selectedOption thay đổi
-        setDisplayOptions(options.filter((option) => option.value !== selectedOption));
+        setDisplayOptions(options.filter((option) => option[valueField] !== selectedOption?.[valueField]));
     }, [selectedOption, options]);
 
     return (
@@ -93,7 +87,7 @@ const DropdownSingle: React.FC<DropdownProps> = ({
                 {selectedOption ? (
                     <div className="flex items-center rounded-md w-full">
                         <div className="whitespace-nowrap dark:text-white">
-                            {options.find((option) => option.value === selectedOption)?.label}
+                            {options.find((option) => option?.[valueField] === selectedOption?.[valueField])?.[displayField]}
                         </div>
                         <div className="cursor-pointer w-full">
                             <div className="flex justify-end">
@@ -134,11 +128,11 @@ const DropdownSingle: React.FC<DropdownProps> = ({
             >
                 {displayOptions.map((option) => (
                     <label
-                        key={option.value}
+                        key={option[valueField]}
                         className="dark:text-black flex items-center justify-between p-2 hover:bg-gray-100 cursor-pointer"
-                        onClick={() => handleOptionChange(option.value)}
+                        onClick={() => handleOptionChange(option)}
                     >
-                        <span>{option.label}</span>
+                        <span>{option[displayField]}</span>
                     </label>
                 ))}
             </div>

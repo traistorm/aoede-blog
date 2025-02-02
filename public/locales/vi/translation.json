@@ -140,6 +140,10 @@
     "deleteImage": "Xóa ảnh",
     "previewImage": "Xem trước ảnh"
   },
+  "article": {
+    "savePostSuccess": "Cập nhật bài viết thành công",
+    "savePostFailed": "Cập nhật bài viết thất bại"
+  },
   "table": {
     "no": "STT",
     "pagination": {

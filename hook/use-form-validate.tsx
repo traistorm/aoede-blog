@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react';
 import {useTranslation} from "react-i18next";
 
-type InputType = 'input' | 'input-react-quill' | 'react-select' | 'dropdown' | 'image';
+type InputType = 'input' | 'input-react-quill' | 'react-select' | 'dropdown' | 'image' | 'datePicker' | 'editor-tinymce';
 type Rule = {
     required?: boolean;
 
@@ -29,12 +29,26 @@ const useFormValidate = (initialData) => {
     const [rulesData, setRulesData] = useState(initialData.rules);
     const [isFirstFocus, setIsFirstFocus] = useState({});
     const [isReloading, setIsReloading] = useState(false);
+
     //console.log(t('form.requiredField'))
     const validate = (name, value, rules) => {
-        const newErrors = { ...errors };
-        // Kiểm tra điều kiện required
-        if (types[name] === "input-react-quill") {
+        const newErrors = {  };
+        // Check value
+        if (types[name] === 'input') {
+            //console.log(name, value, rules);
+            if (rules.required && (value == null || value.trim() == "")) {
+                newErrors[name] = t('form.requiredField');
+            } else {
+                newErrors[name] = null;
+            }
+        } else if (types[name] === "input-react-quill") {
             if (rules.required && value === "<p><br></p>") {
+                newErrors[name] = t('form.requiredField');
+            } else {
+                newErrors[name] = null;
+            }
+        } else if (types[name] === "editor-tinymce") {
+            if (rules.required && value?.trim() === "") {
                 newErrors[name] = t('form.requiredField');
             } else {
                 newErrors[name] = null;
@@ -45,8 +59,20 @@ const useFormValidate = (initialData) => {
             } else {
                 newErrors[name] = null;
             }
+        } else if (types[name] === "dropdown-single") {
+            if (rules.required && value == null) {
+                newErrors[name] = t('form.requiredField');
+            } else {
+                newErrors[name] = null;
+            }
+        } else if (types[name] === "upload-image") {
+            if (rules.required && value == null) {
+                newErrors[name] = t('form.requiredField');
+            } else {
+                newErrors[name] = null;
+            }
         } else {
-            if (rules.required && !value) {
+            if (rules.required && value == null) {
                 newErrors[name] = t('form.requiredField');
             } else {
                 newErrors[name] = null;
@@ -68,7 +94,7 @@ const useFormValidate = (initialData) => {
                     && values[rules.matchFieldValue?.fieldName] != value) {
                     newErrors[name] = t(rules.matchFieldValue.message);
                 } else {
-                    delete newErrors[name];
+                    newErrors[name] = null;
                 }
             } else if (rules.matchFieldRecheck?.fieldName && value != values[rules.matchFieldRecheck?.fieldName]) {
                 newErrors[rules.matchFieldRecheck?.fieldName] = t(rules.matchFieldRecheck.message);
@@ -87,20 +113,30 @@ const useFormValidate = (initialData) => {
                     delete newErrors[rules.notMatchFieldRecheckSelf?.fieldName];
                 }*/
             } else {
-                delete newErrors[name];
+                newErrors[name] = null;
                 if (rules.matchFieldRecheck?.fieldName) {
                     delete newErrors[rules.matchFieldRecheck?.fieldName];
                 }
                 if (rules.notMatchFieldRecheck?.fieldName) {
-                    delete newErrors[rules.notMatchFieldRecheck?.fieldName];
+                    newErrors[rules.notMatchFieldRecheck?.fieldName] = null;
                 }
                 if (rules.notMatchFieldRecheckSelf?.fieldName) {
-                    delete newErrors[rules.notMatchFieldRecheckSelf?.fieldName];
+                    newErrors[rules.notMatchFieldRecheckSelf?.fieldName] = null;
                 }
             }
+        } else {
+            // console.log(name, value, rules);
         }
         // Kiểm tra điều kiện maxLength
-        setErrors(newErrors);
+        setErrors((prevErrors) => ({
+            ...prevErrors, // Giữ lại các lỗi cũ
+            ...newErrors,  // Ghi đè lỗi mới nếu trùng khóa
+        }));
+        if (Object.keys(newErrors).length === 0 || !Object.values(newErrors).some(value => value != null)) {
+            return true;
+        } else {
+            return false;
+        }
     };
 
     useEffect(() => {
@@ -115,22 +151,25 @@ const useFormValidate = (initialData) => {
         name,
         value: values[name] || '',
         onChange: (e) => {
-            const value = e.target.value;
-
-            setTypes({
-                ...types,
+            let value = e.target.value;
+            if (value === '' && type === 'datePicker') {
+                value = null;
+            }
+            validate(name, value, rules);
+            setTypes((prevTypes) => ({
+                ...prevTypes,
                 [name]: type
-            })
+            }));
 
-            setValues({
-                ...values,
-                [name]: value,
-            });
+            setValues((prevValues) => ({
+                ...prevValues,
+                [name]: value
+            }));
 
-            setRulesData({
-                ...rulesData,
+            setRulesData((prevRulesData) => ({
+                ...prevRulesData,
                 [name]: rules
-            })
+            }));
 
             if (isFirstFocus[name] || type === 'image') {
                 validate(name, value, rules);
@@ -139,7 +178,7 @@ const useFormValidate = (initialData) => {
             if (!isFirstFocus[name]) {
                 setIsFirstFocus((prev) => ({ ...prev, [name]: true }));
                 if (types[name] === "dropdown") {
-                    validate(name, values[name], rules);
+                    validate(name, value, rules);
                 }
             }
         },
@@ -152,29 +191,40 @@ const useFormValidate = (initialData) => {
             }*/
         },
         onBlur: (event) => {
-            if (isFirstFocus[name]) {
+            /*if (isFirstFocus[name]) {
                 validate(name, values[name], rules);
-            }
+            }*/
         },
     });
 
     const handleSubmit = (callback) => (e) => {
         e.preventDefault();
-        const newErrors = {};
-
         Object.keys(values).forEach((key) => {
-            validate(key, values[key], errors[key] || {});
+            if (!validate(key, values[key], rulesData || {})) {
+                return false;
+            }
         });
+        return true;
 
-        if (Object.keys(newErrors).length === 0) {
+        /*if (Object.keys(newErrors).length === 0) {
             callback(values);
         } else {
             setErrors(newErrors);
-        }
+        }*/
     };
+
+    const validateForm = (e) => {
+        e.preventDefault();
+        const isValid = !Object.keys(values).some((key) => {
+            return !validate(key, values[key], rulesData[key] || {});
+        });
+
+        return isValid;
+    };
+
     const isValid = () => {
         // Giả định rằng `rulesData` và `types` đã được khai báo và chứa dữ liệu hợp lệ
-        for (let key of fields) {
+        /*for (let key of fields) {
             // Kiểm tra điều kiện required
             if (types[key] === "input-react-quill") {
                 if (rulesData[key]?.required && values[key] === "<p><br></p>") {
@@ -195,11 +245,14 @@ const useFormValidate = (initialData) => {
             if (rulesData[key]?.maxLength && values[key]?.length > rulesData[key]?.maxLength) {
                 return false; // Trả về false nếu vi phạm điều kiện maxLength
             }
-        }
+        }*/
 
         // Nếu tất cả đều hợp lệ, trả về true
         // console.log("True")
-        return true;
+        if (errors == null) {
+            return true;
+        }
+        return Object.keys(errors).length === 0 || Object.values(errors).every(value => value === null);
     };
 
     const reloadForm = () => {
@@ -218,7 +271,8 @@ const useFormValidate = (initialData) => {
         handleSubmit,
         isValid,
         setValues,
-        reloadForm
+        reloadForm,
+        validateForm
     };
 };
 

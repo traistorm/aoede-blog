@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import {useEffect, useState} from 'react';
 import {uploadFile} from "../../api/file.api";
 import GradientCircularProgress from "../loading/gradient-circular-progress"
 import {useTheme} from "next-themes";
@@ -27,9 +27,9 @@ interface UploadImageProps {
     type?: string;
 }
 
-const UploadImage: React.FC<UploadImageProps> = ({error, onChange, onUploadSuccess, onFocus, placeholder, setValues, field, setAlertDataFunction, previewImage = true, type}) => {
+const UploadImage: React.FC<UploadImageProps> = ({value, error, onChange, onUploadSuccess, onFocus, placeholder, setValues, field, setAlertDataFunction, previewImage = true, type}) => {
     const [uploadingImage, setUploadingImage] = useState(false);
-    const [preview, setPreview] = useState<string | null>(null);
+    const [preview, setPreview] = useState<string | null>(value || null);
     const [isHovered, setIsHovered] = useState(false);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const { theme, setTheme } = useTheme();
@@ -114,6 +114,10 @@ const UploadImage: React.FC<UploadImageProps> = ({error, onChange, onUploadSucce
     const handleModalClick = (e: React.MouseEvent) => {
         e.stopPropagation();
     };
+
+    useEffect(() => {
+        // console.log(preview)
+    }, [preview]);
 
     return (
         <div className="w-full flex items-center">
