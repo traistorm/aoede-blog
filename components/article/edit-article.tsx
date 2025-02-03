@@ -18,6 +18,8 @@ import {createPost, getCategoryCombobox, updatePost} from "../../api/blogs.api";
 import {getAuthorCombobox} from "../../api/user.api";
 import Button from "../ui/button";
 import {Editor} from "@tinymce/tinymce-react";
+import {useRouter} from "next/router";
+import {getCurrentDateAsLong} from "../../utils/dateUtils";
 
 export interface EditArticleProps {
     setAlertDataFunction?: (type: any, message: any) => void;
@@ -30,14 +32,14 @@ export interface EditArticleProps {
 const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCreatePost, cancelEditPost}: EditArticleProps) => {
     const [isEditArticle, setIsEditArticle] = useState(true); // Create or new
     const [initDataFrom, setInitDataFrom] = useState({
-        fields: ["title", 'content', 'author', "categories", "thumbnailImage"],
+        fields: ["categories", "title", 'content', 'author', "thumbnailImage"],
         value: {
+            categories: [],
             author: null,
             title: null,
-            content: "<p><br></p>",
-            categories: [],
+            datePosted: null,
             thumbnailImage: null,
-            datePosted: null
+            content: "<p><br></p>",
         },
         rules: {
             title: { required: true, minLength: 20, maxLength: 100, pattern: {value: /^[a-zA-Z0-9 ]+$/, message: "The title field contains only letters and numbers"} },
@@ -75,6 +77,7 @@ const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCrea
     const [selectedAuthor, setSelectedAuthor] = useState<string>();
     const [selectedCategories, setSelectedCategories] = useState([]);
     const [selectedDate, setSelectedDate] = useState(dayjs());
+    const router = useRouter();
 
     const handleChangeDatePosted: DatePickerProps['onChange'] = (date, dateString) => {
         if (date) {
@@ -105,6 +108,10 @@ const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCrea
         // Cập nhật state
         if (post.id == null) {
             setIsEditArticle(false);
+            setSelectedDate(dayjs(getCurrentDateAsLong()));
+            setValues((pre) => (
+                {...pre, datePosted: getCurrentDateAsLong()}
+            ));
         } else {
             setSelectedCategories(post.categories);
             setValues((pre) => ({...pre, categories: post.categories}));
@@ -144,14 +151,13 @@ const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCrea
     }
 
     const createArticle = (e) => {
-        validateForm(e);
-        if (isValid()) {
+        if (validateForm(e)) {
             // Call api create
             let data = {
                 ...post,
                 ...values,
                 authorId: values.author.id,
-                categoryIds: values.categories.map(category => category.value).join(',')
+                categoryIds: values.categories.map(category => category.id).join(',')
             }
             /*console.log(values.datePosted)
             console.log(convertDateStringToLong(values.datePosted))*/
@@ -161,8 +167,10 @@ const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCrea
                 if (callBackCreatePost) {
                     callBackCreatePost(titleUrl)
                 }
-                setIsEditArticle(false);
+                //setIsEditArticle(false);
                 // reloadPostData(data)
+                // Redirect to new article
+                router.push("/article/" + titleUrl)
             }, (err) => {
                 setAlertDataFunction("error", tTranslation("article.createPostFailed"));
             })
@@ -194,20 +202,22 @@ const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCrea
                     hasBackground={true}  // Có nền
                     className=""
                 />
-                <Button
-                    type="secondary"
-                    label={'Cancel'}
-                    onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
-                        if (isEditArticle) {
-                            cancelEditPost();
-                        } else {
+                {isEditArticle && (
+                    <Button
+                        type="secondary"
+                        label={'Cancel'}
+                        onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
+                            if (isEditArticle) {
+                                cancelEditPost();
+                            } else {
 
-                        }
-                    }}
-                    icon={isEditArticle ? 'bi bi-check2-square' : 'bi bi-pencil-fill'}
-                    hasBackground={true}  // Có nền
-                    className=""
-                />
+                            }
+                        }}
+                        icon={'bi bi-x-lg'}
+                        hasBackground={true}  // Có nền
+                        className=""
+                    />
+                )}
             </div>
             <Container>
                 <div className="space-y-4">

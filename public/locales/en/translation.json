@@ -40,7 +40,7 @@
       "article": "Article",
       "contact": "Contact",
       "login": "Login",
-      "createPost": "Create post",
+      "createPost": "Create article",
       "adminDashboard": "Admin dashboard",
       "imageManager": "Image manager",
       "logout": "Logout",

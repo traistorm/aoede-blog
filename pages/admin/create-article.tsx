@@ -43,6 +43,10 @@ export default function CreateArticle({setAlertDataFunction, handleErrorFunction
 
     }
 
+    const cancelEditPost = () => {
+
+    }
+
     return (
         <>
             <Head>

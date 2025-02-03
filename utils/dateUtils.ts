@@ -55,6 +55,10 @@ export const convertLongToDateWithPattern = (time, pattern) => {
     }
 }
 
+export const getCurrentDateAsLong = (): number => {
+    return moment().tz('Asia/Ho_Chi_Minh').startOf('day').valueOf();
+};
+
 export const convertDateStringToLong = (dateString: string): number => {
     const [year, month, day] = dateString.split('-').map(part => parseInt(part, 10));
 

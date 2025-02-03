@@ -36,8 +36,6 @@ import {format} from "date-fns";
 import type {DatePickerProps} from "antd";
 import dayjs, {Dayjs} from "dayjs";
 import ArticleComment from "./article-comment";
-import ControllerValidate from "../../hook/controller-validate";
-import { Editor } from '@tinymce/tinymce-react';
 import EditArticle from "../../components/article/edit-article";
 
 export default function PostDetail ({setAlertDataFunction}) {
