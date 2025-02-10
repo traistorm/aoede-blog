@@ -46,8 +46,8 @@
       "changePassword": "Đổi mật khẩu",
       "snow": "Snow",
       "twitch": "Twitch",
-      "tournament": "Giải đấu"
-
+      "tournament": "Giải đấu",
+      "adminManager": "Trang quản trị"
     },
     "footer": {
       "previous": "Trang trước",

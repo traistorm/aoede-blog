@@ -47,7 +47,8 @@
       "changePassword": "Change password",
       "snow": "snow",
       "twitch": "Twitch",
-      "tournament": "Tournament"
+      "tournament": "Tournament",
+      "adminManager": "Admin manager"
     },
     "footer": {
       "previous": "Previous",
