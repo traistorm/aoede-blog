@@ -97,3 +97,48 @@ export const getAuthorCombobox = async () => {
         throw error;
     }
 };
+
+export const getUsers = async (page: number, size: number) => {
+    try {
+        const response = await axiosInstance.get(`/api/user/get-users?page=${page}&size=${size}`);
+        return response.data;
+    } catch (error) {
+        throw error;
+    }
+};
+
+export const deleteUser = async (userId: number) => {
+    try {
+        const response = await axiosInstance.delete(`/api/user/delete-user?userId=${userId}`);
+        return response.data;
+    } catch (error) {
+        throw error;
+    }
+};
+
+export const resetPassword = async (userId: number) => {
+    try {
+        const response = await axiosInstance.post(`/api/user/reset-password?userId=${userId}`);
+        return response.data;
+    } catch (error) {
+        throw error;
+    }
+};
+
+export const inactiveUser = async (userId: number) => {
+    try {
+        const response = await axiosInstance.post(`/api/user/inactive-user?userId=${userId}`);
+        return response.data;
+    } catch (error) {
+        throw error;
+    }
+};
+
+export const activeUser = async (userId: number) => {
+    try {
+        const response = await axiosInstance.post(`/api/user/active-user?userId=${userId}`);
+        return response.data;
+    } catch (error) {
+        throw error;
+    }
+};

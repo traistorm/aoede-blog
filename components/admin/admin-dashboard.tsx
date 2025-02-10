@@ -1,6 +1,6 @@
 import Head from "next/head";
-import Container from "../../components/container";
-import ContainerPage from "../../components/container-page";
+import Container from "../container";
+import ContainerPage from "../container-page";
 import React, {ReactNode, useEffect, useState} from "react";
 import DefaultLayout from "../../layout/defaultlayout/default-layout";
 import {NextPageWithLayout} from "../../layout/next-page-with-layout";
@@ -38,7 +38,7 @@ const DatePicker = dynamic(() => import("antd/lib/date-picker"), { ssr: false })
 import dayjs from 'dayjs';
 import classNames from "classnames/bind";
 import {getTopArticleViewCount, getVisitByCountry, getVisitCountDate} from "../../api/dashboard.api";
-import LoadingAnimation from "../../components/loading/loading-animation";
+import LoadingAnimation from "../loading/loading-animation";
 ChartJS.register(
     Title,
     ArcElement,
@@ -326,7 +326,7 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
 
     return (
         <>
-            <Head>
+            {/*<Head>
                 <title>Admin dashboard - Age of Empires Blog</title>
                 <meta name="description" content="Admin dashboard - Age of Empires Blog"/>
                 <meta property="og:title" content="Admin dashboard - Age of Empires Blog"/>
@@ -348,7 +348,7 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
                 <link rel="icon" href="/favicon-256x256.ico" sizes="256x256"/>
                 <link rel="icon" href="/favicon.ico"/>
                 <link rel="manifest" href="/manifest.json"/>
-            </Head>
+            </Head>*/}
             {/* TODO: Khoảng ngày (date range) */}
             {/* TODO: Khoảng ngày (date range) */}
             {/* TODO: Khoảng ngày (date range) */}
@@ -416,8 +416,9 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
 
 export default AdminDashboard
 
+/*
 AdminDashboard.getLayout = (page: ReactNode) => {
     return (
         <DefaultLayout>{page}</DefaultLayout>
     )
-}
+}*/

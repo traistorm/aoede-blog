@@ -127,9 +127,30 @@
   "tournament": {
     "noTournament": "No tournaments, but you're still a champion in your dreams"
   },
+  "userManager": {
+    "fullName": "Full name",
+    "username": "Username",
+    "status": "Status",
+    "userActive": "Active",
+    "userInactive": "Inactive",
+    "action": "Action",
+    "deleteUser": "Delete user",
+    "resetPassword": "Reset password",
+    "viewUser": "View user profile",
+    "deleteUserSuccess": "Delete user successfully",
+    "resetPasswordUserSuccess": "Reset password user successfully",
+    "usersList": "List of users",
+    "inactiveUser": "Inactive user",
+    "inactiveUserSuccess": "Inactive user successfully",
+    "activeUser": "Active user",
+    "activeUserSuccess": "Active user successfully",
+    "role": "Role",
+    "roleAdmin": "Admin",
+    "roleUser": "User"
+  },
   "imageManager": {
     "copyButton": "Copy",
-    "imageListUploaded": "Image uploaded",
+    "imageListUploaded": "List of uploaded images",
     "copiedLink": "Copied link",
     "deleteImageSuccess": "Delete image success",
     "fileName": "File name",

@@ -126,6 +126,27 @@
   "tournament": {
     "noTournament": "Không có giải đấu, nhưng bạn vẫn là nhà vô địch trong mơ"
   },
+  "userManager": {
+    "fullName": "Tên đầy đủ",
+    "username": "Tên đăng nhập",
+    "status": "Trạng thái",
+    "userActive": "Hoạt động",
+    "userInactive": "Ngừng hoạt động",
+    "action": "Hành động",
+    "deleteUser": "Xóa user",
+    "resetPassword": "Đặt lại mật khẩu",
+    "viewUser": "Xem trang cá nhân user",
+    "deleteUserSuccess": "Xóa user thành công",
+    "resetPasswordUserSuccess": "Đặt lại mật khẩu user thành công",
+    "usersList": "Danh sách user",
+    "inactiveUser": "Tắt hoạt động user",
+    "inactiveUserSuccess": "Tắt hoạt động user thành công",
+    "activeUser": "Kích hoạt user",
+    "activeUserSuccess": "Kích hoạt user thành công",
+    "role": "Vai trò",
+    "roleAdmin": "Admin",
+    "roleUser": "User"
+  },
   "imageManager": {
     "copyButton": "Sao chép",
     "imageListUploaded": "Danh sách hình ảnh đã tải lên",

@@ -1,8 +1,8 @@
 import React, {useEffect, useState} from "react";
-import UploadImage from "../../components/ui/upload-image";
-import Table from "../../components/table/table";
+import UploadImage from "../ui/upload-image";
+import Table from "../table/table";
 import DefaultLayout from "../../layout/defaultlayout/default-layout";
-import Container from "../../components/container";
+import Container from "../container";
 import Head from "next/head";
 import classNames from "classnames/bind";
 import styles from "./image.manager.module.scss";
@@ -16,7 +16,7 @@ import {useRouter} from "next/router";
 
 const cx = classNames.bind(styles);
 
-export default function ImageManager({ setAlertDataFunction, handleErrorFunction }): JSX.Element {
+export default function ImageManager({ setAlertDataFunction, handleErrorFunction }) {
     const domain = process.env.NEXT_PUBLIC_DOMAIN;
     const { t: tTranslation } = useTranslation();
     const [imageUrl, setImageUrl] = useState<string | null>(null);
@@ -142,10 +142,10 @@ export default function ImageManager({ setAlertDataFunction, handleErrorFunction
 
     return (
         <>
-            <Head>
+            {/*<Head>
                 <title>Image Manager - Admin Dashboard</title>
-                {/* Các meta tags */}
-            </Head>
+                 Các meta tags
+            </Head>*/}
             <div>
                 <Container>
                     <div className="space-y-6 mb-5">
@@ -255,7 +255,8 @@ export default function ImageManager({ setAlertDataFunction, handleErrorFunction
         </>
     );
 }
+/*
 
 ImageManager.getLayout = function getLayout(page) {
     return <DefaultLayout>{page}</DefaultLayout>;
-};
+};*/

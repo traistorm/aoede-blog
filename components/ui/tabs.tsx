@@ -1,15 +1,16 @@
-import { useState } from "react";
+import {useState} from "react";
 import classNames from "classnames/bind";
 import styles from "./tabs.module.scss";
+import {TabsProps} from "../../model/component";
 
 const cx = classNames.bind(styles);
 
-const Tabs = ({ tabs }) => {
+const Tabs: React.FC<TabsProps> = ({ tabs }) => {
     const [activeTab, setActiveTab] = useState(0);
 
     return (
         <div className={cx("tabs-container")}>
-            <div className={cx("tabs-header")}>
+            <div className={cx("tabs-header", '')}>
                 {tabs.map((tab, index) => (
                     <button
                         key={index}
@@ -21,7 +22,12 @@ const Tabs = ({ tabs }) => {
                 ))}
             </div>
             <div className={cx("tabs-content")}>
-                {tabs[activeTab] && <div>{tabs[activeTab].component}</div>}
+                {tabs[activeTab] && tabs[activeTab].component && (
+                    (() => {
+                        // Trả về component
+                        return tabs[activeTab].component;
+                    })()
+                )}
             </div>
         </div>
     );

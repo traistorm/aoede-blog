@@ -141,8 +141,8 @@ export default function DefaultLayout({children}) {
                         setAlertDataFunction={setAlertDataFunction}
                         handleErrorFunction={handleErrorFunction}
                     />
-                    <CherryBlossom />
-                    <ApricotBlossom />
+                    {/*<CherryBlossom />
+                    <ApricotBlossom />*/}
                     <div className="flex-1">
                         {React.cloneElement(children, {
                             setAlertDataFunction: setAlertDataFunction,

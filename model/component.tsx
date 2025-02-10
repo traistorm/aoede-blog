@@ -21,3 +21,12 @@ export interface TableProps {
 
     totalPages?: number;
 }
+
+export interface Tab {
+    label?: string;
+    component?: React.ReactElement;
+}
+
+export interface TabsProps {
+    tabs: Tab[];
+}
