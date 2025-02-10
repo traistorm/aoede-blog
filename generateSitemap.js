@@ -1,6 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 
+const axios = require('axios');
+
 // Hàm đọc và phân tích nội dung tệp .env
 const readEnvFile = (filePath) => {
     try {
@@ -33,30 +35,46 @@ const findEnvFile = () => {
     console.error('No .env file found.');
     return null;
 };
-
 // Tìm và đọc tệp môi trường
 const envVariables = findEnvFile();
+const domain = envVariables['NEXT_PUBLIC_DOMAIN'] || 'https://yourdomain.com';
+const apiHost = envVariables['NEXT_PUBLIC_API_HOST'] || 'https://yourdomain.com:10000';
+
+const fetchArticles = async () => {
+    try {
+        const response = await axios.get(`${apiHost}/api/post/get-all-posts`); // Đổi API đúng với backend của bạn
+        return response.data; // Giả sử API trả về danh sách bài viết dạng [{ slug: '...', title: '...' }]
+    } catch (err) {
+        console.log("Error fetching articles...");
+        // console.error('Error fetching articles:', err);
+        return [];
+    }
+};
 
 // Kiểm tra và sử dụng biến môi trường
 if (envVariables) {
-    const domain = envVariables['NEXT_PUBLIC_DOMAIN'] || 'https://yourdomain.com';
-
     // Tạo sitemap
-    const generateSitemap = () => {
-        const urls = [
-            { loc: '/', priority: 1.0 },
-            { loc: '/about', priority: 0.8 },
-            { loc: '/contact', priority: 0.8 },
-            { loc: '/login', priority: 0.7 },
-            // Các dynamic URL giả định (sử dụng slug bài viết và tác giả)
-            { loc: '/article/centurions-in-age-of-empires-de:-strengths,-weaknesses,-and-strategies', priority: 0.6 },
-            { loc: '/article/choson-war-in-aoe-de:-strategies-and-tips-for-success', priority: 0.6 },
-            { loc: '/author/traistorm', priority: 0.6 },
-            // URL lỗi
-            { loc: '/404', priority: 0.1 },
+    const generateSitemap = async () => {
+        const staticUrls = [
+            { loc: '/', priority: 0.5 },
+            { loc: '/about', priority: 0.5 },
+            { loc: '/contact', priority: 0.5 },
+            { loc: '/login', priority: 0.5 },
+            { loc: '/404', priority: 0.5 },
         ];
 
-        // Chuyển đổi danh sách URL thành định dạng XML
+        // Gọi API lấy danh sách bài viết
+        const articles = await fetchArticles();
+
+        // Thêm danh sách bài viết vào sitemap
+        const articleUrls = articles.map(article => ({
+            loc: `/article/${article.titleUrl}`,
+            priority: article.priority? article.priority : 0.5,
+        }));
+
+        const urls = [...staticUrls, ...articleUrls];
+
+        // Chuyển đổi danh sách URL thành XML
         const xmlContent = urls
             .map(url => `
         <url>
@@ -66,7 +84,6 @@ if (envVariables) {
       `)
             .join('');
 
-        // Tạo nội dung đầy đủ cho sitemap.xml
         const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
     <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
       ${xmlContent}
@@ -75,10 +92,12 @@ if (envVariables) {
         return sitemap;
     };
 
-    // Ghi sitemap vào tệp sitemap.xml
-    const sitemapContent = generateSitemap();
-    fs.writeFileSync(path.join(__dirname, 'public', 'sitemap.xml'), sitemapContent);
-    console.log('Sitemap has been generated and saved to public/sitemap.xml');
+// Tạo sitemap sau khi có dữ liệu từ API
+    (async () => {
+        const sitemapContent = await generateSitemap();
+        fs.writeFileSync(path.join(__dirname, 'public', 'sitemap.xml'), sitemapContent);
+        console.log('Sitemap has been generated and saved to public/sitemap.xml');
+    })();
 } else {
     console.error('Failed to load environment variables.');
 }

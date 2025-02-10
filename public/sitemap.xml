@@ -3,37 +3,97 @@
       
         <url>
           <loc>http://localhost/</loc>
-          <priority>1</priority>
+          <priority>0.5</priority>
         </url>
       
         <url>
           <loc>http://localhost/about</loc>
-          <priority>0.8</priority>
+          <priority>0.5</priority>
         </url>
       
         <url>
           <loc>http://localhost/contact</loc>
-          <priority>0.8</priority>
+          <priority>0.5</priority>
         </url>
       
         <url>
           <loc>http://localhost/login</loc>
-          <priority>0.7</priority>
-        </url>
-      
-        <url>
-          <loc>http://localhost/article/5-effective-brain-recharging-activities-no-one-is-talking-about</loc>
-          <priority>0.6</priority>
-        </url>
-      
-        <url>
-          <loc>http://localhost/author/traistorm</loc>
-          <priority>0.6</priority>
+          <priority>0.5</priority>
         </url>
       
         <url>
           <loc>http://localhost/404</loc>
-          <priority>0.1</priority>
+          <priority>0.5</priority>
+        </url>
+      
+        <url>
+          <loc>http://localhost/article/add-combobox-filter-report-wq</loc>
+          <priority>1</priority>
+        </url>
+      
+        <url>
+          <loc>http://localhost/article/hello</loc>
+          <priority>1</priority>
+        </url>
+      
+        <url>
+          <loc>http://localhost/article/10-simple-practices-that-will-help-you-get-1%-better-every-day</loc>
+          <priority>1</priority>
+        </url>
+      
+        <url>
+          <loc>http://localhost/article/escape-fantasies-of-the-tech-billionaires</loc>
+          <priority>1</priority>
+        </url>
+      
+        <url>
+          <loc>http://localhost/article/four-ways-to-find-meaning-in-life</loc>
+          <priority>1</priority>
+        </url>
+      
+        <url>
+          <loc>http://localhost/article/how-to-play-aoe-de</loc>
+          <priority>1</priority>
+        </url>
+      
+        <url>
+          <loc>http://localhost/article/xin-chào,-đây-là-một-test</loc>
+          <priority>1</priority>
+        </url>
+      
+        <url>
+          <loc>http://localhost/article/stc_dac-662.1:-them-bao-cao-ton-kho-+-x</loc>
+          <priority>1</priority>
+        </url>
+      
+        <url>
+          <loc>http://localhost/article/thôi-đéo-trình-bày-meme</loc>
+          <priority>1</priority>
+        </url>
+      
+        <url>
+          <loc>http://localhost/article/thôi-đéo-trình-bày-meme-1234</loc>
+          <priority>1</priority>
+        </url>
+      
+        <url>
+          <loc>http://localhost/article/your-space-to-create-a-blog-post-begins-here</loc>
+          <priority>1</priority>
+        </url>
+      
+        <url>
+          <loc>http://localhost/article/your-space-to-create-a-blog-post-begins-here</loc>
+          <priority>1</priority>
+        </url>
+      
+        <url>
+          <loc>http://localhost/article/your-space-to-create-a-blog-post-begins-here</loc>
+          <priority>1</priority>
+        </url>
+      
+        <url>
+          <loc>http://localhost/article/your-space-to-create-a-blog-post-begins-here</loc>
+          <priority>1</priority>
         </url>
       
     </urlset>
