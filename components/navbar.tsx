@@ -11,6 +11,7 @@ import {useTranslation} from "react-i18next";
 import ChangePasswordPopup from "./change-password/change-password-popup";
 import {changePasswordUser} from "../api/user.api";
 import {NavbarModel, RootState} from "../model/model";
+import NotificationInfo from "./blogs/notification-info"
 
 export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, handleErrorFunction}) {
   const { t: tTranslation, i18n } = useTranslation();
@@ -49,10 +50,15 @@ export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, 
       label: tTranslation('blog.navbar.tournament'),
       href: "/tournament"
     },
-    {
-      label: tTranslation('blog.navbar.contact'),
-      href: "/contact"
-    },
+    user
+        ? {
+          label: tTranslation("blog.navbar.notification"),
+          href: "/notifications",
+        }
+        : {
+          label: tTranslation("blog.navbar.contact"),
+          href: "/contact",
+        },
     {
       label: tTranslation('blog.navbar.login'),
       href: "/login",
@@ -62,6 +68,7 @@ export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, 
         ...(user?.isAdmin ? [{ title: tTranslation('blog.navbar.adminManager'), path: `/admin/admin-manager` }] : []),
         ...(user?.isAdmin ? [{ title: tTranslation('blog.navbar.createPost'), path: `/admin/create-article` }] : []),
         { title: tTranslation('blog.navbar.changePassword'), path: "/" },
+        ...(user ? [{ title: tTranslation("blog.navbar.contact"), path: "/contact" }] : []),
         { title: tTranslation('blog.navbar.logout'), path: "/" }
       ],
     }
@@ -105,23 +112,6 @@ export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, 
           onClose={() => setIsPopupChangePasswordOpen(false)}
           changePasswordUser={changePassword}
       />
-      {/*<Transition
-          as={Fragment}
-          show={isPopupChangePasswordOpen} // Thêm prop show
-          enter="transition ease-out duration-100"
-          enterFrom="transform opacity-0 scale-95"
-          enterTo="transform opacity-100 scale-100"
-          leave="transition ease-in duration-75"
-          leaveFrom="transform opacity-100 scale-100"
-          leaveTo="transform opacity-0 scale-95"
-      >
-        <ChangePasswordPopup
-            isOpen={isPopupChangePasswordOpen}
-            setIsOpen={setIsPopupChangePasswordOpen}
-            onClose={() => setIsPopupChangePasswordOpen(false)}
-            changePasswordUser={changePassword}
-        />
-      </Transition>*/}
       <nav>
         <Disclosure>
           {({ open }) => (
@@ -223,29 +213,18 @@ export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, 
                           handleSnow={handleSnow}
                           mobile={false}
                         />
-                      ) /*: item.label === 'Login' && user ? (
-                          <Dropdown>
-                            <DropdownTrigger>
-                              <div className="px-5 cursor-pointer transition-all hover:scale-110">
-                                <Image
-                                    src={"https://m.media-amazon.com/images/I/71+17bVYHxL._AC_UF1000,1000_QL80_.jpg"}
-                                    alt={"avatar"}
-                                    className="rounded-full"
-                                    height={35}
-                                    width={35}
-                                />
-                              </div>
-                            </DropdownTrigger>
-                            <DropdownMenu
-                                className="bg-gray-100 p-2 rounded-md"
-                                aria-label="Example with disabled actions"
-                                disabledKeys={["edit", "delete"]}
-                            >
-                              <DropdownItem key="new" className="hover:text-blue-500 mb-2">{user.username}</DropdownItem>
-                              <DropdownItem key="copy" className="hover:text-blue-500 mb-2">Logout</DropdownItem>
-                            </DropdownMenu>
-                          </Dropdown>
-                      )*/ : (
+                      ) : item.label === tTranslation('blog.navbar.notification')? (
+                          <>
+                            <Link
+                                href={item.href}
+                                key={`${item.label}${index}`}
+                                className={`px-5 py-2 text-base font-medium hover:text-blue-500 text-black dark:text-white ${
+                                router.pathname === item.href ? "active-link" : ""
+                            }`}>
+                              <NotificationInfo />
+                            </Link>
+                          </>
+                          ) : (
                         <Link
                           href={item.href}
                           key={`${item.label}${index}`}
@@ -296,6 +275,18 @@ export default function Navbar({isSnowEnable, handleSnow, setAlertDataFunction, 
                               rel={item.external ? "noopener" : ""}
                           >
                             {item.label}
+                          </Link>
+                      ) : item.label === tTranslation('blog.navbar.notification')? (
+                          <Link
+                              href={item.href}
+                              key={`${item.label}${index}`}
+                              className={`w-full px-5 py-2 text-base font-medium hover:text-blue-500 text-black dark:text-white ${
+                                  isActiveLink(item) ? "mobile-active-link" : ""
+                              }`}
+                              target={item.external ? "_blank" : ""}
+                              rel={item.external ? "noopener" : ""}
+                          >
+                            <NotificationInfo isMobile={true} />
                           </Link>
                       ) : (
                         <Link

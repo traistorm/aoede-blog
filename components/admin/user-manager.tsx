@@ -82,7 +82,7 @@ export default function UserManager({ setAlertDataFunction, handleErrorFunction 
                     </button>
                     <Tooltip className="z-50" id={`tooltip-reset-${index}`}/>
 
-                    {row.active === 0 && (
+                    {row.active === 0 && !row.isAdmin && (
                         <>
                             {/* Active button */}
                             <button
@@ -97,7 +97,7 @@ export default function UserManager({ setAlertDataFunction, handleErrorFunction 
                         </>
                     )}
 
-                    {row.active === 1 && (
+                    {row.active === 1 && !row.isAdmin && (
                         <>
                             {/* Inactive button */}
                             <button

@@ -48,7 +48,8 @@
       "snow": "snow",
       "twitch": "Twitch",
       "tournament": "Tournament",
-      "adminManager": "Admin manager"
+      "adminManager": "Admin manager",
+      "notification": "Notification"
     },
     "footer": {
       "previous": "Previous",
@@ -175,5 +176,8 @@
       "previous": "Prev",
       "next": "Next"
     }
+  },
+  "notification": {
+    "notificationTitle": "Latest Updates and Notifications"
   }
 }

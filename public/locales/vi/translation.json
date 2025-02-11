@@ -47,7 +47,8 @@
       "snow": "Snow",
       "twitch": "Twitch",
       "tournament": "Giải đấu",
-      "adminManager": "Trang quản trị"
+      "adminManager": "Trang quản trị",
+      "notification": "Thông báo"
     },
     "footer": {
       "previous": "Trang trước",
@@ -171,5 +172,8 @@
       "previous": "Trước",
       "next": "Sau"
     }
+  },
+  "notification": {
+    "notificationTitle": "Cập nhật và Thông báo Mới nhất"
   }
 }

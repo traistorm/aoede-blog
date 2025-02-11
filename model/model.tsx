@@ -20,6 +20,8 @@ export interface User {
     avatarUrl?: string;
 
     bio?: string;
+
+    notificationCount?: number;
 }
 
 export interface Comment {
@@ -92,4 +94,24 @@ export interface TwitchChannel {
     userId: number;
 
     profileImageUrl: string;
+}
+
+export interface Notification {
+    id?: number;
+
+    senderId?: number;
+
+    receiverId?: number;
+
+    title?: string;
+
+    content?: string;
+
+    threadId?: number;
+
+    isRead?: number;
+
+    created?: number;
+
+    href?: string;
 }

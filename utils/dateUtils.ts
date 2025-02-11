@@ -1,7 +1,7 @@
 import moment from "moment-timezone";
 import { fromUnixTime, format } from 'date-fns';
 
-export const calculateElapsedTimeAsString = (clock, time) => {
+export const calculateElapsedTimeAsString = (time: number) => {
     const givenTimeDate = new Date(time);
     // Tính toán khoảng thời gian
     const timeDifference = new Date().getTime() - givenTimeDate.getTime();

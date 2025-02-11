@@ -11,6 +11,9 @@ import {useSelector} from "react-redux";
 import {RootState} from "../../model/model";
 import {useRouter} from "next/router";
 import UserManager from "../../components/admin/user-manager";
+import styles from "./admin-manager.module.scss";
+import classNames from "classnames/bind";
+const cx = classNames.bind(styles);
 
 const AdminManager = ({setAlertDataFunction, handleErrorFunction}) => {
     const domain = process.env.NEXT_PUBLIC_DOMAIN;
@@ -47,18 +50,18 @@ const AdminManager = ({setAlertDataFunction, handleErrorFunction}) => {
     return (
         <>
             <Head>
-                <title>Admin dashboard - Age of Empires Blog</title>
-                <meta name="description" content="Admin dashboard - Age of Empires Blog"/>
-                <meta property="og:title" content="Admin dashboard - Age of Empires Blog"/>
-                <meta property="og:description" content="Admin dashboard - Age of Empires Blog"/>
+                <title>Admin Manager - Age of Empires Blog</title>
+                <meta name="description" content="Admin Manager - Age of Empires Blog"/>
+                <meta property="og:title" content="Admin Manager - Age of Empires Blog"/>
+                <meta property="og:description" content="Admin Manager - Age of Empires Blog"/>
                 <meta property="og:image" content="/images/bg-home.jpg"/>
-                <meta property="og:url" content={`${domain}/contact`}/>
+                <meta property="og:url" content={`${domain}/admin/admin-manager`}/>
                 <meta property="og:type" content="website"/>
                 <meta name="twitter:card" content="summary_large_image"/>
-                <meta name="twitter:title" content="Admin dashboard - Age of Empires Blog"/>
-                <meta name="twitter:description" content="Admin dashboard - Age of Empires Blog"/>
+                <meta name="twitter:title" content="Admin Manager - Age of Empires Blog"/>
+                <meta name="twitter:description" content="Admin Manager - Age of Empires Blog"/>
                 <meta name="twitter:image" content="/images/bg-home.jpg"/>
-                <link rel="canonical" href={`${domain}/contact`}/>
+                <link rel="canonical" href={`${domain}/admin/admin-manager`}/>
                 <link rel="icon" href="/favicon-16x16.ico" sizes="16x16"/>
                 <link rel="icon" href="/favicon-32x32.ico" sizes="32x32"/>
                 <link rel="icon" href="/favicon-48x48.ico" sizes="48x48"/>
