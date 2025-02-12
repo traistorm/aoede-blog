@@ -320,7 +320,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
               <Menu
                   as="div"
                   className={cx("relative text-left", mobile && "w-full")}>
-                {({ open }) => (
+                {({ open, close }) => (
                     <>
                       {menu.label === translation('blog.navbar.login') && user && !mobile ? (
                           <Menu.Button className="outline-none transition-all focus:outline-none">
@@ -379,7 +379,10 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                 <Menu.Item as="div">
                                                   {({active}) => (
                                                       <div
-                                                          onClick={logout}
+                                                          onClick={(e) => {
+                                                            logout();
+                                                            close();
+                                                          }}
                                                           className={cx(
                                                               "flex items-center space-x-2 px-5 py-2 text-base lg:space-x-4 cursor-pointer",
                                                               active
@@ -397,6 +400,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                         <div
                                                             onClick={(e) => {
                                                               setIsPopupChangePasswordOpen(true);
+                                                              close();
                                                             }}
                                                             className={cx(
                                                                 "flex items-center space-x-2 px-5 py-2 text-base lg:space-x-4 cursor-pointer",
@@ -415,6 +419,7 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                         {({active}) => (
                                                             <div onClick={(e) => {
                                                                   handleSnow(!isSnowEnable);
+                                                                  close();
                                                                 }}
                                                                 className={cx(
                                                                     "flex items-center space-x-2 px-5 py-2 text-base lg:space-x-4 cursor-pointer",
@@ -437,6 +442,9 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                 <Menu.Item as="div">
                                                   {({active}) => (
                                                       <Link
+                                                          onClick={(e) => {
+                                                            close();
+                                                          }}
                                                           href={item?.path ? item.path : "#"}
                                                           className={cx(
                                                               "flex items-center space-x-2 px-5 py-2 text-base lg:space-x-4",
@@ -512,7 +520,10 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                               <Menu.Item as="div" key={`${item.title}${index}`}>
                                                 {({active}) => (
                                                     <div
-                                                        onClick={logout}
+                                                        onClick={(e) => {
+                                                          close();
+                                                          logout();
+                                                        }}
                                                         className={cx(
                                                             "flex items-center space-x-2 px-5 py-2 text-base lg:space-x-4 cursor-pointer",
                                                             active
@@ -523,10 +534,38 @@ const DropdownMenuCustom = ({ menu, items, mobile, user, i18n, translation, logo
                                                     </div>
                                                 )}
                                               </Menu.Item>
+                                          ) : item.title === translation('blog.navbar.snow')? (
+                                              <>
+                                                <Menu.Item as="div">
+                                                  {({active}) => (
+                                                      <div onClick={(e) => {
+                                                        handleSnow(!isSnowEnable);
+                                                        close();
+                                                      }}
+                                                           className={cx(
+                                                               "flex items-center space-x-2 px-5 py-2 text-base lg:space-x-4 cursor-pointer",
+                                                               active
+                                                                   ? "text-blue-500"
+                                                                   : "hover:text-blue-500 focus:text-blue-500 text-black dark:text-white"
+                                                           )}>
+                                                        <div className="whitespace-nowrap">Snow</div>
+                                                        <i className={cx(
+                                                            "bi bi-snow text-xl transition-opacity duration-300",
+                                                            isSnowEnable ? "text-blue-500" : "text-black dark:text-white opacity-50"
+                                                        )}
+                                                        ></i>
+                                                      </div>
+
+                                                  )}
+                                                </Menu.Item>
+                                              </>
                                           ) : (
                                               <Menu.Item as="div" key={`${item.title}${index}`}>
                                                 {({active}) => (
                                                     <Link
+                                                        onClick={(e) => {
+                                                          close();
+                                                        }}
                                                         href={item?.path ? item.path : "#"}
                                                         className={cx(
                                                             "flex items-center space-x-2 px-5 py-2 text-base lg:space-x-4",
