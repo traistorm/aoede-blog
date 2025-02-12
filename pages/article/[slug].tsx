@@ -37,6 +37,7 @@ import type {DatePickerProps} from "antd";
 import dayjs, {Dayjs} from "dayjs";
 import ArticleComment from "./article-comment";
 import EditArticle from "../../components/article/edit-article";
+import {reportPost} from "../../api/report.api";
 
 export default function PostDetail ({setAlertDataFunction}) {
     const domain = process.env.NEXT_PUBLIC_DOMAIN;
@@ -133,6 +134,10 @@ export default function PostDetail ({setAlertDataFunction}) {
         setTimeout(() => {
             setTooltipReportText("Report this article");
         }, 2000);
+        reportPost(post.id).then((res) => {
+            // Call api report post
+        }, (err) => {
+        })
     }
 
     const saveArticle = (e) => {
