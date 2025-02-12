@@ -34,7 +34,7 @@ const Notifications = () => {
         }, (err) => {
             setIsLoading(false);
         })
-    }, [user]);
+    }, [user, page]);
 
     const [isHydrated, setIsHydrated] = useState(false);
     useEffect(() => {
@@ -46,7 +46,7 @@ const Notifications = () => {
     }
 
     const handlePageChange = (page: number) => {
-
+        setPage(page);
     }
 
     const handleUpdateNotification = (notification: Notification) => {
@@ -147,7 +147,7 @@ const Notifications = () => {
                                             <button
                                                 onClick={() => handlePageChange(page - 1)}
                                                 disabled={page === 0}
-                                                className={`px-3 py-1 border rounded ${page === 0 ? 'bg-gray-200' : 'bg-white hover:bg-gray-100'}`}
+                                                className={`px-3 py-1 border rounded ${page === 0 ? 'text-gray-300' : 'bg-white hover:bg-gray-100'}`}
                                             >
                                                 {tTranslation("table.pagination.previous")}
                                             </button>
@@ -165,7 +165,7 @@ const Notifications = () => {
                                             <button
                                                 onClick={() => handlePageChange(page + 1)}
                                                 disabled={page === totalPages - 1}
-                                                className={`px-3 py-1 border rounded ${page === totalPages - 1 ? 'bg-gray-200' : 'bg-white hover:bg-gray-100'}`}
+                                                className={`px-3 py-1 border rounded ${page === totalPages - 1 ? 'text-gray-300' : 'bg-white hover:bg-gray-100'}`}
                                             >
                                                 {tTranslation("table.pagination.next")}
                                             </button>
