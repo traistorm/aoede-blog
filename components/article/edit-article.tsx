@@ -422,14 +422,17 @@ const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCrea
                                         tinymceScriptSrc="/tinymce/js/tinymce/tinymce.min.js"
                                         init={{
                                             menubar: false,
-                                            plugins: 'autoresize image lists',  // Kích hoạt plugin lists để hỗ trợ bullet lists
-                                            toolbar: 'undo redo | styleselect | bold italic | alignleft aligncenter alignright alignjustify | outdent indent | link image | bullist numlist', // Thêm các nút bullet list và number list
+                                            plugins: 'autoresize image lists',
+                                            toolbar: 'undo redo | styleselect | bold italic | alignleft aligncenter alignright alignjustify | outdent indent | link image | bullist numlist',
                                             resize: true,
                                             image_title: true,
                                             automatic_uploads: true,
                                             file_picker_types: 'image',
-                                            images_upload_url: '/upload', // URL xử lý upload ảnh
+                                            images_upload_url: '/upload',
                                             image_uploadtab: true,
+                                            forced_root_block: 'div', // Thay thế <p> bằng <div> để tránh khoảng cách lớn khi Enter
+                                            force_br_newlines: true,
+                                            force_p_newlines: false,
                                         }}
                                         onEditorChange={handleEditorChange}
                                     />

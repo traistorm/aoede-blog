@@ -186,5 +186,12 @@
   },
   "notification": {
     "notificationTitle": "Latest Updates and Notifications"
+  },
+  "assets": {
+    "playMusicBtn": "Play",
+    "downloadMusicBtn": "Download",
+    "thisSiteDeveloping": "\uD83D\uDE80 This page is still evolving—content is not fully complete yet, but greatness is on the way! ✨",
+    "downloadMusicTitle": "Jam to AoE Tunes - Download & Conquer!\" \uD83C\uDFB6⚔\uFE0F",
+    "downloadAIMode": "Unleash the fury! Download aggressive AI mods and face the ultimate challenge! \uD83E\uDD16\uD83D\uDD25"
   }
 }

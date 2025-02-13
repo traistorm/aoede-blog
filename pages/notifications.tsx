@@ -12,11 +12,13 @@ import {Notification, RootState} from "../model/model";
 import {useDispatch, useSelector} from "react-redux";
 import {setUser} from "../redux/action";
 import {calculateElapsedTimeAsString} from "../utils/dateUtils";
+import {useRouter} from "next/router";
 
 const Notifications = () => {
     const domain = process.env.NEXT_PUBLIC_DOMAIN;
     const { t: tTranslation } = useTranslation();
 
+    const router = useRouter();
     const dispatch = useDispatch();
     const user = useSelector((state: RootState) => state.user);
 
@@ -57,6 +59,12 @@ const Notifications = () => {
             }, (err) => {
             })
         }
+    }
+
+    if (user === null) {
+        // Chuyển hướng người dùng tới trang 403
+        router.push('/');
+        return null;
     }
 
     return (

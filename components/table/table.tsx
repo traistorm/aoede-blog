@@ -12,13 +12,13 @@ const Table: React.FC<TableProps> = ({data, columns, withPagination = false, ite
 
     return (
         <div className="overflow-x-auto">
-            <table className="min-w-full border-collapse border border-gray-300">
+            <table className="min-w-full border-collapse border border-gray-300 dark:border-gray-600">
                 <thead>
                 <tr>
                     {sttColumn && (
                         <th
                             key={"no"}
-                            className="px-4 py-2 border border-gray-300 bg-gray-100 text-left font-medium text-gray-700"
+                            className="px-4 py-2 border border-gray-300 bg-gray-100 text-left font-medium text-gray-700 dark:bg-gray-800 dark:text-white"
                         >
                             {tTranslation("table.no")}
                         </th>
@@ -26,7 +26,7 @@ const Table: React.FC<TableProps> = ({data, columns, withPagination = false, ite
                     {columns.map((column) => (
                         <th
                             key={column.key}
-                            className="px-4 py-2 border border-gray-300 bg-gray-100 text-left font-medium text-gray-700"
+                            className="px-4 py-2 border border-gray-300 bg-gray-100 text-left font-medium text-gray-700 dark:bg-gray-800 dark:text-white"
                         >
                             {column.label}
                         </th>
@@ -35,17 +35,17 @@ const Table: React.FC<TableProps> = ({data, columns, withPagination = false, ite
                 </thead>
                 <tbody>
                 {data.map((row, rowIndex) => (
-                    <tr key={rowIndex} className="even:bg-gray-50">
+                    <tr key={rowIndex} className="even:bg-gray-50 dark:even:bg-gray-700">
                         <td
                             key={page * itemsPerPage + rowIndex + 1}
-                            className="px-4 py-2 border border-gray-300 text-gray-700"
+                            className="px-4 py-2 border border-gray-300 text-gray-700 dark:border-gray-600 dark:text-white"
                         >
                             {page * itemsPerPage + rowIndex + 1}
                         </td>
                         {columns.map((column) => (
                             <td
                                 key={column.key}
-                                className="px-4 py-2 border border-gray-300 text-gray-700"
+                                className="px-4 py-2 border border-gray-300 text-gray-700 dark:border-gray-600 dark:text-white"
                                 style={column.style || {}}
                             >
                                 {column.body ? column.body(row) : row[column.key] || '-'}
@@ -57,7 +57,7 @@ const Table: React.FC<TableProps> = ({data, columns, withPagination = false, ite
             </table>
 
             {/* Pagination */}
-            {withPagination && totalPages > 1 && (
+            {withPagination && totalPages > 0 && (
                 <div className="flex items-center justify-center mt-4 space-x-2">
                     <button
                         onClick={() => handlePageChange(page - 1)}
@@ -66,7 +66,7 @@ const Table: React.FC<TableProps> = ({data, columns, withPagination = false, ite
                     >
                         {tTranslation("table.pagination.previous")}
                     </button>
-                    {Array.from({ length: totalPages }).map((_, index) => (
+                    {Array.from({length: totalPages}).map((_, index) => (
                         <button
                             key={index}
                             onClick={() => handlePageChange(index)}
