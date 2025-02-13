@@ -120,6 +120,13 @@
       "visitCountDateChartTitle": "Daily visit count",
       "visitCountTitle": "Visit count",
       "dateTitle": "Date"
+    },
+    "report": {
+      "totalReport": "Total post report",
+      "reportPostTitle": "Report Statistics for Articles",
+      "reportCount": "Report count",
+      "postTitle": "Post title",
+      "reportPostChartTitle": "Post report"
     }
   },
   "twitch": {

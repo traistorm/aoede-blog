@@ -118,6 +118,13 @@
       "visitCountDateChartTitle": "Số lượt truy cập theo ngày",
       "visitCountTitle": "Lượt truy cập",
       "dateTitle": "Ngày"
+    },
+    "report": {
+      "totalReport": "Tổng số báo cáo bài viết",
+      "reportPostTitle": "Thống kê báo cáo bài viết",
+      "reportCount": "Số lượt báo cáo",
+      "postTitle": "Tiêu đề bài viết",
+      "reportPostChartTitle": "Biểu đồ báo cáo bài viết"
     }
   },
   "twitch": {

@@ -26,3 +26,12 @@ export const getVisitCountDate = async () => {
         throw error;
     }
 };
+
+export const getReportDataCount = async () => {
+    try {
+        const response = await axiosInstance.get(`/api/dashboard/get-report-data-count`);
+        return response.data;
+    } catch (error) {
+        throw error;
+    }
+};

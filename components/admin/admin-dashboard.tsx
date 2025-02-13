@@ -37,7 +37,12 @@ import {useTranslation} from "react-i18next";
 const DatePicker = dynamic(() => import("antd/lib/date-picker"), { ssr: false });
 import dayjs from 'dayjs';
 import classNames from "classnames/bind";
-import {getTopArticleViewCount, getVisitByCountry, getVisitCountDate} from "../../api/dashboard.api";
+import {
+    getReportDataCount,
+    getTopArticleViewCount,
+    getVisitByCountry,
+    getVisitCountDate
+} from "../../api/dashboard.api";
 import LoadingAnimation from "../loading/loading-animation";
 ChartJS.register(
     Title,
@@ -64,7 +69,9 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
     const [totalVisit, setTotalVisit] = useState(0);
     const [dateFilter, setDateFilter] = useState(null);
     const [selectedDate, setSelectedDate] = useState(dayjs());
-    const [articleViewData, setArticleViewData] = useState([])
+    const [articleViewData, setArticleViewData] = useState([]);
+    const [reportPostData, setReportPostData] = useState([]);
+    const [reportCount, setReportCount] = useState(0);
 
     const onChange: DatePickerProps['onChange'] = (date, dateString) => {
         if (date) {
@@ -114,6 +121,20 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
             })
         }
     }, [dateFilter]);
+
+    useEffect(() => {
+        getReportDataCount().then((res) => {
+            // Post type = 0
+            let reportCount = 0;
+            let reportPostData = res.filter((item) => item.type === 0);
+            setReportPostData(reportPostData);
+            reportPostData.forEach(item => {
+                reportCount += item.reportCount;
+            })
+            setReportCount(reportCount);
+        }, (err) => {
+        })
+    }, []);
 
     const chartVisitData = {
         labels: visitData.map(item => item.country),  // Mảng chứa tên các quốc gia
@@ -303,6 +324,69 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
         },
     };
 
+    const chartReportPostData = {
+        labels: reportPostData.map(item => item.relatedName),  // Lấy tên bài viết từ title
+        datasets: [
+            {
+                label: tTranslation("adminDashboard.report.reportCount"),
+                data: reportPostData.map(item => item.reportCount),  // Số lượt xem từ viewCount
+                backgroundColor: 'rgba(250,40,65,0.2)',  // Màu nền cho các cột
+                borderColor: 'rgb(246,63,63)',        // Màu viền cho các cột
+                borderWidth: 1,                              // Độ dày của viền
+            },
+        ],
+    };
+
+    const optionsReportPost: ChartOptions<"bar"> = {
+        maintainAspectRatio: false,
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'top',  // Vị trí của legend
+            },
+            title: {
+                display: true,  // Đảm bảo hiển thị tiêu đề biểu đồ
+                text: tTranslation("adminDashboard.report.reportPostChartTitle"),  // Tiêu đề biểu đồ
+                font: {
+                    size: 16,  // Kích thước chữ tiêu đề biểu đồ
+                    weight: 'bold',
+                },
+                padding: {
+                    bottom: 20,  // Khoảng cách dưới tiêu đề
+                },
+            },
+        },
+        scales: {
+            x: {
+                type: 'category',  // Đảm bảo trục X là loại category
+                title: {
+                    display: true,  // Hiển thị tiêu đề cho trục hoành
+                    text: tTranslation("adminDashboard.report.postTitle"),  // Tiêu đề trục hoành
+                    font: {
+                        size: 14,  // Kích thước chữ trục hoành
+                        weight: 'bold',
+                    },
+                },
+                ticks: {
+                    autoSkip: false,  // Không bỏ qua ticks nếu không đủ không gian
+                    maxRotation: 90,  // Góc quay của các label
+                    minRotation: 90,
+                },
+            },
+            y: {
+                type: 'linear',  // Đảm bảo trục Y là loại linear
+                title: {
+                    display: true,  // Hiển thị tiêu đề cho trục tung
+                    text: tTranslation("adminDashboard.report.reportCount"),  // Tiêu đề trục tung
+                    font: {
+                        size: 14,  // Kích thước chữ trục tung
+                        weight: 'bold',
+                    },
+                }
+            },
+        },
+    };
+
 
     const [isHydrated, setIsHydrated] = useState(false);
     useEffect(() => {
@@ -406,6 +490,18 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
                         </div>
                         <div className={cx("chart-article-view-container")}>
                             <Bar data={chartArticleViewData} options={optionsArticleView}/>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div className="text-2xl font-bold mb-5">
+                            {tTranslation("adminDashboard.report.reportPostTitle")}
+                        </div>
+                        <div className="text-xl font-bold mb-5">
+                            {tTranslation("adminDashboard.report.totalReport")} : {reportCount}
+                        </div>
+                        <div className={cx("chart-article-view-container")}>
+                            <Bar data={chartReportPostData} options={optionsReportPost}/>
                         </div>
                     </div>
                 </ContainerPage>

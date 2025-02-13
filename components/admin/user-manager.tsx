@@ -1,13 +1,9 @@
 import React, {useEffect, useState} from "react";
-import UploadImage from "../ui/upload-image";
 import Table from "../table/table";
-import DefaultLayout from "../../layout/defaultlayout/default-layout";
 import Container from "../container";
-import Head from "next/head";
 import classNames from "classnames/bind";
 import styles from "./user.manager.module.scss";
 import {useTranslation} from "react-i18next";
-import {deleteImage, getImageUploaded} from "../../api/file.api";
 import Swal from 'sweetalert2';
 import {Tooltip} from "react-tooltip";
 import {useSelector} from "react-redux";
