@@ -30,10 +30,10 @@ export default function Footer(props) {
           </div>
           <div className="flex flex-1 justify-end text-right items-center">
               <div className="font-bold">
-                  <Link href="/assets" target="_blank" className="hidden md:inline">
+                  <Link href="/assets" className="hidden md:inline">
                       Download Assets
                   </Link>
-                  <Link href="/assets" target="_blank" className="md:hidden">Assets</Link>
+                  <Link href="/assets" className="md:hidden">Assets</Link>
               </div>
               <div>
                   {i18n.language === 'en' ? (
