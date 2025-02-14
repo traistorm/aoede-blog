@@ -191,5 +191,11 @@
     "downloadMusicTitle": "Nhạc AoE - Tải về và Chinh phục!\" \uD83C\uDFB6⚔\uFE0F",
     "downloadAIMode": "Giải phóng sức mạnh! Tải về các mod AI mạnh mẽ và đối mặt với thử thách tối thượng! \uD83E\uDD16\uD83D\uDD25",
     "downloadAssets": "Nhấn vào đây để tải về nhạc, mod, ..."
+  },
+  "theme": {
+    "changeThemeBtn": "Đổi theme"
+  },
+  "language": {
+    "changeLanguageBtn": "Đổi ngôn ngữ"
   }
 }

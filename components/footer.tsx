@@ -37,9 +37,9 @@ export default function Footer(props) {
               <Link href="https://www.youtube.com/@ageofempiresn00b" target="_blank" className="bi bi-youtube text-xl lg:text-2xl cursor-pointer transform transition duration-300 hover:scale-125"></Link>
               <Link href="https://discord.gg/gDURTXUW84" target="_blank" className="bi bi-discord text-xl lg:text-2xl cursor-pointer transform transition duration-300 hover:scale-125"></Link>
           </div>
-          <div className="text-center items-center text-base lg:text-xl font-bold jacques-francois-shadow-regular-font flex-1">
+          <Link href="/" className="text-center items-center text-base lg:text-xl font-bold jacques-francois-shadow-regular-font flex-1">
               AOE DE DM
-          </div>
+          </Link>
           <div className="flex flex-1 justify-end text-right items-center">
               <div
                   data-tooltip-id={`tooltip-download`}
@@ -51,11 +51,13 @@ export default function Footer(props) {
                   <Link href="/assets" className="md:hidden">Assets</Link>
               </div>
               <Tooltip className="z-50" id={`tooltip-download`}/>
-              <div>
+              <div className="mr-2 ml-2">
                   {i18n.language === 'en' ? (
                       <button
+                          data-tooltip-id={`tooltip-switch-language`}
+                          data-tooltip-content={tTranslation('language.changeLanguageBtn')}
                           className={cx(
-                              "flex justify-items-start items-center p-2 text-base lg:space-x-1 text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300",
+                              "flex justify-items-start items-center text-base lg:space-x-1 text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300",
                           )}
                           onClick={() => changeLanguage('vi')}
                       >
@@ -64,8 +66,10 @@ export default function Footer(props) {
                       </button>
                   ) : (
                       <button
+                          data-tooltip-id={`tooltip-switch-language`}
+                          data-tooltip-content={tTranslation('language.changeLanguageBtn')}
                           className={cx(
-                              "flex items-center space-x-1 p-2 text-base lg:space-x-1 text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300",
+                              "flex items-center space-x-1 text-base lg:space-x-1 text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300",
                           )}
                           onClick={() => changeLanguage('en')}
                       >
@@ -74,8 +78,12 @@ export default function Footer(props) {
                       </button>
                   )}
               </div>
+              <Tooltip className="z-50" id={`tooltip-switch-language`}/>
               {/* Nếu theme là light thì hiển thị mặt trời, ngược lại hiển thị mặt trăng */}
-              <div>
+              <div
+                  data-tooltip-id={`tooltip-switch-theme`}
+                  data-tooltip-content={tTranslation('theme.changeThemeBtn')}
+              >
                   {theme === 'light' ? (
                       <svg
                           onClick={() => setTheme('dark')}
@@ -110,8 +118,8 @@ export default function Footer(props) {
                       </svg>
                   )}
               </div>
+              <Tooltip className="z-50" id={`tooltip-switch-theme`}/>
           </div>
       </Container>
-
   );
 }

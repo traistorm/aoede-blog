@@ -18,7 +18,7 @@ const Table: React.FC<TableProps> = ({data, columns, withPagination = false, ite
                     {sttColumn && (
                         <th
                             key={"no"}
-                            className="px-4 py-2 border border-gray-300 bg-gray-100 text-left font-medium text-gray-700 dark:bg-gray-800 dark:text-white"
+                            className="px-4 py-2 border border-gray-300 bg-gray-300 text-left font-medium text-gray-700 dark:bg-gray-600 dark:text-white"
                         >
                             {tTranslation("table.no")}
                         </th>
@@ -26,7 +26,7 @@ const Table: React.FC<TableProps> = ({data, columns, withPagination = false, ite
                     {columns.map((column) => (
                         <th
                             key={column.key}
-                            className="px-4 py-2 border border-gray-300 bg-gray-100 text-left font-medium text-gray-700 dark:bg-gray-800 dark:text-white"
+                            className="px-4 py-2 border border-gray-300 bg-gray-300 text-left font-medium text-gray-700 dark:bg-gray-600 dark:text-white"
                         >
                             {column.label}
                         </th>
@@ -35,7 +35,7 @@ const Table: React.FC<TableProps> = ({data, columns, withPagination = false, ite
                 </thead>
                 <tbody>
                 {data.map((row, rowIndex) => (
-                    <tr key={rowIndex} className="even:bg-gray-50 dark:even:bg-gray-700">
+                    <tr key={rowIndex} className="even:bg-gray-200 dark:even:bg-gray-700">
                         <td
                             key={page * itemsPerPage + rowIndex + 1}
                             className="px-4 py-2 border border-gray-300 text-gray-700 dark:border-gray-600 dark:text-white"
@@ -62,16 +62,18 @@ const Table: React.FC<TableProps> = ({data, columns, withPagination = false, ite
                     <button
                         onClick={() => handlePageChange(page - 1)}
                         disabled={page === 0}
-                        className={`px-3 py-1 border rounded ${page === 0 ? 'text-gray-300' : 'bg-white hover:bg-gray-100'}`}
+                        className={`px-3 py-1 border rounded ${page === 0 ? 'text-gray-300' : 'bg-white hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-white'}`}
                     >
                         {tTranslation("table.pagination.previous")}
                     </button>
-                    {Array.from({length: totalPages}).map((_, index) => (
+                    {Array.from({ length: totalPages }).map((_, index) => (
                         <button
                             key={index}
                             onClick={() => handlePageChange(index)}
                             className={`px-3 py-1 border rounded ${
-                                page === index ? 'bg-blue-500 text-white' : 'bg-white hover:bg-gray-100'
+                                page === index
+                                    ? 'bg-blue-500 text-white dark:bg-blue-700 dark:text-white'
+                                    : 'bg-white hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-white'
                             }`}
                         >
                             {index + 1}
@@ -80,7 +82,7 @@ const Table: React.FC<TableProps> = ({data, columns, withPagination = false, ite
                     <button
                         onClick={() => handlePageChange(page + 1)}
                         disabled={page === totalPages - 1}
-                        className={`px-3 py-1 border rounded ${page === totalPages - 1 ? 'text-gray-300' : 'bg-white hover:bg-gray-100'}`}
+                        className={`px-3 py-1 border rounded ${page === totalPages - 1 ? 'text-gray-300' : 'bg-white hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-white'}`}
                     >
                         {tTranslation("table.pagination.next")}
                     </button>

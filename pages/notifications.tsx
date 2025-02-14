@@ -163,7 +163,7 @@ const Notifications = () => {
                                             <button
                                                 onClick={() => handlePageChange(page - 1)}
                                                 disabled={page === 0}
-                                                className={`px-3 py-1 border rounded ${page === 0 ? 'text-gray-300' : 'bg-white hover:bg-gray-100'}`}
+                                                className={`px-3 py-1 border rounded ${page === 0 ? 'text-gray-300' : 'bg-white hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-white'}`}
                                             >
                                                 {tTranslation("table.pagination.previous")}
                                             </button>
@@ -171,9 +171,9 @@ const Notifications = () => {
                                                 <button
                                                     key={index}
                                                     onClick={() => handlePageChange(index)}
-                                                    className={`px-3 py-1 border rounded ${
-                                                        page === index ? 'bg-blue-500 text-white' : 'bg-white hover:bg-gray-100'
-                                                    }`}
+                                                    className={`px-3 py-1 border rounded ${page === index
+                                                        ? 'bg-blue-500 text-white dark:bg-blue-700 dark:text-white'
+                                                        : 'bg-white hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-white'}`}
                                                 >
                                                     {index + 1}
                                                 </button>
@@ -181,7 +181,7 @@ const Notifications = () => {
                                             <button
                                                 onClick={() => handlePageChange(page + 1)}
                                                 disabled={page === totalPages - 1}
-                                                className={`px-3 py-1 border rounded ${page === totalPages - 1 ? 'text-gray-300' : 'bg-white hover:bg-gray-100'}`}
+                                                className={`px-3 py-1 border rounded ${page === totalPages - 1 ? 'text-gray-300' : 'bg-white hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-white'}`}
                                             >
                                                 {tTranslation("table.pagination.next")}
                                             </button>

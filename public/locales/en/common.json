@@ -194,5 +194,11 @@
     "downloadMusicTitle": "Jam to AoE Tunes - Download & Conquer!\" \uD83C\uDFB6⚔\uFE0F",
     "downloadAIMode": "Unleash the fury! Download aggressive AI mods and face the ultimate challenge! \uD83E\uDD16\uD83D\uDD25",
     "downloadAssets": "Click here to download musics, mods, ,,,"
+  },
+  "theme": {
+    "changeThemeBtn": "Change theme"
+  },
+  "language": {
+    "changeLanguageBtn": "Change language"
   }
 }
