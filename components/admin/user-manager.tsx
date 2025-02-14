@@ -3,7 +3,7 @@ import Table from "../table/table";
 import Container from "../container";
 import classNames from "classnames/bind";
 import styles from "./user.manager.module.scss";
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 import Swal from 'sweetalert2';
 import {Tooltip} from "react-tooltip";
 import {useSelector} from "react-redux";

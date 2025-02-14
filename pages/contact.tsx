@@ -10,9 +10,17 @@ import {
 import DefaultLayout from "../layout/defaultlayout/default-layout";
 import useFormValidate from "../hook/use-form-validate";
 import ContainerPage from "../components/container-page";
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 import Head from "next/head";
 import {createContact} from "../api/contact.api";
+
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+
+export const getServerSideProps = async ({ locale }) => ({
+    props: {
+        ...(await serverSideTranslations(locale, ["common", "error", "success"])),
+    },
+});
 
 const initDataFrom = {
     fields: ["name", "email", "content"],

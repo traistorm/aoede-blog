@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 
 type InputType = 'input' | 'input-react-quill' | 'react-select' | 'dropdown' | 'image' | 'datePicker' | 'editor-tinymce';
 type Rule = {
@@ -21,7 +21,7 @@ type Rule = {
 };
 
 const useFormValidate = (initialData) => {
-    const { t, i18n } = useTranslation('translation');
+    const { t: tTranslation } = useTranslation();
     const [types, setTypes] = useState(initialData.types);
     const [values, setValues] = useState(initialData.value);
     const [fields, setFields] = useState(initialData.fields);
@@ -37,76 +37,76 @@ const useFormValidate = (initialData) => {
         if (types[name] === 'input') {
             //console.log(name, value, rules);
             if (rules.required && (value == null || value.trim() == "")) {
-                newErrors[name] = t('form.requiredField');
+                newErrors[name] = tTranslation('form.requiredField');
             } else {
                 newErrors[name] = null;
             }
         } else if (types[name] === "input-react-quill") {
             if (rules.required && value === "<p><br></p>") {
-                newErrors[name] = t('form.requiredField');
+                newErrors[name] = tTranslation('form.requiredField');
             } else {
                 newErrors[name] = null;
             }
         } else if (types[name] === "editor-tinymce") {
             if (rules.required && value?.trim() === "") {
-                newErrors[name] = t('form.requiredField');
+                newErrors[name] = tTranslation('form.requiredField');
             } else {
                 newErrors[name] = null;
             }
         } else if (types[name] === "dropdown") {
             if (rules.required && Array.isArray(value) && value.length === 0) {
-                newErrors[name] = t('form.requiredField');
+                newErrors[name] = tTranslation('form.requiredField');
             } else {
                 newErrors[name] = null;
             }
         } else if (types[name] === "dropdown-single") {
             if (rules.required && value == null) {
-                newErrors[name] = t('form.requiredField');
+                newErrors[name] = tTranslation('form.requiredField');
             } else {
                 newErrors[name] = null;
             }
         } else if (types[name] === "upload-image") {
             if (rules.required && value == null) {
-                newErrors[name] = t('form.requiredField');
+                newErrors[name] = tTranslation('form.requiredField');
             } else {
                 newErrors[name] = null;
             }
         } else {
             if (rules.required && value == null) {
-                newErrors[name] = t('form.requiredField');
+                newErrors[name] = tTranslation('form.requiredField');
             } else {
                 newErrors[name] = null;
             }
         }
         if (newErrors[name] == null) {
             if (rules.minLength && value.length < rules.minLength) {
-                newErrors[name] = t('form.minLength').replace("${variable}", rules.minLength);
+                newErrors[name] = tTranslation('form.minLength').replace("${variable}", rules.minLength);
             } else if (rules.maxLength && value.length > rules.maxLength) {
-                newErrors[name] = t('form.maxLength').replace("${variable}", rules.maxLength);
+                newErrors[name] = tTranslation('form.maxLength').replace("${variable}", rules.maxLength);
             } else if (rules.pattern?.value && !rules.pattern?.value.test(value)) {
                 if (rules.pattern?.isTranslate) {
-                    newErrors[name] = t(rules.pattern.message);
+                    newErrors[name] = tTranslation(rules.pattern.message);
                 } else {
                     newErrors[name] = rules.pattern.message;
                 }
             } else if (rules.matchFieldValue?.fieldName) {
                 if ((values[rules.matchFieldValue?.fieldName] != null || values[rules.matchFieldValue?.fieldName] != undefined)
                     && values[rules.matchFieldValue?.fieldName] != value) {
-                    newErrors[name] = t(rules.matchFieldValue.message);
+                    newErrors[name] = tTranslation(rules.matchFieldValue.message);
                 } else {
                     newErrors[name] = null;
                 }
             } else if (rules.matchFieldRecheck?.fieldName && value != values[rules.matchFieldRecheck?.fieldName]) {
-                newErrors[rules.matchFieldRecheck?.fieldName] = t(rules.matchFieldRecheck.message);
+                newErrors[rules.matchFieldRecheck?.fieldName] = tTranslation(rules.matchFieldRecheck.message);
             } else if (rules.notMatchFieldRecheck?.fieldName && value == values[rules.notMatchFieldRecheck?.fieldName]) {
-                newErrors[rules.notMatchFieldRecheck?.fieldName] = t(rules.notMatchFieldRecheck.message);
+                newErrors[rules.notMatchFieldRecheck?.fieldName] = tTranslation(rules.notMatchFieldRecheck.message);
                 /*if (value == values[rules.notMatchFieldRecheck?.fieldName]) {
                     newErrors[rules.notMatchFieldRecheck?.fieldName] = t(rules.notMatchFieldRecheck.message);
                 } else {
                     delete newErrors[rules.notMatchFieldRecheck?.fieldName];
                 }*/
             } else if (rules.notMatchFieldRecheckSelf?.fieldName && value == values[rules.notMatchFieldRecheckSelf?.fieldName]) {
-                newErrors[rules.notMatchFieldRecheckSelf?.fieldName] = t(rules.notMatchFieldRecheckSelf.message);
+                newErrors[rules.notMatchFieldRecheckSelf?.fieldName] = tTranslation(rules.notMatchFieldRecheckSelf.message);
                /* if (value == values[rules.notMatchFieldRecheckSelf?.fieldName]) {
                     newErrors[rules.notMatchFieldRecheckSelf?.fieldName] = t(rules.notMatchFieldRecheckSelf.message);
                 } else {

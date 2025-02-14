@@ -182,5 +182,13 @@
   },
   "notification": {
     "notificationTitle": "Cập nhật và Thông báo Mới nhất"
+  },
+  "assets": {
+    "playMusicBtn": "Phát",
+    "downloadMusicBtn": "Tải về",
+    "thisSiteDeveloping": "\uD83D\uDE80 Trang này vẫn đang phát triển—nội dung chưa hoàn chỉnh, nhưng sự vĩ đại sẽ đến! ✨",
+    "downloadMusicTitle": "Nhạc AoE - Tải về và Chinh phục!\" \uD83C\uDFB6⚔\uFE0F",
+    "downloadAIMode": "Giải phóng sức mạnh! Tải về các mod AI mạnh mẽ và đối mặt với thử thách tối thượng! \uD83E\uDD16\uD83D\uDD25",
+    "downloadAssets": "Nhấn vào đây để tải về nhạc, mod, ..."
   }
 }

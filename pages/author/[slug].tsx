@@ -9,12 +9,19 @@ import ContainerPage from "../../components/container-page";
 import Head from "next/head";
 import {useDispatch, useSelector} from "react-redux";
 import useFormValidate from "../../hook/use-form-validate";
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 import {uploadFile} from "../../api/file.api";
 import {setUser} from "../../redux/action";
 import {Tooltip} from "react-tooltip";
 import GradientCircularProgress from "../../components/loading/gradient-circular-progress";
 import {RootState, User} from "../../model/model";
+import {serverSideTranslations} from "next-i18next/serverSideTranslations";
+
+export const getServerSideProps  = async ({ locale }) => ({
+    props: {
+        ...(await serverSideTranslations(locale, ["common", "error", "success"])),
+    },
+});
 
 const initDataFrom = {
     fields: ["fullName", "bio"],

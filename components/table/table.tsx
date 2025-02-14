@@ -1,6 +1,6 @@
 import React from 'react';
 import {TableProps} from "../../model/component";
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 
 const Table: React.FC<TableProps> = ({data, columns, withPagination = false, itemsPerPage = 10, page = 1, onPageChange, sttColumn = false, totalPages}) => {
     const { t: tTranslation } = useTranslation();

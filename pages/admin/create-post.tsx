@@ -10,11 +10,18 @@ import {createPost, getCategoryCombobox} from "../../api/blogs.api";
 import UploadImage from "../../components/ui/upload-image";
 import {useRouter} from "next/router";
 import {useApiContext} from "../../provider/apiContext";
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 import {useSelector} from "react-redux";
 import Head from "next/head";
 import {RootState} from "../../model/model";
+import {serverSideTranslations} from "next-i18next/serverSideTranslations";
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
+
+export const getServerSideProps = async ({ locale }) => ({
+    props: {
+        ...(await serverSideTranslations(locale, ["common", "error", "success"])),
+    },
+});
 
 const initDataFrom = {
     fields: ["title", "description", "content", "categories", "thumbnailImage"],

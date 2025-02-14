@@ -10,7 +10,7 @@ import {checkLogin} from "../../api/user.api";
 import {setUser} from "../../redux/action";
 import {useDispatch} from "react-redux";
 import {Alert, Stack} from "@mui/material";
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 import {Snowfall} from "react-snowfall";
 import {useTheme} from "next-themes";
 import CherryBlossom from "../../components/cherry/falling-cherry-blossom";

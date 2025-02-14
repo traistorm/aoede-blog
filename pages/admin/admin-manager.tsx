@@ -3,7 +3,7 @@ import DefaultLayout from "../../layout/defaultlayout/default-layout";
 import Tabs from "../../components/ui/tabs";
 import Head from "next/head";
 import Container from "../../components/container";
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 import {Tab, TabsProps} from "../../model/component";
 import ImageManager from "../../components/admin/image-manager";
 import AdminDashboard from "../../components/admin/admin-dashboard";
@@ -13,7 +13,14 @@ import {useRouter} from "next/router";
 import UserManager from "../../components/admin/user-manager";
 import styles from "./admin-manager.module.scss";
 import classNames from "classnames/bind";
+import {serverSideTranslations} from "next-i18next/serverSideTranslations";
 const cx = classNames.bind(styles);
+
+export const getServerSideProps = async ({ locale }) => ({
+    props: {
+        ...(await serverSideTranslations(locale, ["common", "error", "success"])),
+    },
+});
 
 const AdminManager = ({setAlertDataFunction, handleErrorFunction}) => {
     const domain = process.env.NEXT_PUBLIC_DOMAIN;

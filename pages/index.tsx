@@ -7,9 +7,17 @@ import Link from "next/link";
 import {useEffect, useState} from "react";
 import {getPosts} from "../api/blogs.api";
 import PostList from "../components/post-list";
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 import {countVisit} from "../api/visit.api";
 const cx = classNames.bind(styles)
+
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+
+export const getServerSideProps = async ({ locale }) => ({
+    props: {
+        ...(await serverSideTranslations(locale, ["common", "error", "success"])),
+    },
+});
 
 export default function Home({user}) {
     const domain = process.env.NEXT_PUBLIC_DOMAIN; // Lấy giá trị từ biến môi trường
@@ -34,14 +42,6 @@ export default function Home({user}) {
         })
     }, [postPage]);
 
-    const [isHydrated, setIsHydrated] = useState(false);
-    useEffect(() => {
-        setIsHydrated(true); // Đặt `isHydrated` thành true sau khi component render trên client
-    }, []);
-
-    if (!isHydrated) {
-        return null; // Hoặc có thể trả về một loading spinner
-    }
     return (
         <>
             <Head>

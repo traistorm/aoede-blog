@@ -8,8 +8,7 @@ import Link from "next/link";
 import {formatDatePattern} from "../../utils/dateUtils";
 import Image from "next/image";
 import AuthorCard from "../../components/author-card";
-import {useTranslation} from "react-i18next";
-import useFormValidate from "../../hook/use-form-validate";
+import {useTranslation} from "next-i18next";
 import {createComment, getCommentsForPost} from "../../api/comment.api";
 import 'react-quill/dist/quill.snow.css';
 import dynamic from "next/dynamic";
@@ -24,20 +23,20 @@ import "swiper/css";
 import "swiper/css/pagination";
 import { Pagination } from "swiper/modules";
 import PostListSuggest from "../../components/post-list-suggest";
-import CustomEditor from "../../components/html-load/custom-editor";
 import Button from "../../components/ui/button";
-import Dropdown from "../../components/ui/dropdown";
-import UploadImage from "../../components/ui/upload-image";
 const DatePicker = dynamic(() => import("antd/lib/date-picker"), { ssr: false });
-import {getAuthorCombobox} from "../../api/user.api";
-import DropdownSingle from "../../components/ui/dropdown-single";
 import {toZonedTime} from "date-fns-tz";
 import {format} from "date-fns";
-import type {DatePickerProps} from "antd";
-import dayjs, {Dayjs} from "dayjs";
 import ArticleComment from "./article-comment";
 import EditArticle from "../../components/article/edit-article";
 import {reportPost} from "../../api/report.api";
+import {serverSideTranslations} from "next-i18next/serverSideTranslations";
+
+export const getServerSideProps  = async ({ locale }) => ({
+    props: {
+        ...(await serverSideTranslations(locale, ["common", "error", "success"])),
+    },
+});
 
 export default function PostDetail ({setAlertDataFunction}) {
     const domain = process.env.NEXT_PUBLIC_DOMAIN;
@@ -95,11 +94,6 @@ export default function PostDetail ({setAlertDataFunction}) {
         })
     }
 
-    const [isHydrated, setIsHydrated] = useState(false);
-    useEffect(() => {
-        setIsHydrated(true); // Đặt `isHydrated` thành true sau khi component render trên client
-    }, []);
-
     const handleSelectAuthor = () => {
 
     }
@@ -140,33 +134,6 @@ export default function PostDetail ({setAlertDataFunction}) {
         })
     }
 
-    const saveArticle = (e) => {
-        /*validateForm(e);
-        if (isValid()) {
-            // Call api save
-            const originTitle = post.title;
-            let data = {
-                ...post,
-                ...values,
-                authorId: values.author.id,
-                categoryIds: values.categories.map(category => category.value).join(',')
-            }
-            updatePost(data).then((res) => {
-                setAlertDataFunction("success", tTranslation("article.savePostSuccess"));
-                const titleUrl = res.title.replaceAll(" ", "-").toLowerCase();
-                if (data.title !== originTitle) {
-                    router.push("/article/" + titleUrl)
-                } else {
-                    callApiGetPost();
-                }
-                // reloadPostData(data)
-            }, (err) => {
-                setAlertDataFunction("error", tTranslation("article.savePostFailed"));
-            })
-            setIsEditArticle(false);
-        }*/
-    }
-
     const callBackSavePost = (isChangeTitle: boolean, newPostTitle: string) => {
         if (isChangeTitle) {
             router.push("/article/" + newPostTitle)
@@ -184,9 +151,6 @@ export default function PostDetail ({setAlertDataFunction}) {
         setIsEditArticle(false);
     }
 
-    if (!isHydrated) {
-        return null; // Hoặc có thể trả về một loading spinner
-    }
     if (isLoading) {
         return (
             <>

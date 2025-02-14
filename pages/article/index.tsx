@@ -1,15 +1,20 @@
 import {Suspense, useEffect, useState} from "react";
 import Container from "../../components/container";
-import Loading from "../../components/loading";
 import Pagination from "../../components/pagination";
 import PostList from "../../components/post-list";
 import {getCategoryCombobox, getPosts} from "../../api/blogs.api";
 import DefaultLayout from "../../layout/defaultlayout/default-layout";
-import About from "../about";
 import { useRouter } from 'next/router'
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 import DropdownSearch from "../../components/ui/dropdown-search";
 import Head from "next/head";
+import {serverSideTranslations} from "next-i18next/serverSideTranslations";
+
+export const getServerSideProps = async ({ locale }) => ({
+    props: {
+        ...(await serverSideTranslations(locale, ["common", "error", "success"])),
+    },
+});
 
 export default function Post({}) {
     const domain = process.env.NEXT_PUBLIC_DOMAIN;
@@ -86,15 +91,6 @@ export default function Post({}) {
 
     const onSelectCategory = (selectedOptions) => {
         // console.log(selectedOptions)
-    }
-
-    const [isHydrated, setIsHydrated] = useState(false);
-    useEffect(() => {
-        setIsHydrated(true); // Đặt `isHydrated` thành true sau khi component render trên client
-    }, []);
-
-    if (!isHydrated) {
-        return null; // Hoặc có thể trả về một loading spinner
     }
 
     return (

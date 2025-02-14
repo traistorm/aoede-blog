@@ -5,12 +5,19 @@ import React, {useEffect, useState} from "react";
 import dynamic from 'next/dynamic';
 import 'react-quill/dist/quill.snow.css';
 import {useRouter} from "next/router";
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 import {useSelector} from "react-redux";
 import Head from "next/head";
 import {RootState} from "../../model/model";
 import EditArticle from "../../components/article/edit-article";
+import {serverSideTranslations} from "next-i18next/serverSideTranslations";
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
+
+export const getServerSideProps = async ({ locale }) => ({
+    props: {
+        ...(await serverSideTranslations(locale, ["common", "error", "success"])),
+    },
+});
 
 export default function CreateArticle({setAlertDataFunction, handleErrorFunction}) {
     const domain = process.env.NEXT_PUBLIC_DOMAIN; // Lấy giá trị từ biến môi trường

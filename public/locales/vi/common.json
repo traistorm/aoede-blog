@@ -1,0 +1,195 @@
+{
+  "SignUp": {
+    "PasswordNotMatch": "Mật khẩu không khớp",
+    "signUpSuccess": "Đăng ký tài khoản thành công",
+    "PasswordWeak": "Mật khẩu phải có ít nhất 8 ký tự, bao gồm chữ hoa và ký tự đặc biệt",
+    "UsernameMin5Characters": "Tên đăng ký phải có ít nhất 5 ký tự và chứa ít nhất 1 ký tự hợp lệ",
+    "MissingSignUpInfo": "Chưa nhập đầy đủ thông tin đăng ký",
+    "JustSignUpSuccess": "Bạn đã đăng ký thành công! Hãy đăng nhập để trải nghiệm",
+    "newPasswordMatchCurrentPassword": "Mật khẩu phải khác mật khẩu hiện tại",
+    "AlreadyAMember": "If you're already a member, log in easily now.",
+    "Login": "Login",
+    "SignUpMessage": "Sign up for an account here to post, comment, and more.",
+    "SignUp": "Sign up",
+    "DontHaveAccount": "If you don't have an account, sign up here.",
+    "ForgetPassword": "Forgot your password?",
+    "AlreadyHaveAccount": "If you already have an account, log in here."
+  },
+  "Login": {
+    "MissingLoginInfo": "Thiếu thông tin đăng nhập",
+    "loginFailed": "Đăng nhập thất bại, kiểm tra lại tên đăng nhập và mật khẩu"
+  },
+  "form": {
+    "requiredField": "Trường này là bắt buộc",
+    "maxLength": "Must be at least ${variable} characters"
+  },
+  "blog": {
+    "changePasswordPopup": {
+      "changePasswordTitle": "Đổi mật khẩu",
+      "currentPassword": "Mật khẩu hiện tại",
+      "newPassword": "Mật khẩu mới",
+      "newPasswordRe": "Nhập lại mật khẩu mới",
+      "changePasswordButton": "Đổi mật khẩu",
+      "changePasswordSuccess": "Cập nhật mật khẩu thành công",
+      "changePasswordError": "Oops! Có vẻ như có gì đó bị hỏng. Đừng lo, không phải do bạn mà là do chúng tôi. Vui lòng thử lại!",
+      "newPasswordMatchCurrentPassword": "Mật khẩu phải khác mật khẩu hiện tại"
+    },
+    "navbar": {
+      "home": "Trang chủ",
+      "article": "Bài viết",
+      "contact": "Liên hệ",
+      "login": "Đăng nhập",
+      "createPost": "Tạo bài viết",
+      "adminDashboard": "Admin dashboard",
+      "imageManager": "Quản lý hình ảnh",
+      "logout": "Đăng xuất",
+      "changePassword": "Đổi mật khẩu",
+      "snow": "Snow",
+      "twitch": "Twitch",
+      "tournament": "Giải đấu",
+      "adminManager": "Trang quản trị",
+      "notification": "Thông báo"
+    },
+    "footer": {
+      "previous": "Trang trước",
+      "next": "Trang sau",
+      "viewOtherPosts": "Xem các bài viết khác"
+    },
+    "description": {
+      "blog": {
+        "tacticsSkillsAndMore": "Tìm vài chiến thuật và kỹ năng hay ho tại đây...",
+        "readWhatYouLikeHere": "Hãy đọc bất cứ thứ gì bạn muốn"
+      },
+      "home": {
+        "helloHopeYouFindSomethingInteresting": "Hey!! Hy vọng có thứ gì hữu ích ở đây..."
+      },
+      "contact": {
+        "weWouldLoveToHearFromYou": "Nói tôi nghe thứ gì đó!",
+        "letUsKnowHowWeCanHelpYou": "Cho tôi biết tôi có thể giúp gì"
+      },
+      "article": {
+        "search": "Đã tìm thấy gì chưa?",
+        "selectCategory": "Tìm danh mục nào đó",
+        "notFoundArticle": "Oops! Chúng tôi không thể tìm thấy bài viết!",
+        "notFoundArticleGoHome": "Quay lại trang chủ"
+      },
+      "author": {
+        "notFoundAuthor": "Oops! Không thể tìm thấy tác giả!"
+      }
+    }
+  },
+  "contact": {
+    "submitContactSuccess": "Cảm ơn phản hồi của bạn! Chúng tôi rất cảm kích sự giúp đỡ của bạn để cải thiện chúng tôi!",
+    "submitContactError": "Oops! Có vẻ như có gì đó bị hỏng. Đừng lo, không phải do bạn mà là do chúng tôi. Vui lòng thử lại!",
+    "GiveUsAShout": "Hú Bọn Mình Cái Nào!",
+    "HaveQuestion": "Có câu hỏi hoặc cần hỗ trợ? Đừng ngần ngại liên hệ với chúng tôi qua biểu mẫu, email, hoặc điện thoại!",
+    "LetConnect": "Cùng kết nối và trò chuyện thêm với nhau nhé!",
+    "YourName": "Gọi bạn là gì?",
+    "YourEmail": "Email của bạn",
+    "Content": "Bạn muốn nói gì nào!",
+    "sendButton": "Gửi nó nào"
+  },
+  "author": {
+    "saveProfileButton": "Lưu",
+    "cancelEditProfileButton": "Huỷ",
+    "placeholderFullName": "Tên hiển thị",
+    "placeholderBio": "Mô tả gì đó về bạn",
+    "updateProfileSuccess": "Cập nhật profile thành công",
+    "updateAvatarFail": "Oops! Có vẻ như có gì đó bị hỏng. Đừng lo, không phải do bạn mà là do chúng tôi. Vui lòng thử lại!",
+    "updateProfileFail": "Oops! Có vẻ như có gì đó bị hỏng. Đừng lo, không phải do bạn mà là do chúng tôi. Vui lòng thử lại!",
+    "editProfileButton": "Sửa thông tin",
+    "saveAvatarButton": "Cập nhật ảnh đại diện"
+  },
+  "adminDashboard": {
+    "blogTraffic": "Số lượt truy cập blog",
+    "noTrafficToday": "Không có truy cập blog ngày này",
+    "description": {
+      "blogTraffic": "Thông tin lượng truy cập Blog",
+      "articleInformation": "Thông tin bài viết",
+      "totalPost": "Tổng số bài viết",
+      "highestViewsForArticles": "Số lượt xem cao nhất cho các bài viết",
+      "articleTitle": "Tên bài viết",
+      "viewCount": "Số lượt xem",
+      "articleViewCount": "Số lượt xem bài viết",
+      "visitDataByCountry": "Dữ liệu lượt truy cập theo quốc gia",
+      "visitCountDate": "Số lượt truy cập theo ngày",
+      "totalVisit": "Tổng lượt truy cập",
+      "visitCountDateChartInformation": "Thông tin lượt truy cập",
+      "visitCountDateChartTitle": "Số lượt truy cập theo ngày",
+      "visitCountTitle": "Lượt truy cập",
+      "dateTitle": "Ngày"
+    },
+    "report": {
+      "totalReport": "Tổng số báo cáo bài viết",
+      "reportPostTitle": "Thống kê báo cáo bài viết",
+      "reportCount": "Số lượt báo cáo",
+      "postTitle": "Tiêu đề bài viết",
+      "reportPostChartTitle": "Biểu đồ báo cáo bài viết"
+    }
+  },
+  "twitch": {
+    "title": "Đến ngay đi! Có rất nhiều điều hài hước đang chờ bạn khám phá đấy",
+    "selectViews": "Chọn số lượng hiển thị"
+  },
+  "tournament": {
+    "noTournament": "Không có giải đấu, nhưng bạn vẫn là nhà vô địch trong mơ"
+  },
+  "userManager": {
+    "fullName": "Tên đầy đủ",
+    "username": "Tên đăng nhập",
+    "status": "Trạng thái",
+    "userActive": "Hoạt động",
+    "userInactive": "Ngừng hoạt động",
+    "action": "Hành động",
+    "deleteUser": "Xóa user",
+    "resetPassword": "Đặt lại mật khẩu",
+    "viewUser": "Xem trang cá nhân user",
+    "deleteUserSuccess": "Xóa user thành công",
+    "resetPasswordUserSuccess": "Đặt lại mật khẩu user thành công",
+    "usersList": "Danh sách user",
+    "inactiveUser": "Tắt hoạt động user",
+    "inactiveUserSuccess": "Tắt hoạt động user thành công",
+    "activeUser": "Kích hoạt user",
+    "activeUserSuccess": "Kích hoạt user thành công",
+    "role": "Vai trò",
+    "roleAdmin": "Admin",
+    "roleUser": "User"
+  },
+  "imageManager": {
+    "copyButton": "Sao chép",
+    "imageListUploaded": "Danh sách hình ảnh đã tải lên",
+    "copiedLink": "Đã sao chép liên kết",
+    "deleteImageSuccess": "Xóa hình ảnh thành công",
+    "fileName": "Tên tệp",
+    "imageType": "Loại hình ảnh",
+    "status": "Trạng thái sử dụng",
+    "usedYes": "Đã sử dụng",
+    "usedNo": "Chưa sử dụng",
+    "action": "Hành động",
+    "deleteImage": "Xóa ảnh",
+    "previewImage": "Xem trước ảnh"
+  },
+  "article": {
+    "savePostSuccess": "Cập nhật bài viết thành công",
+    "savePostFailed": "Cập nhật bài viết thất bại"
+  },
+  "table": {
+    "no": "STT",
+    "pagination": {
+      "previous": "Trước",
+      "next": "Sau"
+    }
+  },
+  "notification": {
+    "notificationTitle": "Cập nhật và Thông báo Mới nhất"
+  },
+  "assets": {
+    "test": "Test",
+    "playMusicBtn": "Phát",
+    "downloadMusicBtn": "Tải về",
+    "thisSiteDeveloping": "\uD83D\uDE80 Trang này vẫn đang phát triển—nội dung chưa hoàn chỉnh, nhưng sự vĩ đại sẽ đến! ✨",
+    "downloadMusicTitle": "Nhạc AoE - Tải về và Chinh phục!\" \uD83C\uDFB6⚔\uFE0F",
+    "downloadAIMode": "Giải phóng sức mạnh! Tải về các mod AI mạnh mẽ và đối mặt với thử thách tối thượng! \uD83E\uDD16\uD83D\uDD25",
+    "downloadAssets": "Nhấn vào đây để tải về nhạc, mod, ..."
+  }
+}

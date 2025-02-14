@@ -6,7 +6,7 @@ import Container from "../container";
 import Head from "next/head";
 import classNames from "classnames/bind";
 import styles from "./image.manager.module.scss";
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 import {deleteImage, getImageUploaded} from "../../api/file.api";
 import Swal from 'sweetalert2';
 import {Tooltip} from "react-tooltip";

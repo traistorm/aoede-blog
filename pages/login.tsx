@@ -6,15 +6,22 @@ import {useRouter} from "next/router";
 import {useDispatch, useSelector} from "react-redux";
 import {setUser} from "../redux/action";
 import NoLayout from "../layout/nolayout/no-layout";
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 import Head from "next/head";
 import {RootState} from "../model/model";
+import {serverSideTranslations} from "next-i18next/serverSideTranslations";
 const cx = classNames.bind(styles)
+
+export const getServerSideProps = async ({ locale }) => ({
+    props: {
+        ...(await serverSideTranslations(locale, ["common", "error", "success"])),
+    },
+});
 
 export default function Login({setAlertDataFunction, handleErrorFunction}) {
     //const { user, loading } = useUser();
     const domain = process.env.NEXT_PUBLIC_DOMAIN; // Lấy giá trị từ biến môi trường
-    const { t: tTranslation } = useTranslation();
+    const { t: tTranslation, ready } = useTranslation();
     const router = useRouter();
     const dispatch = useDispatch();
     const user = useSelector((state: RootState) => state.user);

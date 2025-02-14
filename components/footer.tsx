@@ -1,23 +1,35 @@
 import Image from "next/image";
 import Container from "./container";
 import {useTheme} from "next-themes";
-import {useEffect, useState} from "react";
+import React, {useEffect, useState} from "react";
 import cx from "clsx";
-import {Menu} from "@headlessui/react";
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 import Link from "next/link";
+import {useRouter} from "next/router";
+import {Tooltip} from "react-tooltip";
 
 export default function Footer(props) {
+    const router = useRouter();
     const { t: tTranslation, i18n } = useTranslation();
     const { theme, setTheme } = useTheme();
+
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
         setMounted(true);
     }, []);
-
-    // Nếu component chưa mount, không hiển thị select
     if (!mounted) return null;
+
+    const changeLanguage = (newLang: string) => {
+        const { pathname, query } = router;
+
+        // Thay đổi ngôn ngữ bằng i18n và không thay đổi vị trí scroll
+        router.push({
+            pathname,
+            query,
+        }, undefined, { locale: newLang, scroll: false });
+    };
+
   return (
       <Container className="flex justify-between items-center mt-10 border-t border-gray-100 dark:border-gray-800">
           <div className="flex space-x-3 flex-1 justify-start items-center">
@@ -29,38 +41,35 @@ export default function Footer(props) {
               AOE DE DM
           </div>
           <div className="flex flex-1 justify-end text-right items-center">
-              <div className="font-bold">
+              <div
+                  data-tooltip-id={`tooltip-download`}
+                  data-tooltip-content={tTranslation('assets.downloadAssets')}
+                  className="font-bold">
                   <Link href="/assets" className="hidden md:inline">
                       Download Assets
                   </Link>
                   <Link href="/assets" className="md:hidden">Assets</Link>
               </div>
+              <Tooltip className="z-50" id={`tooltip-download`}/>
               <div>
                   {i18n.language === 'en' ? (
                       <button
                           className={cx(
                               "flex justify-items-start items-center p-2 text-base lg:space-x-1 text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300",
                           )}
-                          onClick={(e) => {
-                              const newLang = i18n.language === 'en' ? 'vi' : 'en';
-                              i18n.changeLanguage(newLang);
-                          }}
+                          onClick={() => changeLanguage('vi')}
                       >
                           <Image src="/images/flags/uk.svg" alt="UK Flag" width={24} height={24}/>
                           <div>EN</div>
                       </button>
                   ) : (
-                      // Nếu ngôn ngữ hiện tại là tiếng Việt
                       <button
                           className={cx(
                               "flex items-center space-x-1 p-2 text-base lg:space-x-1 text-gray-700 hover:text-blue-500 focus:text-blue-500 dark:text-gray-300",
                           )}
-                          onClick={(e) => {
-                              const newLang = i18n.language === 'en' ? 'vi' : 'en';
-                              i18n.changeLanguage(newLang);
-                          }}
+                          onClick={() => changeLanguage('en')}
                       >
-                          <Image src="/images/flags/vn.svg" alt="VN Flag" width={24} height={24}/>
+                          <Image src="/images/flags/vn.svg" alt="VN Flag" width={24} height={24} />
                           <div>VI</div>
                       </button>
                   )}

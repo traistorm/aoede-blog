@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from "react";
 import Head from "next/head";
 import Container from "../components/container";
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 import styles from "./notification.module.scss";
 import classNames from "classnames/bind";
 const cx = classNames.bind(styles)
@@ -12,6 +12,13 @@ import {useRouter} from "next/router";
 import {downloadFile, getAIMods, getAudioFile, getMusics} from "../api/file.api";
 import Table from "../components/table/table";
 import {Tooltip} from "react-tooltip";
+import {serverSideTranslations} from "next-i18next/serverSideTranslations";
+
+export const getServerSideProps = async ({ locale }) => ({
+    props: {
+        ...(await serverSideTranslations(locale, ["common", "error", "success"])),
+    },
+});
 
 const Assets = () => {
     const domain = process.env.NEXT_PUBLIC_DOMAIN;

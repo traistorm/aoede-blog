@@ -1,9 +1,17 @@
 import Head from "next/head";
 import React, {useEffect, useState} from "react";
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 import DefaultLayout from "../layout/defaultlayout/default-layout";
 import Twitch from "./twitch";
 import Container from "../components/container";
+
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+
+export const getServerSideProps = async ({ locale }) => ({
+    props: {
+        ...(await serverSideTranslations(locale, ["common", "error", "success"])),
+    },
+});
 
 export default function Tournament() {
     const domain = process.env.NEXT_PUBLIC_DOMAIN;

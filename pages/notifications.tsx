@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from "react";
 import Head from "next/head";
 import Container from "../components/container";
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 import styles from "./notification.module.scss";
 import classNames from "classnames/bind";
 const cx = classNames.bind(styles)
@@ -13,6 +13,14 @@ import {useDispatch, useSelector} from "react-redux";
 import {setUser} from "../redux/action";
 import {calculateElapsedTimeAsString} from "../utils/dateUtils";
 import {useRouter} from "next/router";
+
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+
+export const getServerSideProps = async ({ locale }) => ({
+    props: {
+        ...(await serverSideTranslations(locale, ["common", "error", "success"])),
+    },
+});
 
 const Notifications = () => {
     const domain = process.env.NEXT_PUBLIC_DOMAIN;

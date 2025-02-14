@@ -3,12 +3,19 @@ import DefaultLayout from "../layout/defaultlayout/default-layout";
 import Head from "next/head";
 import {getAllTwitchChanel} from "../api/twitch-chanel.api";
 import Link from "next/link";
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 import DropdownSingle from "../components/ui/dropdown-single";
 import {Option} from "../model/component";
 import { Tooltip } from "react-tooltip";
 import "react-tooltip/dist/react-tooltip.css";
 
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+
+export const getServerSideProps = async ({ locale }) => ({
+    props: {
+        ...(await serverSideTranslations(locale, ["common", "error", "success"])),
+    },
+});
 
 interface TwitchProps {
 }

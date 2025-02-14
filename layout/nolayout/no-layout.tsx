@@ -4,7 +4,7 @@ import {setUser} from "../../redux/action";
 import {useRouter} from "next/router";
 import {useDispatch} from "react-redux";
 import {Alert, Stack} from "@mui/material";
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 import classNames from "classnames/bind";
 import styles from "../defaultlayout/default.layout.module.scss";
 const cx = classNames.bind(styles)

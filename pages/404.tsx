@@ -4,6 +4,14 @@ import Image from "next/image";
 import Head from "next/head";
 import DefaultLayout from "../layout/defaultlayout/default-layout";
 
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+
+export const getStaticProps = async ({ locale }) => ({
+    props: {
+        ...(await serverSideTranslations(locale, ["common", "error", "success"])),
+    },
+});
+
 export default function Custom404() {
     const domain = process.env.NEXT_PUBLIC_DOMAIN;
     return (

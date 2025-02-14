@@ -1,0 +1,198 @@
+{
+  "SignUp": {
+    "PasswordNotMatch": "Passwords do not match",
+    "signUpSuccess": "Account registration successful",
+    "PasswordWeak": "Password must be at least 8 characters, with an uppercase letter and a special character",
+    "UsernameMin5CharactersAndOneChar": "Username must be at least 5 characters long and contain at least 1 valid character",
+    "MissingSignUpInfo": "Registration information not fully entered",
+    "JustSignUpSuccess": "You have successfully registered! Please login to experience",
+    "newPasswordMatchCurrentPassword": "Password must be different from current password",
+    "AlreadyAMember": "If you're already a member, log in easily now.",
+    "Login": "Login",
+    "SignUpMessage": "Sign up for an account here to post, comment, and more.",
+    "SignUp": "Sign up",
+    "DontHaveAccount": "If you don't have an account, sign up here.",
+    "ForgetPassword": "Forgot your password?",
+    "AlreadyHaveAccount": "If you already have an account, log in here."
+  },
+  "Login": {
+    "MissingLoginInfo": "Missing login information",
+    "loginFailed": "Login failed, check username and password again"
+  },
+  "form": {
+    "requiredField": "This field is required",
+    "minLength": "Must be at least ${variable} characters",
+    "maxLength": "Must be at most ${variable} characters"
+  },
+  "blog": {
+    "changePasswordPopup": {
+      "changePasswordTitle": "Change password",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "newPasswordRe": "New password repeat",
+      "changePasswordButton": "Change password",
+      "changePasswordSuccess": "Password updated successfully",
+      "changePasswordError": "Oops! Looks like something broke. Don't worry, it's not you—it's us. Please try again!",
+      "newPasswordMatchCurrentPassword": "Password must be different from current password"
+    },
+    "navbar": {
+      "home": "Home",
+      "article": "Article",
+      "contact": "Contact",
+      "login": "Login",
+      "createPost": "Create article",
+      "adminDashboard": "Admin dashboard",
+      "imageManager": "Image manager",
+      "logout": "Logout",
+      "changePassword": "Change password",
+      "snow": "snow",
+      "twitch": "Twitch",
+      "tournament": "Tournament",
+      "adminManager": "Admin manager",
+      "notification": "Notification"
+    },
+    "footer": {
+      "previous": "Previous",
+      "next": "Next",
+      "viewOtherPosts": "View other posts"
+    },
+    "description": {
+      "blog": {
+        "tacticsSkillsAndMore": "Tactics, skills and more...",
+        "readWhatYouLikeHere": "Read what you like here!"
+      },
+      "home": {
+        "helloHopeYouFindSomethingInteresting": "Hi! Dive in and uncover something fascinating..."
+      },
+      "contact": {
+        "weWouldLoveToHearFromYou": "We’d Love to Hear From You",
+        "letUsKnowHowWeCanHelpYou": "Let us know how we can help you"
+      },
+      "article": {
+        "search": "Did you find what you needed?",
+        "selectCategory": "Pick a Category",
+        "notFoundArticle": "Oops! We couldn’t find the article!",
+        "notFoundArticleGoHome": "Go Back to Home"
+      },
+      "author": {
+        "notFoundAuthor": "Oops! We couldn’t find the author!"
+      }
+    }
+  },
+  "contact": {
+    "submitContactSuccess": "Thank you for your feedback! We appreciate your help in making us better!",
+    "submitContactError": "Oops! Looks like something broke. Don't worry, it's not you—it's us. Please try again!",
+    "GiveUsAShout": "Give Us a Shout!",
+    "HaveQuestion": "Have a question or need assistance? Feel free to reach out through the form, email, or phone",
+    "LetConnect": "Let's connect and keep the conversation going!",
+    "YourName": "What should we call you?",
+    "YourEmail": "Your Email",
+    "Content": "What would you like to share?",
+    "sendButton": "Send it over!"
+  },
+  "author": {
+    "saveProfileButton": "Save",
+    "cancelEditProfileButton": "Cancel",
+    "placeholderFullName": "Full name",
+    "placeholderBio": "Bio",
+    "updateProfileSuccess": "Profile update successful",
+    "updateAvatarSuccess": "Avatar update successful",
+    "updateAvatarFail": "Oops! Looks like something broke. Don't worry, it's not you—it's us. Please try again!",
+    "updateProfileFail": "Oops! Looks like something broke. Don't worry, it's not you—it's us. Please try again!",
+    "editProfileButton": "Edit profile",
+    "saveAvatarButton": "Save avatar"
+  },
+  "adminDashboard": {
+    "blogTraffic": "Blog traffic",
+    "noTrafficToday": "No traffic in this date",
+    "description": {
+      "blogTraffic": "Blog traffic information",
+      "articleInformation": "Article information",
+      "totalPost": "Total posts",
+      "highestViewsForArticles": "Highest views for articles",
+      "articleTitle": "Article title",
+      "viewCount": "View count",
+      "articleViewCount": "Article view count",
+      "visitDataByCountry": "Visit data by country",
+      "visitCountDate": "Daily visit count",
+      "totalVisit": "Total visit",
+      "visitCountDateChartInformation": "Visit information",
+      "visitCountDateChartTitle": "Daily visit count",
+      "visitCountTitle": "Visit count",
+      "dateTitle": "Date"
+    },
+    "report": {
+      "totalReport": "Total post report",
+      "reportPostTitle": "Report Statistics for Articles",
+      "reportCount": "Report count",
+      "postTitle": "Post title",
+      "reportPostChartTitle": "Post report"
+    }
+  },
+  "twitch": {
+    "title": "Hey, come on in and let’s uncover some cool stuff",
+    "selectViews": "Select number of displays"
+  },
+  "tournament": {
+    "noTournament": "No tournaments, but you're still a champion in your dreams"
+  },
+  "userManager": {
+    "fullName": "Full name",
+    "username": "Username",
+    "status": "Status",
+    "userActive": "Active",
+    "userInactive": "Inactive",
+    "action": "Action",
+    "deleteUser": "Delete user",
+    "resetPassword": "Reset password",
+    "viewUser": "View user profile",
+    "deleteUserSuccess": "Delete user successfully",
+    "resetPasswordUserSuccess": "Reset password user successfully",
+    "usersList": "List of users",
+    "inactiveUser": "Inactive user",
+    "inactiveUserSuccess": "Inactive user successfully",
+    "activeUser": "Active user",
+    "activeUserSuccess": "Active user successfully",
+    "role": "Role",
+    "roleAdmin": "Admin",
+    "roleUser": "User"
+  },
+  "imageManager": {
+    "copyButton": "Copy",
+    "imageListUploaded": "List of uploaded images",
+    "copiedLink": "Copied link",
+    "deleteImageSuccess": "Delete image success",
+    "fileName": "File name",
+    "imageType": "Image type",
+    "status": "Status",
+    "usedYes": "Used",
+    "usedNo": "Not used",
+    "action": "Action",
+    "deleteImage": "Delete image",
+    "previewImage": "Preview image"
+  },
+  "article": {
+    "savePostSuccess": "Post updated successfully",
+    "savePostFailed": "Post updated failed",
+    "createPostSuccess": "Post created successfully",
+    "createPostFailed": "Post created failed"
+  },
+  "table": {
+    "no": "No",
+    "pagination": {
+      "previous": "Prev",
+      "next": "Next"
+    }
+  },
+  "notification": {
+    "notificationTitle": "Latest Updates and Notifications"
+  },
+  "assets": {
+    "playMusicBtn": "Play",
+    "downloadMusicBtn": "Download",
+    "thisSiteDeveloping": "\uD83D\uDE80 This page is still evolving—content is not fully complete yet, but greatness is on the way! ✨",
+    "downloadMusicTitle": "Jam to AoE Tunes - Download & Conquer!\" \uD83C\uDFB6⚔\uFE0F",
+    "downloadAIMode": "Unleash the fury! Download aggressive AI mods and face the ultimate challenge! \uD83E\uDD16\uD83D\uDD25",
+    "downloadAssets": "Click here to download musics, mods, ,,,"
+  }
+}

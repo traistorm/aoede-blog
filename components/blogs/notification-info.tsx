@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import 'bootstrap-icons/font/bootstrap-icons.css';
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 import {fetchNumberNotification} from "../../api/notification.api";
 import {useDispatch, useSelector} from "react-redux";
 import {RootState} from "../../model/model";

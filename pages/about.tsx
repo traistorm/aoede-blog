@@ -6,6 +6,14 @@ import Contact from "./contact";
 import {useState} from "react";
 import {User} from "../model/model";
 
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+
+export const getServerSideProps = async ({ locale }) => ({
+    props: {
+        ...(await serverSideTranslations(locale, ["common", "error", "success"])),
+    },
+});
+
 export default function About({ settings }) {
     const [authors, setAuthors] = useState<User[]>([
         {id: 1, fullName: "Traistorm", avatarUrl: "https://static.vecteezy.com/system/resources/previews/027/245/487/non_2x/male-3d-avatar-free-png.png"},

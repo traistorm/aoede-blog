@@ -33,7 +33,7 @@ import { Pie } from 'react-chartjs-2';
 import { Bar } from 'react-chartjs-2';
 import type { DatePickerProps } from 'antd';
 import dynamic from "next/dynamic";
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 const DatePicker = dynamic(() => import("antd/lib/date-picker"), { ssr: false });
 import dayjs from 'dayjs';
 import classNames from "classnames/bind";

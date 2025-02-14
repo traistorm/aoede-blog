@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from "react";
 import useFormValidate from "../../hook/use-form-validate";
-import {useTranslation} from "react-i18next";
+import {useTranslation} from "next-i18next";
 
 interface ChangePasswordPopupProps {
     isOpen: boolean;
