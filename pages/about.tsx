@@ -4,9 +4,11 @@ import Link from "next/link";
 import DefaultLayout from "../layout/defaultlayout/default-layout";
 import Contact from "./contact";
 import {useState} from "react";
-import {User} from "../model/model";
+import {RootState, User} from "../model/model";
 
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import {useSelector} from "react-redux";
+import {useRouter} from "next/router";
 
 export const getServerSideProps = async ({ locale }) => ({
     props: {
@@ -15,10 +17,24 @@ export const getServerSideProps = async ({ locale }) => ({
 });
 
 export default function About({ settings }) {
+    const router = useRouter();
+    const user = useSelector((state: RootState) => state.user);
+
     const [authors, setAuthors] = useState<User[]>([
         {id: 1, fullName: "Traistorm", avatarUrl: "https://static.vecteezy.com/system/resources/previews/027/245/487/non_2x/male-3d-avatar-free-png.png"},
         {id: 2, fullName: "Traistorm", avatarUrl: "https://cdn3d.iconscout.com/3d/premium/thumb/boy-3d-icon-download-in-png-blend-fbx-gltf-file-formats--young-male-man-people-character-avatar-pack-avatars-icons-5618502.png?f=webp"},
         {id: 3, fullName: "Traistorm", avatarUrl: "https://cdn3d.iconscout.com/3d/premium/thumb/woman-avatar-3d-icon-download-in-png-blend-fbx-gltf-file-formats--profile-character-pack-avatars-icons-5187873.png?f=webp"}])
+
+    if (user === null) {
+        // Trang dang phat trien, chuyen nguoi dung toi trang /home
+        router.push('/');
+        return null;
+    }
+    if (user && !user?.isAdmin) {
+        // Trang dang phat trien, chuyen nguoi dung toi trang /home
+        router.push('/');
+        return null;
+    }
     return (
         <Container>
             <h1 className="text-brand-primary mb-3 mt-2 text-center text-3xl font-semibold tracking-tight dark:text-white lg:text-4xl lg:leading-snug">

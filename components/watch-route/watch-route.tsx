@@ -21,7 +21,7 @@ const WatchRoute = () => {
         };
     }, [router]); // Hook này sẽ được gọi mỗi khi router thay đổi
 
-    return null; // Component này không cần render gì cả
+    return null;
 };
 
 export default WatchRoute;
