@@ -27,7 +27,7 @@ import {useSelector} from "react-redux";
 import {useRouter} from "next/router";
 import styles from "./admin.dashboard.module.scss";
 const cx = classNames.bind(styles)
-import { RootState } from "../../model/model";
+import {ArticleViewCountDTO, RootState} from "../../model/model";
 
 import { Pie } from 'react-chartjs-2';
 import { Bar } from 'react-chartjs-2';
@@ -69,7 +69,7 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
     const [totalVisit, setTotalVisit] = useState(0);
     const [dateFilter, setDateFilter] = useState(null);
     const [selectedDate, setSelectedDate] = useState(dayjs());
-    const [articleViewData, setArticleViewData] = useState([]);
+    const [articleViewData, setArticleViewData] = useState<ArticleViewCountDTO>();
     const [reportPostData, setReportPostData] = useState([]);
     const [reportCount, setReportCount] = useState(0);
 
@@ -198,11 +198,11 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
     };
 
     const chartArticleViewData = {
-        labels: articleViewData.map(item => item.shortTitle),  // Lấy tên bài viết từ title
+        labels: articleViewData?.articles?.map(item => item.shortTitle),  // Lấy tên bài viết từ title
         datasets: [
             {
                 label: tTranslation("adminDashboard.description.articleViewCount"),
-                data: articleViewData.map(item => item.viewCount),  // Số lượt xem từ viewCount
+                data: articleViewData?.articles?.map(item => item.viewCount),  // Số lượt xem từ viewCount
                 backgroundColor: 'rgba(75, 192, 192, 0.2)',  // Màu nền cho các cột
                 borderColor: 'rgba(75, 192, 192, 1)',        // Màu viền cho các cột
                 borderWidth: 1,                              // Độ dày của viền
@@ -475,7 +475,7 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
                             {tTranslation("adminDashboard.description.visitCountDateChartInformation")}
                         </div>
                         <div className="text-xl font-bold mb-5">
-                            {tTranslation("adminDashboard.description.totalVisit")}: 98
+                            {tTranslation("adminDashboard.description.totalVisit")}: {totalVisit}
                         </div>
                         <div className={cx("chart-visit-count-date-container")}>
                             <Line data={chartVisitCountDate} options={optionsVisitCountDate}/>
@@ -486,7 +486,7 @@ const AdminDashboard: NextPageWithLayout<AdminDashboardProps> = ({}) => {
                             {tTranslation("adminDashboard.description.articleInformation")}
                         </div>
                         <div className="text-xl font-bold mb-5">
-                            {tTranslation("adminDashboard.description.totalPost")}
+                            {tTranslation("adminDashboard.description.totalPost")} : {articleViewData?.totalPost}
                         </div>
                         <div className={cx("chart-article-view-container")}>
                             <Bar data={chartArticleViewData} options={optionsArticleView}/>

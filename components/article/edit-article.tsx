@@ -189,7 +189,7 @@ const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCrea
             <div className="text-center space-x-2">
                 <Button
                     type="primary"
-                    label={isEditArticle ? 'Save Article' : 'Create Article'}
+                    label={isEditArticle ? tTranslation("createArticle.saveArticle") : tTranslation("createArticle.createArticle")}
                     onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
                         if (isEditArticle) {
                             saveArticle(e);
@@ -225,7 +225,7 @@ const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCrea
                         <div className="col-span-2 md:col-span-1 flex items-center">
                             <label
                                 className="block font-medium text-gray-700 dark:text-gray-200 w-fit md:text-right mr-4">
-                                Categories
+                                {tTranslation("createArticle.categories")}
                             </label>
                         </div>
                         <div className="col-span-4 md:col-span-5">
@@ -243,7 +243,7 @@ const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCrea
                                         setSelectedOptions={setSelectedCategories}
                                         errors={errors}
                                         options={categoryOptions}
-                                        placeholder="Select an article category"
+                                        placeholder={tTranslation('createArticle.selectCategory')}
                                     />
                                 )}
                                 dependencies={[selectedCategories, categoryOptions, errors]} // Truyền mảng dependencies
@@ -263,7 +263,7 @@ const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCrea
                         <div className="col-span-2 md:col-span-1 flex items-center">
                             <label
                                 className="block font-medium text-gray-700 dark:text-gray-200 w-fit md:text-right mr-4">
-                                Author
+                                {tTranslation("createArticle.author")}
                             </label>
                         </div>
                         <div className="col-span-4 md:col-span-5">
@@ -278,7 +278,7 @@ const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCrea
                                         valueField={"id"}
                                         displayField={"fullName"}
                                         options={authorOptions}
-                                        placeholder={tTranslation('twitch.selectViews')}
+                                        placeholder={tTranslation('createArticle.selectAuthor')}
                                         selectedOption={selectedAuthor}
                                         setSelectedOption={setSelectedAuthor}
                                         errors={{}}/>
@@ -301,7 +301,7 @@ const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCrea
                         <div className="col-span-2 md:col-span-1 flex items-center">
                             <label
                                 className="block font-medium text-gray-700 dark:text-gray-200 w-fit md:text-right mr-4">
-                                Title
+                                {tTranslation("createArticle.title")}
                             </label>
                         </div>
                         <div className="col-span-4 md:col-span-5">
@@ -317,7 +317,7 @@ const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCrea
                             />*/}
                             <input
                                 type="input"
-                                placeholder="Enter artilce's title"
+                                placeholder={tTranslation('createArticle.enterArticleTitle')}
                                 value={values?.title}
                                 {...register('title', 'input', initDataFrom.rules.title)}
                                 className={`w-full px-4 py-3 border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
@@ -341,7 +341,7 @@ const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCrea
                         <div className="col-span-2 md:col-span-1 flex items-center">
                             <label
                                 className="block font-medium text-gray-700 dark:text-gray-200 w-fit md:text-right mr-4">
-                            Date posted
+                                {tTranslation("createArticle.datePosted")}
                             </label>
                         </div>
                         <div className="col-span-4 md:col-span-5">
@@ -376,7 +376,7 @@ const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCrea
                         <div className="col-span-2 md:col-span-1 flex items-center">
                             <label
                                 className="block font-medium text-gray-700 dark:text-gray-200 w-fit md:text-right mr-4">
-                                Thumbnail
+                                {tTranslation("createArticle.thumbnail")}
                             </label>
                         </div>
                         <div className="col-span-4 md:col-span-5">
@@ -390,7 +390,7 @@ const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCrea
                                         {...props}
                                         setAlertDataFunction={setAlertDataFunction}
                                         value={values?.thumbnailImage}
-                                        placeholder="Choose a thumbnail"
+                                        placeholder={tTranslation("createArticle.chooseAThumbnail")}
                                         error={errors?.thumbnailImage}
                                         field="thumbnailImageUrl"
                                         setValues={setValues}
@@ -408,7 +408,13 @@ const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCrea
                             )}
                         </div>
                     </div>
-                    <article className={"mx-auto max-w-screen-md grid grid-cols-6 md:grid-cols-6"}>
+                    <div className={"mx-auto max-w-screen-md grid grid-cols-6 md:grid-cols-6"}>
+                        <div className="col-span-2 md:col-span-1 flex items-center mb-5">
+                            <label
+                                className="block font-medium text-gray-700 dark:text-gray-200 w-fit md:text-right mr-4">
+                                {tTranslation("createArticle.content")}
+                            </label>
+                        </div>
                         <div className={"col-span-6"}>
                             <ControllerValidate
                                 name="content"
@@ -432,6 +438,7 @@ const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCrea
                                             forced_root_block: 'div', // Thay thế <p> bằng <div> để tránh khoảng cách lớn khi Enter
                                             force_br_newlines: true,
                                             force_p_newlines: false,
+                                            placeholder: ''
                                         }}
                                         onEditorChange={handleEditorChange}
                                     />
@@ -451,7 +458,7 @@ const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCrea
                                 </div>
                             )}
                         </div>
-                    </article>
+                    </div>
                 </div>
             </Container>
         </>

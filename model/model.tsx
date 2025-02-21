@@ -56,6 +56,8 @@ export interface Post {
     categories?: Category[];
 
     datePosted?: number;
+
+    shortTitle?: string;
 }
 
 export interface Category {
@@ -114,4 +116,10 @@ export interface Notification {
     created?: number;
 
     href?: string;
+}
+
+export interface ArticleViewCountDTO {
+    totalPost?: number;
+
+    articles?: Post[];
 }

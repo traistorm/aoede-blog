@@ -22,7 +22,7 @@ export const getServerSideProps = async ({ locale }) => ({
 export default function CreateArticle({setAlertDataFunction, handleErrorFunction}) {
     const domain = process.env.NEXT_PUBLIC_DOMAIN; // Lấy giá trị từ biến môi trường
     const [post, setPost] = useState({});
-    const { t, i18n } = useTranslation('translation');
+    const { t: tTranslation } = useTranslation();
     const router = useRouter();
     const user = useSelector((state: RootState) => state.user);
 
@@ -86,7 +86,7 @@ export default function CreateArticle({setAlertDataFunction, handleErrorFunction
                 <ContainerPage>
                     <div className="text-center mb-5">
                         <p className="playpen-sans-font text-center text-xl font-semibold tracking-tight dark:text-white lg:text-2xl lg:leading-snug">
-                            Your Space to Create a Blog Post Begins Here!
+                            {tTranslation("createArticle.titlePage")}
                         </p>
                     </div>
                     <EditArticle post={post} setAlertDataFunction={setAlertDataFunction} callBackCreatePost={callBackCreatePost} />

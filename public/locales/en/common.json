@@ -107,26 +107,26 @@
     "noTrafficToday": "No traffic in this date",
     "description": {
       "blogTraffic": "Blog traffic information",
-      "articleInformation": "Article information",
-      "totalPost": "Total posts",
-      "highestViewsForArticles": "Highest views for articles",
-      "articleTitle": "Article title",
-      "viewCount": "View count",
+      "articleInformation": "Article Statistics",
+      "totalPost": "Total Articles",
+      "highestViewsForArticles": "Most Viewed Articles",
+      "articleTitle": "Article Titles",
+      "viewCount": "Number of Views",
       "articleViewCount": "Article view count",
       "visitDataByCountry": "Visit data by country",
-      "visitCountDate": "Daily visit count",
-      "totalVisit": "Total visit",
-      "visitCountDateChartInformation": "Visit information",
-      "visitCountDateChartTitle": "Daily visit count",
-      "visitCountTitle": "Visit count",
-      "dateTitle": "Date"
+      "visitCountDate": "Visitor Statistics Per Day",
+      "totalVisit": "Total Visits",
+      "visitCountDateChartInformation": "Visitor Statistics",
+      "visitCountDateChartTitle": "Visitor Statistics Per Day",
+      "visitCountTitle": "Visits",
+      "dateTitle": "Days"
     },
     "report": {
-      "totalReport": "Total post report",
-      "reportPostTitle": "Report Statistics for Articles",
-      "reportCount": "Report count",
-      "postTitle": "Post title",
-      "reportPostChartTitle": "Post report"
+      "totalReport": "Total Reported Articles",
+      "reportPostTitle": "Article Report Statistics",
+      "reportCount": "Number of Reports",
+      "postTitle": "Article Titles",
+      "reportPostChartTitle": "Article report"
     }
   },
   "twitch": {
@@ -169,7 +169,8 @@
     "usedNo": "Not used",
     "action": "Action",
     "deleteImage": "Delete image",
-    "previewImage": "Preview image"
+    "previewImage": "Preview image",
+    "chooseAnImage": "Choose an image"
   },
   "article": {
     "savePostSuccess": "Post updated successfully",
@@ -200,5 +201,20 @@
   },
   "language": {
     "changeLanguageBtn": "Change language"
+  },
+  "createArticle": {
+    "titlePage": "Your Space to Create a Blog Post Begins Here!",
+    "chooseAThumbnail": "Choose a thumbnail",
+    "selectAuthor": "Select Author",
+    "selectCategory": "Select an article category",
+    "enterArticleTitle": "Enter article's title",
+    "content": "Content",
+    "createArticle": "Create Article",
+    "saveArticle": "Save Article",
+    "categories": "Categories",
+    "author": "Author",
+    "title": "Title",
+    "datePosted": "Date posted",
+    "thumbnail": "Thumbnail"
   }
 }

@@ -56,6 +56,7 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
     const [categoryOptions, setCategoryOptions] = useState([])
     const [selectedCategories, setSelectedCategories] = useState([]);
     const { callApi, toggleApiCall } = useApiContext();
+    const { t: tTranslation } = useTranslation();
     const user = useSelector((state: RootState) => state.user);
     const {
         values,
@@ -295,7 +296,7 @@ export default function CreatePost({setAlertDataFunction, handleErrorFunction}) 
                         <UploadImage
                             setAlertDataFunction={setAlertDataFunction}
                             value={values?.thumbnailImage}
-                            placeholder="Choose a thumbnail"
+                            placeholder={tTranslation("createArticle.chooseAThumbnail")}
                             error={errors?.thumbnailImage}
                             field={"thumbnailImageUrl"}
                             setValues={setValues}

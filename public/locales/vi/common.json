@@ -167,7 +167,8 @@
     "usedNo": "Chưa sử dụng",
     "action": "Hành động",
     "deleteImage": "Xóa ảnh",
-    "previewImage": "Xem trước ảnh"
+    "previewImage": "Xem trước ảnh",
+    "chooseAnImage": "Chọn hình ảnh"
   },
   "article": {
     "savePostSuccess": "Cập nhật bài viết thành công",
@@ -197,5 +198,20 @@
   },
   "language": {
     "changeLanguageBtn": "Đổi ngôn ngữ"
+  },
+  "createArticle": {
+    "titlePage": "Không gian của bạn để bắt đầu tạo bài viết!",
+    "chooseAThumbnail": "Chọn hình xem trước",
+    "selectAuthor": "Chọn tác giả",
+    "selectCategory": "Chọn một danh mục bài viết",
+    "enterArticleTitle": "Nhập tiêu đề bài viết",
+    "content": "Nội dung",
+    "createArticle": "Tạo bài viết",
+    "saveArticle": "Lưu bài viết",
+    "categories": "Danh mục",
+    "author": "Tác giả",
+    "title": "Tiêu đề",
+    "datePosted": "Ngày đăng",
+    "thumbnail": "Hình thu nhỏ"
   }
 }

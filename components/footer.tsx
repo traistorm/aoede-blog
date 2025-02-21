@@ -119,6 +119,7 @@ export default function Footer(props) {
                   )}
               </div>
               <Tooltip className="z-50" id={`tooltip-switch-theme`}/>
+
           </div>
       </Container>
   );

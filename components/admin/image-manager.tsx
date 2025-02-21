@@ -156,7 +156,7 @@ export default function ImageManager({ setAlertDataFunction, handleErrorFunction
                                 <UploadImage
                                     setAlertDataFunction={setAlertDataFunction}
                                     value={null}
-                                    placeholder="Choose a Image"
+                                    placeholder={tTranslation("imageManager.chooseAnImage")}
                                     error={null}
                                     field="thumbnailImageUrl"
                                     onFocus={() => {
