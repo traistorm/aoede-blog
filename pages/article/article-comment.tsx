@@ -123,7 +123,9 @@ export default function ArticleComment({comments, user, submittingComment, submi
                                 )}
                             </div>
                             <button
-                                onClick={submitComment}
+                                onClick={() => submitComment(values.comment, {
+                                    onSuccess: () => reloadForm()
+                                })}
                                 disabled={!isValid() || submittingComment}
                                 className={`cursor-pointer w-28 p-2 font-semibold text-white transition-colors bg-gray-900 rounded-md hover:bg-gray-800 focus:outline-none focus:ring-offset-2 focus:ring focus:ring-gray-200  dark:bg-white dark:text-black
                                                         ${!isValid() || submittingComment ? 'opacity-50 cursor-not-allowed' : ''}`}>
@@ -134,7 +136,7 @@ export default function ArticleComment({comments, user, submittingComment, submi
                 ) : (
                     <>
                         <div className="mx-auto max-w-screen-md">
-                            <Link href={`/login.tsx`}
+                            <Link href={`/login`}
                                   className="text-blue-600 underline hover:text-blue-800">
                                 Sign in to let us know what you think!
                             </Link>

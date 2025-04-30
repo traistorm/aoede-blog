@@ -176,7 +176,9 @@
     "savePostSuccess": "Post updated successfully",
     "savePostFailed": "Post updated failed",
     "createPostSuccess": "Post created successfully",
-    "createPostFailed": "Post created failed"
+    "createPostFailed": "Post created failed",
+    "postCommentSuccess": "Post comment success",
+    "postCommentFailed": "Post comment failed"
   },
   "table": {
     "no": "No",
@@ -216,5 +218,9 @@
     "title": "Title",
     "datePosted": "Date posted",
     "thumbnail": "Thumbnail"
+  },
+  "comment": {
+    "postCommentSuccess": "Post comment success",
+    "postCommentFailed": "Post comment failed"
   }
 }

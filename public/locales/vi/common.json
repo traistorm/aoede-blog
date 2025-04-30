@@ -172,7 +172,9 @@
   },
   "article": {
     "savePostSuccess": "Cập nhật bài viết thành công",
-    "savePostFailed": "Cập nhật bài viết thất bại"
+    "savePostFailed": "Cập nhật bài viết thất bại",
+    "postCommentSuccess": "Thêm bình luận thành công",
+    "postCommentFailed": "Thêm bình luận thất bại"
   },
   "table": {
     "no": "STT",
@@ -213,5 +215,9 @@
     "title": "Tiêu đề",
     "datePosted": "Ngày đăng",
     "thumbnail": "Hình thu nhỏ"
+  },
+  "comment": {
+    "postCommentSuccess": "Thêm bình luận thành công",
+    "postCommentFailed": "Thêm bình luận thất bại"
   }
 }

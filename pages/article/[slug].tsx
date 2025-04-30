@@ -98,20 +98,33 @@ export default function PostDetail ({setAlertDataFunction}) {
 
     }
 
-    const submitComment = () => {
-        // Build comment
-        /*let comment = {
-            content: values.comment as string,
+    const submitComment = (
+        commentValue: string,
+        { onSuccess, onError }: { onSuccess?: () => void; onError?: (err: any) => void } = {}
+    ) => {
+        const comment = {
+            content: commentValue,
             postId: post.id,
-            userId: user.id
-        }
+            userId: user.id,
+        };
+
         setSubmittingComment(true);
-        createComment(comment).then((res) => {
-            setSubmittingComment(false);
-            setComments(prevComments  => [...prevComments, res]);
-            reloadForm();
-        })*/
-    }
+
+        createComment(comment)
+            .then((res) => {
+                setComments((prevComments) => [...prevComments, res]);
+                setAlertDataFunction("success", tTranslation("comment.postCommentSuccess"));
+                if (onSuccess) onSuccess(); // hoặc onSuccess?.();
+            })
+            .catch((err) => {
+                // console.error("Error submitting comment:", err);
+                setAlertDataFunction("error", tTranslation("comment.postCommentFailed") || "Comment failed!");
+                if (onError) onError(err); // hoặc onError?.(err);
+            })
+            .finally(() => {
+                setSubmittingComment(false);
+            });
+    };
 
     const copyLinkThisPost = () => {
         let postUrl = `${domain}/article/${router.query.slug}`
@@ -356,7 +369,7 @@ export default function PostDetail ({setAlertDataFunction}) {
                                                         <div className="flex items-center space-x-2 text-sm">
                                                             <time
                                                                 className="truncate text-sm"
-                                                                dateTime={post?.created.toString() || post.created.toString()}>
+                                                                dateTime={post?.created?.toString()}>
                                                                 {formatDatePattern(post?.created, "MMMM dd, yyyy")}
                                                             </time>
                                                             <span
