@@ -1,7 +1,7 @@
 import DefaultLayout from "../../layout/defaultlayout/default-layout";
 import {useRouter} from "next/router";
 import React, {useEffect, useState} from "react";
-import {getCategoryCombobox, getPostByTitle, getPostSuggest, updatePost} from "../../api/blogs.api";
+import {getCategoryCombobox, getPostByTitle, getPostSuggest, updatePost} from "../../services/blogs.api";
 import Container from "../../components/container";
 import CategoryLabel from "../../components/category";
 import Link from "next/link";
@@ -9,7 +9,7 @@ import {formatDatePattern} from "../../utils/dateUtils";
 import Image from "next/image";
 import AuthorCard from "../../components/author-card";
 import {useTranslation} from "next-i18next";
-import {createComment, getCommentsForPost} from "../../api/comment.api";
+import {createComment, getCommentsForPost} from "../../services/comment.api";
 import 'react-quill/dist/quill.snow.css';
 import dynamic from "next/dynamic";
 import {useSelector} from "react-redux";
@@ -29,7 +29,7 @@ import {toZonedTime} from "date-fns-tz";
 import {format} from "date-fns";
 import ArticleComment from "./article-comment";
 import EditArticle from "../../components/article/edit-article";
-import {reportPost} from "../../api/report.api";
+import {reportPost} from "../../services/report.api";
 import {serverSideTranslations} from "next-i18next/serverSideTranslations";
 
 export const getServerSideProps  = async ({ locale }) => ({
@@ -142,7 +142,7 @@ export default function PostDetail ({setAlertDataFunction}) {
             setTooltipReportText("Report this article");
         }, 2000);
         reportPost(post.id).then((res) => {
-            // Call api report post
+            // Call services report post
         }, (err) => {
         })
     }

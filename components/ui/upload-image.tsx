@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {uploadFile} from "../../api/file.api";
+import {uploadFile} from "../../services/file.api";
 import GradientCircularProgress from "../loading/gradient-circular-progress"
 import {useTheme} from "next-themes";
 

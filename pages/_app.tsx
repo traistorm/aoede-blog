@@ -10,6 +10,7 @@ import WatchRoute from "../components/watch-route/watch-route";
 import { AppProps } from "next/app";
 import { NextPageWithLayout } from "../layout/next-page-with-layout";
 import { appWithTranslation } from "next-i18next";
+import { Toaster } from "react-hot-toast";
 
 const App = ({ Component, pageProps }: AppProps) => {
     const router = useRouter();
@@ -22,6 +23,15 @@ const App = ({ Component, pageProps }: AppProps) => {
                 <ApiProvider>
                     <WatchRoute />
                     <MainLayout>{getLayout(<Component {...pageProps} />)}</MainLayout>
+                    <Toaster
+                        position="top-right"
+                        toastOptions={{
+                            style: {
+                                padding: "8px 12px",
+                                fontSize: "14px",
+                            },
+                        }}
+                    />
                 </ApiProvider>
             </Provider>
         </ThemeProvider>

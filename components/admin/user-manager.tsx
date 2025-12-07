@@ -9,7 +9,7 @@ import {Tooltip} from "react-tooltip";
 import {useSelector} from "react-redux";
 import {RootState} from "../../model/model";
 import router, {useRouter} from "next/router";
-import {activeUser, deleteUser, getUsers, inactiveUser, resetPassword} from "../../api/user.api";
+import {activeUser, deleteUser, getUsers, inactiveUser, resetPassword} from "../../services/user.api";
 import Link from "next/link";
 
 const cx = classNames.bind(styles);

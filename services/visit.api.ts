@@ -1,4 +1,3 @@
-import axios from "axios";
 import axiosInstance from "./axiosInstance";
 
 export const countVisit = async () => {
@@ -6,6 +5,6 @@ export const countVisit = async () => {
         const response = await axiosInstance.post('/api/visit/count-visit', {});
         return response.data;
     } catch (error) {
-        throw error;
+        console.log(error);
     }
 };

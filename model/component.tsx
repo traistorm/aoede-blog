@@ -1,25 +1,36 @@
+import {Observable} from "rxjs";
+
+export type FetchDataFn = (
+    body: any,
+    page: number,
+    size: number,
+    sort?: string
+) => Observable<any>;
+
+
 export interface Option {
     value: any;
 
     label: any;
 }
 
+export interface TableColumn {
+    key?: string;                      // Field trong data
+    label?: string;                    // Header hiển thị
+    body?: (row: any) => JSX.Element;  // Custom render cho cell
+    style?: React.CSSProperties;       // Style của cell
+}
+
 export interface TableProps {
     sttColumn?: boolean;
 
-    data: Array<Record<string, any>>; // Dữ liệu dưới dạng mảng các object
+    data: Array<Record<string, any>>;
 
-    columns: Array<{ key?: string; label?: string, body?: any, style?: any }>; // Định nghĩa cột
+    columns: TableColumn[];
 
-    withPagination?: boolean; // Bật/tắt pagination
+    fetchData: FetchDataFn;
 
-    itemsPerPage?: number; // Số mục hiển thị mỗi trang (mặc định 10)
-
-    page?: number; // Trang hiện tại (điều khiển từ bên ngoài)
-
-    onPageChange?: (page: number) => void; // Callback khi chuyển trang
-
-    totalPages?: number;
+    defaultBody?: Record<string, any>;
 }
 
 export interface Tab {

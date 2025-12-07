@@ -7,7 +7,7 @@ import classNames from "classnames/bind";
 const cx = classNames.bind(styles)
 import DefaultLayout from "../layout/defaultlayout/default-layout";
 import Link from "next/link";
-import {getUNotifications, maskAsReadNotification} from "../api/notification.api";
+import {getUNotifications, maskAsReadNotification} from "../services/notification.api";
 import {Notification, RootState} from "../model/model";
 import {useDispatch, useSelector} from "react-redux";
 import {setUser} from "../redux/action";

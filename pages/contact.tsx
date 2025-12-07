@@ -12,7 +12,7 @@ import useFormValidate from "../hook/use-form-validate";
 import ContainerPage from "../components/container-page";
 import {useTranslation} from "next-i18next";
 import Head from "next/head";
-import {createContact} from "../api/contact.api";
+import {createContact} from "../services/contact.api";
 
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 

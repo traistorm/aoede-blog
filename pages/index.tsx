@@ -5,10 +5,10 @@ import DefaultLayout from "../layout/defaultlayout/default-layout";
 import Container from "../components/container";
 import Link from "next/link";
 import {useEffect, useState} from "react";
-import {getPosts} from "../api/blogs.api";
+import {getPosts} from "../services/blogs.api";
 import PostList from "../components/post-list";
 import {useTranslation} from "next-i18next";
-import {countVisit} from "../api/visit.api";
+import {countVisit} from "../services/visit.api";
 const cx = classNames.bind(styles)
 
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";

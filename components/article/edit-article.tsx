@@ -13,8 +13,8 @@ import dayjs from "dayjs";
 import {toZonedTime} from "date-fns-tz";
 import {format} from "date-fns";
 import {Post} from "../../model/model";
-import {createPost, getCategoryCombobox, updatePost} from "../../api/blogs.api";
-import {getAuthorCombobox} from "../../api/user.api";
+import {createPost, getCategoryCombobox, updatePost} from "../../services/blogs.api";
+import {getAuthorCombobox} from "../../services/user.api";
 import Button from "../ui/button";
 import {Editor} from "@tinymce/tinymce-react";
 import {useRouter} from "next/router";
@@ -125,7 +125,7 @@ const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCrea
     const saveArticle = (e) => {
         // console.log(validateForm(e))
         if (validateForm(e)) {
-            // Call api save
+            // Call services save
             const originTitle = post.title;
             let data = {
                 ...post,
@@ -151,7 +151,7 @@ const EditArticle = ({setAlertDataFunction, post, callBackSavePost, callBackCrea
 
     const createArticle = (e) => {
         if (validateForm(e)) {
-            // Call api create
+            // Call services create
             let data = {
                 ...post,
                 ...values,

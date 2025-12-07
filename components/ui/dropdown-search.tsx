@@ -7,7 +7,7 @@ interface Option {
 }
 
 interface DropdownProps {
-    options: Option[];
+    options: any[];
 
     placeholder: string;
 
@@ -22,9 +22,13 @@ interface DropdownProps {
     onFocus?: () => void; // Hàm gọi khi focus
 
     onBlur?: () => void; // Hàm gọi khi blur
+
+    labelField?: string;
+
+    valueField?: string;
 }
 
-const DropdownSearch: React.FC<DropdownProps> = ({ options , placeholder, onChange, onFocus, onBlur, errors, selectedOptions, setSelectedOptions}) => {
+const DropdownSearch: React.FC<DropdownProps> = ({ options , placeholder, onChange, onFocus, onBlur, errors, selectedOptions, setSelectedOptions, labelField, valueField}) => {
     const [isOpen, setIsOpen] = useState<boolean>(false);
     const dropdownRef = useRef<HTMLDivElement | null>(null); // Reference để kiểm tra click ra ngoài
 
@@ -95,7 +99,7 @@ const DropdownSearch: React.FC<DropdownProps> = ({ options , placeholder, onChan
                     selectedOptions?.map((selected) => (
                         <div key={selected} className="flex items-center p-1 space-x-2 bg-gray-200 rounded-md dark:bg-gray-200">
                             <div className="whitespace-nowrap dark:text-black">
-                                {options.filter((option) => option.label === selected).map((option) => option.label)[0]}
+                                {options.filter((option) => option[labelField] === selected).map((option) => option[labelField])[0]}
                             </div>
                             <div className="cursor-pointer" onClick={() => {
                                 handleRemoveSelected(selected);
@@ -122,10 +126,10 @@ const DropdownSearch: React.FC<DropdownProps> = ({ options , placeholder, onChan
                     <label
                         key={option.value}
                         className="dark:text-black flex items-center justify-between p-2 hover:bg-gray-100 cursor-pointer"
-                        onClick={() => handleOptionChange(option.label)}
+                        onClick={() => handleOptionChange(option[labelField])}
                     >
-                        <span>{option.label}</span>
-                        {selectedOptions?.indexOf(option.label) !== -1 && (
+                        <span>{option[labelField]}</span>
+                        {selectedOptions?.indexOf(option[labelField]) !== -1 && (
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="h-6 w-6 text-green-500">
                                 <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                             </svg>

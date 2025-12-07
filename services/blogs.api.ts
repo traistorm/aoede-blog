@@ -12,7 +12,7 @@ export const getPosts = async (page, size, titleSearch, categoryIds) => {
             params: {},
         };
         return axios.get(
-            host + "/api/article/get-article?type=" + type + "&page=" + page, headers
+            host + "/services/article/get-article?type=" + type + "&page=" + page, headers
         );
     }*/
     let headers = {

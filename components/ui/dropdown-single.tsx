@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {Option} from "../../model/component";
+import {IoChevronDown, IoChevronUp, IoClose} from 'react-icons/io5';
 
 interface DropdownProps {
     valueField?: string;
@@ -7,7 +8,7 @@ interface DropdownProps {
     options: any[];
     placeholder: string;
     errors: any;
-    selectedOption: string | null;
+    selectedOption: string | number | null;
     setSelectedOption: (selectedOption: any) => void;
     onChange?: (selectedOption: string) => void; // Hàm gọi khi thay đổi
     onFocus?: () => void; // Hàm gọi khi focus
@@ -25,7 +26,7 @@ const DropdownSingle: React.FC<DropdownProps> = ({valueField, displayField, opti
     };
 
     const handleOptionChange = (value) => {
-        setSelectedOption(value); // Cập nhật giá trị đã chọn
+        setSelectedOption(value[valueField]); // Cập nhật giá trị đã chọn
         setIsOpen(false); // Đóng dropdown
 
         // Gọi onChange nếu có
@@ -67,7 +68,8 @@ const DropdownSingle: React.FC<DropdownProps> = ({valueField, displayField, opti
 
     useEffect(() => {
         // Cập nhật lại displayOptions mỗi khi selectedOption thay đổi
-        setDisplayOptions(options.filter((option) => option[valueField] !== selectedOption?.[valueField]));
+        console.log(selectedOption)
+        setDisplayOptions(options.filter((option) => option[valueField] !== selectedOption));
     }, [selectedOption, options]);
 
     return (
@@ -82,43 +84,44 @@ const DropdownSingle: React.FC<DropdownProps> = ({valueField, displayField, opti
             <button
                 onClick={toggleDropdown}
                 onFocus={handleFocus}
-                className="p-3 flex w-full h-full overflow-x-auto space-x-2 placeholder:text-gray-800"
+                className="p-3 flex w-full h-full overflow-x-auto space-x-2 placeholder:text-gray-800 items-center justify-between"
             >
-                {selectedOption ? (
-                    <div className="flex items-center rounded-md w-full">
-                        <div className="whitespace-nowrap dark:text-white">
-                            {options.find((option) => option?.[valueField] === selectedOption?.[valueField])?.[displayField]}
-                        </div>
-                        <div className="cursor-pointer w-full">
-                            <div className="flex justify-end">
-                                <div
-                                    onClick={handleRemoveSelected}
-                                    className="p-2 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-full"
-                                >
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        strokeWidth="1.5"
-                                        stroke="currentColor"
-                                        className="h-4 w-4 dark:text-white"
-                                    >
-                                        <path
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            d="M6 18 18 6M6 6l12 12"
-                                        />
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                ) : (
-                    <span className="text-gray-800 dark:text-gray-200">{placeholder}</span>
-                )}
+                {/* Bên trái: text */}
+                <div className="flex items-center space-x-2">
+                    {selectedOption ? (
+                        <span className="whitespace-nowrap dark:text-white">
+                            {options.find((option) => option?.[valueField] === selectedOption)?.[displayField]}
+                        </span>
+                    ) : (
+                        <span className="text-gray-800 dark:text-gray-200">{placeholder}</span>
+                    )}
+                </div>
+
+                {/* Bên phải: X + Chevron */}
+                <div className="flex items-center space-x-2">
+
+                    {/* Icon clear (X) */}
+                    {selectedOption && (
+                        <IoClose
+                            size={25}
+                            className="text-gray-500 dark:text-white cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600 rounded-full p-1"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                handleRemoveSelected();
+                            }}
+                        />
+                    )}
+
+                    {/* Chevron icon */}
+                    {isOpen ? (
+                        <IoChevronUp size={18} className="text-gray-500 dark:text-white transition-all" />
+                    ) : (
+                        <IoChevronDown size={18} className="text-gray-500 dark:text-white transition-all" />
+                    )}
+                </div>
             </button>
             <div
-                className={`dark:bg-gray-200 absolute z-10 w-full mt-1 bg-white border border-gray-300 rounded-md shadow-lg transition-all duration-300 ease-in-out ${
+                className={`dark:bg-gray-200 absolute z-20 w-full mt-1 bg-white border border-gray-300 rounded-md shadow-lg transition-all duration-300 ease-in-out ${
                     isOpen ? 'max-h-60 opacity-100' : 'max-h-0 opacity-0'
                 }`}
                 style={{

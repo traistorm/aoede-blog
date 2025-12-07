@@ -42,7 +42,7 @@ import {
     getTopArticleViewCount,
     getVisitByCountry,
     getVisitCountDate
-} from "../../api/dashboard.api";
+} from "../../services/dashboard.api";
 import LoadingAnimation from "../loading/loading-animation";
 ChartJS.register(
     Title,

@@ -2,7 +2,7 @@ import {Suspense, useEffect, useState} from "react";
 import Container from "../../components/container";
 import Pagination from "../../components/pagination";
 import PostList from "../../components/post-list";
-import {getCategoryCombobox, getPosts} from "../../api/blogs.api";
+import {getCategoryCombobox, getPosts} from "@services/blogs.api";
 import DefaultLayout from "../../layout/defaultlayout/default-layout";
 import { useRouter } from 'next/router'
 import {useTranslation} from "next-i18next";

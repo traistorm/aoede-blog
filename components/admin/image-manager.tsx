@@ -7,7 +7,7 @@ import Head from "next/head";
 import classNames from "classnames/bind";
 import styles from "./image.manager.module.scss";
 import {useTranslation} from "next-i18next";
-import {deleteImage, getImageUploaded} from "../../api/file.api";
+import {deleteImage, getImageUploaded} from "../../services/file.api";
 import Swal from 'sweetalert2';
 import {Tooltip} from "react-tooltip";
 import {useSelector} from "react-redux";

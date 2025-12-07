@@ -1,6 +1,6 @@
 import {useState, useEffect, createContext, useContext} from 'react';
 import { useRouter } from 'next/router';
-import {checkLogin} from "../api/user.api";
+import {checkLogin} from "../services/user.api";
 
 const UserContext = createContext("light");
 const UserProvider = () => {

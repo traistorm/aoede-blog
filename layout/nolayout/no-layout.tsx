@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from "react";
-import {checkLogin} from "../../api/user.api";
+import {checkLogin} from "../../services/user.api";
 import {setUser} from "../../redux/action";
 import {useRouter} from "next/router";
 import {useDispatch} from "react-redux";

@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import DefaultLayout from "../layout/defaultlayout/default-layout";
 import Head from "next/head";
-import {getAllTwitchChanel} from "../api/twitch-chanel.api";
+import {getAllTwitchChanel} from "../services/twitch-chanel.api";
 import Link from "next/link";
 import {useTranslation} from "next-i18next";
 import DropdownSingle from "../components/ui/dropdown-single";

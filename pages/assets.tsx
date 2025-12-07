@@ -9,7 +9,7 @@ import DefaultLayout from "../layout/defaultlayout/default-layout";
 import {Notification, RootState} from "../model/model";
 import {useDispatch, useSelector} from "react-redux";
 import {useRouter} from "next/router";
-import {downloadFile, getAIMods, getAudioFile, getMusics} from "../api/file.api";
+import {downloadFile, getAIMods, getAudioFile, getMusics} from "../services/file.api";
 import Table from "../components/table/table";
 import {Tooltip} from "react-tooltip";
 import {serverSideTranslations} from "next-i18next/serverSideTranslations";

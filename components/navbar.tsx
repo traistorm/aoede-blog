@@ -9,7 +9,7 @@ import {useSelector} from "react-redux";
 import {useRouter} from "next/router";
 import {useTranslation} from "next-i18next";
 import ChangePasswordPopup from "./change-password/change-password-popup";
-import {changePasswordUser} from "../api/user.api";
+import {changePasswordUser} from "../services/user.api";
 import {NavbarModel, RootState} from "../model/model";
 import NotificationInfo from "./blogs/notification-info"
 

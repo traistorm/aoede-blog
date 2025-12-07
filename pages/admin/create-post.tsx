@@ -6,7 +6,7 @@ import dynamic from 'next/dynamic';
 import 'react-quill/dist/quill.snow.css';
 import useFormValidate from "../../hook/use-form-validate";
 import Dropdown from "../../components/ui/dropdown";
-import {createPost, getCategoryCombobox} from "../../api/blogs.api";
+import {createPost, getCategoryCombobox} from "../../services/blogs.api";
 import UploadImage from "../../components/ui/upload-image";
 import {useRouter} from "next/router";
 import {useApiContext} from "../../provider/apiContext";

@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import {useTranslation} from "next-i18next";
-import {fetchNumberNotification} from "../../api/notification.api";
+import {fetchNumberNotification} from "../../services/notification.api";
 import {useDispatch, useSelector} from "react-redux";
 import {RootState} from "../../model/model";
 import {setUser} from "../../redux/action"; // Nếu bạn chưa import icon của bootstrap

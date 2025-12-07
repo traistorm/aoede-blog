@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import styles from "./login.module.scss";
 import classNames from "classnames/bind";
-import {login, signUp} from "../api/user.api";
+import {login, signUp} from "../services/user.api";
 import {useRouter} from "next/router";
 import {useDispatch, useSelector} from "react-redux";
 import {setUser} from "../redux/action";
