@@ -16,4 +16,10 @@ export interface FacebookGroup extends AbstractEntity {
     name?: string;
 
     link?: string;
+
+    postedToday: boolean;
+}
+
+export interface FacebookGroupPost extends AbstractEntity {
+    groupId?: number;
 }

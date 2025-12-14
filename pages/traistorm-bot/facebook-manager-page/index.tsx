@@ -5,7 +5,7 @@ import Head from "next/head";
 import {serverSideTranslations} from "next-i18next/serverSideTranslations";
 import {useTranslation} from "next-i18next";
 import TraistormBotLayout from "../../../layout/traistorm-bot-layout/traistorm-bot-layout";
-import {facebookGroupService, facebookPageService} from "@services/traistorm-bot";
+import {facebookGroupPostService, facebookGroupService, facebookPageService} from "@services/traistorm-bot";
 import DropdownSingle from "../../../components/ui/dropdown-single";
 import Table from "@components//table/table";
 import {FacebookGroup, FacebookPage} from "@models/interface/traistorm-bot/facebook.page";
@@ -27,7 +27,6 @@ export const getServerSideProps = async ({locale}) => ({
 });
 
 export default function Community() {
-    const [postGroupCheck, setPostGroupCheck] = useState(false);
     const {t: tTranslation} = useTranslation();
     const columns = [
         {key: "name", label: "Name"},
@@ -74,12 +73,12 @@ export default function Community() {
 
                     {/* Checkbox confirm */}
                     <button
-                        onClick={handleClick}
+                        onClick={() => handleClick(row)}
                         className="p-1 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 transition"
                         title="Đánh dấu đã đăng hôm nay"
                     >
-                        {postGroupCheck ? (
-                            <FiCheckSquare size={20} className="text-purple-600" />
+                        {row.postedToday ? (
+                            <FiCheckSquare size={20} className="text-green-600" />
                         ) : (
                             <FiSquare size={20} className="text-gray-500" />
                         )}
@@ -89,19 +88,19 @@ export default function Community() {
         }
     ];
 
-    const handleClick = async () => {
+    const handleClick = async (postGroup: FacebookGroup) => {
         const result = await Swal.fire({
-            title: postGroupCheck ? "Bỏ đánh dấu hôm nay?" : "Đánh dấu đã đăng hôm nay?",
-            text: postGroupCheck
-                ? "Bạn có chắc muốn hủy trạng thái đăng bài hôm nay?"
-                : "Xác nhận rằng hôm nay bạn đã đăng bài vào group này?",
+            title: postGroup.postedToday ? "Remove today's mark?" : "Mark as posted today?",
+            text: postGroup.postedToday
+                ? "Are you sure you want to remove today's posting status?"
+                : "Please confirm that you have posted to this group today.",
             icon: "question",
 
             showCancelButton: true,
 
             // 🔥 XÁC NHẬN BÊN TRÁI
-            confirmButtonText: "Xác nhận",
-            cancelButtonText: "Hủy",
+            confirmButtonText: "Confirm",
+            cancelButtonText: "Cancel",
 
             // giữ nguyên thứ tự nút → confirm (trái), cancel (phải)
             reverseButtons: false,
@@ -115,18 +114,27 @@ export default function Community() {
         if (!result.isConfirmed) return;
 
         try {
-            if (!postGroupCheck) {
-                /*await facebookGroupPostService.create({
-                    groupId: row.id,
-                    date: new Date()
-                });*/
-                toast.success("Đã đánh dấu đã đăng!");
+            if (!postGroup.postedToday) {
+                facebookGroupPostService.create({ groupId: postGroup.id, }).subscribe({
+                    next: () => {
+                        toast.success("Marked as posted today!");
+                    },
+                    error: () => {
+                        toast.error("Error!");
+                    }
+                });
             } else {
-                /*await facebookGroupPostService.deleteByGroupIdToday(row.id);*/
-                toast.success("Đã bỏ đánh dấu.");
+                facebookGroupPostService.delete(postGroup.id).subscribe({
+                    next: () => {
+                        toast.success("Today's mark removed!");
+                    },
+                    error: () => {
+                        toast.error("Error!");
+                    }
+                });
             }
 
-            setPostGroupCheck(!postGroupCheck);
+            // setPostGroupCheck(!postGroupCheck);
         } catch (e) {
             toast.error("Lỗi rồi bro!");
         }
