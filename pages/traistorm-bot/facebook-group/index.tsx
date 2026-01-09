@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from "react"
-import styles from "./community.module.scss"
+import styles from "./facebook-manager-page.module.scss"
 import classNames from "classnames/bind";
 import Head from "next/head";
 import {serverSideTranslations} from "next-i18next/serverSideTranslations";
@@ -13,8 +13,6 @@ import { isArray } from "lodash";
 import {FiCheckSquare, FiCopy, FiExternalLink, FiSquare} from "react-icons/fi";
 import toast from "react-hot-toast";
 import {FetchDataFn} from "../../../model/component";
-import CheckboxWithConfirm from "@components/confirm/checkbox-confirm";
-import {confirmAlert} from "react-confirm-alert";
 import 'react-confirm-alert/src/react-confirm-alert.css';
 import Swal from "sweetalert2";
 
@@ -26,7 +24,9 @@ export const getServerSideProps = async ({locale}) => ({
     },
 });
 
-export default function Community() {
+export default function FacebookManagerPage() {
+    const [reloadKey, setReloadKey] = useState(0);
+
     const {t: tTranslation} = useTranslation();
     const columns = [
         {key: "name", label: "Name"},
@@ -75,7 +75,7 @@ export default function Community() {
                     <button
                         onClick={() => handleClick(row)}
                         className="p-1 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 transition"
-                        title="Đánh dấu đã đăng hôm nay"
+                        title="Mark as Posted for Today"
                     >
                         {row.postedToday ? (
                             <FiCheckSquare size={20} className="text-green-600" />
@@ -88,10 +88,10 @@ export default function Community() {
         }
     ];
 
-    const handleClick = async (postGroup: FacebookGroup) => {
+    const handleClick = async (group: FacebookGroup) => {
         const result = await Swal.fire({
-            title: postGroup.postedToday ? "Remove today's mark?" : "Mark as posted today?",
-            text: postGroup.postedToday
+            title: group.postedToday ? "Remove today's mark?" : "Mark as posted today?",
+            text: group.postedToday
                 ? "Are you sure you want to remove today's posting status?"
                 : "Please confirm that you have posted to this group today.",
             icon: "question",
@@ -114,19 +114,23 @@ export default function Community() {
         if (!result.isConfirmed) return;
 
         try {
-            if (!postGroup.postedToday) {
-                facebookGroupPostService.create({ groupId: postGroup.id, }).subscribe({
+            if (!group.postedToday) {
+                facebookGroupPostService.create({ groupId: group.id, }).subscribe({
                     next: () => {
                         toast.success("Marked as posted today!");
+                        group.postedToday = true;
+                        setReloadKey(prev => prev + 1);
                     },
                     error: () => {
                         toast.error("Error!");
                     }
                 });
             } else {
-                facebookGroupPostService.delete(postGroup.id).subscribe({
+                facebookGroupService.deleteByGroupPostToday(group.id).subscribe({
                     next: () => {
                         toast.success("Today's mark removed!");
+                        group.postedToday = false;
+                        setReloadKey(prev => prev + 1);
                     },
                     error: () => {
                         toast.error("Error!");
@@ -213,7 +217,7 @@ export default function Community() {
 
                 <div className={cx("mt-5")}>
                     <Table
-                        data={facebookGroups}
+                        reloadKey={reloadKey}
                         columns={columns}
                         sttColumn={true}
                         fetchData={fetchData}
@@ -228,7 +232,7 @@ export default function Community() {
 
 }
 
-Community.getLayout = function getLayout(page) {
+FacebookManagerPage.getLayout = function getLayout(page) {
     return (
         <TraistormBotLayout>{page}</TraistormBotLayout>
     )

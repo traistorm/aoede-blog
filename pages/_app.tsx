@@ -11,6 +11,7 @@ import { AppProps } from "next/app";
 import { NextPageWithLayout } from "../layout/next-page-with-layout";
 import { appWithTranslation } from "next-i18next";
 import { Toaster } from "react-hot-toast";
+import RouteLoading from "@components/loading/route-loading";
 
 const App = ({ Component, pageProps }: AppProps) => {
     const router = useRouter();
@@ -48,6 +49,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
 
     return (
         <div className="relative">
+            <RouteLoading />
             {callApi && (
                 <div className="absolute inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
                     <GradientCircularProgress size={20} />

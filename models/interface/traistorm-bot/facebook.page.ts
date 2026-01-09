@@ -23,3 +23,46 @@ export interface FacebookGroup extends AbstractEntity {
 export interface FacebookGroupPost extends AbstractEntity {
     groupId?: number;
 }
+
+export interface FacebookCustomer extends AbstractEntity {
+    name?: string;
+    lastTransaction?: number;
+}
+
+export interface FacebookOrder extends AbstractEntity {
+    pageId?: number;
+    customerId?: number;
+    status?: number;
+    note?: string;
+}
+
+export interface FacebookOrderItem extends AbstractEntity {
+    orderId?: number;
+    productId?: number;
+    quantity?: number;
+    price?: number;
+    amount?: number;
+}
+
+export interface FacebookOrderReq {
+    pageId?: number;
+    customerId?: number;
+}
+
+export interface FacebookProduct extends AbstractEntity {
+    name?: string;
+    code?: string;
+    imageUrl?: string;
+    note?: string;
+}
+
+export interface FacebookProductRes {
+    name?: string;
+    code?: string;
+    imageUrl?: string;
+    note?: string;
+}
+
+export interface FacebookProductReq {
+    id?: number;
+}

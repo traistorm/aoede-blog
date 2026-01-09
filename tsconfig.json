@@ -22,6 +22,9 @@
       "@services/*": ["services/*"],
       "@lib/*": ["src/lib/*"],
       "@components/*": ["components/*"],
+      "@layout/*": ["layout/*"],
+      "@utils/*": ["utils/*"],
+      "@model/*": ["model/*"],
       "@/*": ["src/*"]
     }
   },

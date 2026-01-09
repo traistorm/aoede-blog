@@ -22,9 +22,11 @@ export interface TableColumn {
 }
 
 export interface TableProps {
+    reloadKey?: number;
+
     sttColumn?: boolean;
 
-    data: Array<Record<string, any>>;
+    /*data: Array<Record<string, any>>;*/
 
     columns: TableColumn[];
 

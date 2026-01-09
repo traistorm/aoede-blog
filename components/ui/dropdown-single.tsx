@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-import {Option} from "../../model/component";
+import {useEffect, useRef, useState} from 'react';
 import {IoChevronDown, IoChevronUp, IoClose} from 'react-icons/io5';
 
 interface DropdownProps {
@@ -15,7 +14,17 @@ interface DropdownProps {
     onBlur?: () => void; // Hàm gọi khi blur
 }
 
-const DropdownSingle: React.FC<DropdownProps> = ({valueField, displayField, options, placeholder, onChange, onFocus, onBlur, errors, selectedOption, setSelectedOption
+const DropdownSingle: React.FC<DropdownProps> = ({
+                                                     valueField,
+                                                     displayField,
+                                                     options,
+                                                     placeholder,
+                                                     onChange,
+                                                     onFocus,
+                                                     onBlur,
+                                                     errors,
+                                                     selectedOption,
+                                                     setSelectedOption
                                                  }) => {
     const [isOpen, setIsOpen] = useState<boolean>(false);
     const [displayOptions, setDisplayOptions] = useState<any>([...options]); // Tạo bản sao của options
@@ -84,7 +93,7 @@ const DropdownSingle: React.FC<DropdownProps> = ({valueField, displayField, opti
             <button
                 onClick={toggleDropdown}
                 onFocus={handleFocus}
-                className="p-3 flex w-full h-full overflow-x-auto space-x-2 placeholder:text-gray-800 items-center justify-between"
+                className="py-2 px-3 flex w-full h-full overflow-x-auto space-x-2 placeholder:text-gray-800 items-center justify-between"
             >
                 {/* Bên trái: text */}
                 <div className="flex items-center space-x-2">
@@ -114,25 +123,24 @@ const DropdownSingle: React.FC<DropdownProps> = ({valueField, displayField, opti
 
                     {/* Chevron icon */}
                     {isOpen ? (
-                        <IoChevronUp size={18} className="text-gray-500 dark:text-white transition-all" />
+                        <IoChevronUp size={18} className="text-gray-500 dark:text-white transition-all"/>
                     ) : (
-                        <IoChevronDown size={18} className="text-gray-500 dark:text-white transition-all" />
+                        <IoChevronDown size={18} className="text-gray-500 dark:text-white transition-all"/>
                     )}
                 </div>
             </button>
             <div
-                className={`dark:bg-gray-200 absolute z-20 w-full mt-1 bg-white border border-gray-300 rounded-md shadow-lg transition-all duration-300 ease-in-out ${
+                className={`overflow-y-auto dark:bg-gray-200 absolute z-20 w-full mt-1 bg-white border border-gray-300 rounded-md shadow-lg transition-all duration-300 ease-in-out ${
                     isOpen ? 'max-h-60 opacity-100' : 'max-h-0 opacity-0'
                 }`}
                 style={{
                     transition: 'max-height 0.3s ease-in-out, opacity 0.3s ease-in-out',
-                    overflow: isOpen ? 'visible' : 'hidden'
                 }}
             >
                 {displayOptions.map((option) => (
                     <label
                         key={option[valueField]}
-                        className="dark:text-black flex items-center justify-between p-2 hover:bg-gray-100 cursor-pointer"
+                        className="dark:text-black flex items-center justify-between px-3 py-2 hover:bg-gray-100 cursor-pointer"
                         onClick={() => handleOptionChange(option)}
                     >
                         <span>{option[displayField]}</span>

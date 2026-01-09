@@ -27,7 +27,7 @@ tinymce.Resource.add('tinymce.html-i18n.help-keynav.en',
   '\n' +
   '<p>To move from one UI section to the previous, press <strong>Shift+Tab</strong>.</p>\n' +
   '\n' +
-  '<p>The <strong>Tab</strong> order of these UI sections is:</p>\n' +
+  '<p>The <strong>Tab</strong> orders of these UI sections is:</p>\n' +
   '\n' +
   '<ol>\n' +
   '  <li>Menu bar</li>\n' +

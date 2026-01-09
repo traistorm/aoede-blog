@@ -1,8 +1,8 @@
 import React, {useEffect, useState } from 'react';
-import {TableProps} from "../../model/component";
+import {TableProps} from '@model/component';
 import {useTranslation} from "next-i18next";
 
-const Table: React.FC<TableProps> = ({ fetchData, columns, sttColumn, defaultBody }) => {
+const Table: React.FC<TableProps> = ({ fetchData, columns, sttColumn, defaultBody, reloadKey }) => {
     const { t: tTranslation } = useTranslation();
 
     const [page, setPage] = useState(0);
@@ -37,6 +37,10 @@ const Table: React.FC<TableProps> = ({ fetchData, columns, sttColumn, defaultBod
             loadData({}, newPage, size);
         }
     };
+
+    useEffect(() => {
+        loadData({}, page, size);
+    }, [reloadKey]);
 
     return (
         <>
