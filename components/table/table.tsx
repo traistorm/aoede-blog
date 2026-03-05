@@ -1,69 +1,95 @@
-import React, {useEffect, useState } from 'react';
-import {TableProps} from '@model/component';
-import {useTranslation} from "next-i18next";
+import React, { useEffect, useState } from "react";
+import { TableProps } from "@model/component";
+import { useTranslation } from "next-i18next";
+import { IoChevronBack, IoChevronForward } from "react-icons/io5";
+import useDeepCompareEffect from 'use-deep-compare-effect';
 
-const Table: React.FC<TableProps> = ({ fetchData, columns, sttColumn, defaultBody, reloadKey }) => {
+const Table: React.FC<TableProps> = ({
+                                         fetchData,
+                                         columns,
+                                         sttColumn,
+                                         defaultBody,
+                                         reloadKey,
+                                     }) => {
     const { t: tTranslation } = useTranslation();
 
     const [page, setPage] = useState(0);
-    const [size, setSize] = useState(10);
+    const [size] = useState(10);
     const [totalPages, setTotalPages] = useState(0);
     const [data, setData] = useState<any[]>([]);
+    const [loading, setLoading] = useState(false);
 
     const loadData = (dynamicBody: any, p: number, s: number) => {
-        // merge: defaultBody WIN
+        setLoading(true);
+
         const finalBody = { ...dynamicBody, ...defaultBody };
 
         const sub = fetchData(finalBody, p, s).subscribe((raw: any) => {
             const normalized = {
-                data: raw.items || raw.content || raw.data || raw,
-                totalPages: raw.totalPages ?? raw.total_pages ?? 1
+                data: raw.items || raw.content || raw.data || raw || [],
+                totalPages: raw.totalPages ?? raw.total_pages ?? 1,
             };
 
             setData(normalized.data);
             setTotalPages(normalized.totalPages);
+            setLoading(false);
         });
 
         return () => sub.unsubscribe();
     };
 
-    useEffect(() => {
-        loadData({}, page, size);
-    }, [defaultBody]);
+    useDeepCompareEffect(() => {
+        const cleanup = loadData({}, page, size);
+        return cleanup;
+    }, [defaultBody, reloadKey, page]);
 
     const handlePageChange = (newPage: number) => {
         if (newPage >= 0 && newPage < totalPages) {
             setPage(newPage);
-            loadData({}, newPage, size);
+            // loadData({}, newPage, size);
         }
     };
 
-    useEffect(() => {
-        loadData({}, page, size);
-    }, [reloadKey]);
-
     return (
         <>
-            <div className="overflow-x-auto rounded-lg shadow-lg dark:shadow-gray-800">
-                <div className="rounded-lg overflow-hidden">
+            {/* TABLE WRAPPER */}
+            <div
+                className="
+                    relative rounded-xl
+                    bg-white/70 backdrop-blur-xl
+                    border border-white/40
+                    shadow-[0_20px_40px_rgba(0,0,0,0.08)]
+                    overflow-hidden
+                "
+            >
+                {/* Loading overlay */}
+                {loading && (
+                    <div className="absolute inset-0 z-10 bg-white/60 backdrop-blur-sm flex items-center justify-center">
+                        <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-slate-600" />
+                    </div>
+                )}
+
+                <div className="overflow-x-auto">
                     <table className="min-w-full border-separate border-spacing-0">
-                        <thead className="bg-gray-100 dark:bg-gray-700 sticky top-0 z-10">
-                        <tr>
+                        {/* HEADER */}
+                        <thead className="sticky top-0 z-10">
+                        <tr
+                            className="
+                                    bg-gradient-to-r
+                                    from-indigo-50 via-sky-50 to-purple-50
+                                    text-slate-700
+                                "
+                        >
                             {sttColumn && (
-                                <th
-                                    key="no"
-                                    className="px-4 py-3 border-b border-gray-300 dark:border-gray-600
-                            text-left font-semibold text-gray-700 dark:text-gray-200"
-                                >
-                                    {tTranslation("table.no")}
+                                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide border-b border-white/60">
+                                    #
                                 </th>
                             )}
 
                             {columns.map((column) => (
                                 <th
                                     key={column.key}
-                                    className="px-4 py-3 border-b border-gray-300 dark:border-gray-600
-                            text-left font-semibold text-gray-700 dark:text-gray-200"
+                                    className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide border-b border-white/60"
                                 >
                                     {column.label}
                                 </th>
@@ -71,106 +97,95 @@ const Table: React.FC<TableProps> = ({ fetchData, columns, sttColumn, defaultBod
                         </tr>
                         </thead>
 
+                        {/* BODY */}
                         <tbody>
                         {data.length === 0 ? (
                             <tr>
                                 <td
-                                    colSpan={(sttColumn ? 1 : 0) + columns.length}
-                                    className="text-center py-3 text-gray-500 dark:text-gray-400"
+                                    colSpan={
+                                        (sttColumn ? 1 : 0) +
+                                        columns.length
+                                    }
+                                    className="py-8 text-center text-slate-400"
                                 >
                                     Không có dữ liệu
                                 </td>
                             </tr>
                         ) : (
-                            data.map((row, rowIndex) => {
-                                const isLast = rowIndex === data.length - 1;
+                            data.map((row, rowIndex) => (
+                                <tr
+                                    key={rowIndex}
+                                    className="
+                                            group
+                                            transition-colors
+                                            hover:bg-indigo-50/60
+                                        "
+                                >
+                                    {sttColumn && (
+                                        <td className="px-4 py-3 text-sm text-slate-600 border-b border-white/40">
+                                            {page * size + rowIndex + 1}
+                                        </td>
+                                    )}
 
-                                return (
-                                    <tr
-                                        key={rowIndex}
-                                        className="hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-                                    >
-                                        {sttColumn && (
-                                            <td
-                                                className={`px-4 py-3 text-gray-700 dark:text-gray-200 ${
-                                                    isLast
-                                                        ? ""
-                                                        : "border-b border-gray-300 dark:border-gray-700"
-                                                }`}
-                                            >
-                                                {page * size + rowIndex + 1}
-                                            </td>
-                                        )}
-
-                                        {columns.map((column) => (
-                                            <td
-                                                key={column.key}
-                                                className={`px-4 py-3 text-gray-700 dark:text-gray-200 ${
-                                                    isLast
-                                                        ? ""
-                                                        : "border-b border-gray-300 dark:border-gray-700"
-                                                }`}
-                                                style={column.style || {}}
-                                            >
-                                                {column.body
-                                                    ? column.body(row)
-                                                    : row[column.key] || "-"}
-                                            </td>
-                                        ))}
-                                    </tr>
-                                );
-                            })
+                                    {columns.map((column) => (
+                                        <td
+                                            key={column.key}
+                                            className="
+                                                    px-4 py-3 text-sm text-slate-700
+                                                    border-b border-white/40
+                                                "
+                                            style={column.style || {}}
+                                        >
+                                            {column.body
+                                                ? column.body(row)
+                                                : row[column.key] || "-"}
+                                        </td>
+                                    ))}
+                                </tr>
+                            ))
                         )}
                         </tbody>
                     </table>
                 </div>
             </div>
 
-            {/* Pagination */}
-            {totalPages > 0 && (
-                <div className="flex items-center justify-center mt-4 space-x-2">
+            {/* PAGINATION */}
+            {totalPages > 1 && (
+                <div className="flex items-center justify-center gap-2 mt-4">
                     <button
                         onClick={() => handlePageChange(page - 1)}
                         disabled={page === 0}
-                        className={`px-3 py-1 rounded-lg text-sm border 
-                ${
-                            page === 0
-                                ? "text-gray-400 border-gray-300 dark:border-gray-700 cursor-not-allowed"
-                                : "bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white"
-                        }
-            `}
+                        className="
+                            p-2 rounded-lg
+                            border border-white/40
+                            bg-white/70 backdrop-blur
+                            shadow-sm
+                            disabled:opacity-40
+                            hover:bg-indigo-50
+                            transition
+                        "
                     >
-                        {tTranslation("table.pagination.previous")}
+                        <IoChevronBack />
                     </button>
 
-                    {Array.from({ length: totalPages }).map((_, index) => (
-                        <button
-                            key={index}
-                            onClick={() => handlePageChange(index)}
-                            className={`px-3 py-1 rounded-lg text-sm border transition-all
-                    ${
-                                page === index
-                                    ? "bg-blue-500 text-white border-blue-500 dark:bg-blue-600"
-                                    : "bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white"
-                            }
-                `}
-                        >
-                            {index + 1}
-                        </button>
-                    ))}
+                    <span className="text-sm text-slate-600">
+                        Page <b>{page + 1}</b> / {totalPages}
+                    </span>
 
                     <button
                         onClick={() => handlePageChange(page + 1)}
                         disabled={page === totalPages - 1}
-                        className={`px-3 py-1 rounded-lg text-sm border 
-                ${
-                            page === totalPages - 1
-                                ? "text-gray-400 border-gray-300 dark:border-gray-700 cursor-not-allowed"
-                                : "bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white"
-                        }
-            `}
+                        className="
+                            p-2 rounded-lg
+                            border border-white/40
+                            bg-white/70 backdrop-blur
+                            shadow-sm
+                            disabled:opacity-40
+                            hover:bg-indigo-50
+                            transition
+                        "
                     >
-                        {tTranslation("table.pagination.next")}
+                        <IoChevronForward />
                     </button>
                 </div>
             )}

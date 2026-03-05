@@ -9,7 +9,7 @@ axiosInstance.interceptors.request.use(
         const url = config.url ?? "";
 
         // Chọn baseURL dựa theo URL gọi
-        if (url.startsWith("/traistorm-bot/api")) {
+        if (url.startsWith("/bot/api")) {
             config.baseURL = process.env.NEXT_PUBLIC_API_TRAISTORM_BOT_HOST;
         } else if (url.startsWith("/api")) {
             config.baseURL = process.env.NEXT_PUBLIC_API_HOST;

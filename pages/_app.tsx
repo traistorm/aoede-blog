@@ -8,7 +8,7 @@ import GradientCircularProgress from "../components/loading/gradient-circular-pr
 import { ApiProvider, useApiContext } from "../provider/apiContext";
 import WatchRoute from "../components/watch-route/watch-route";
 import { AppProps } from "next/app";
-import { NextPageWithLayout } from "../layout/next-page-with-layout";
+import { NextPageWithLayout } from '@layout/next-page-with-layout';
 import { appWithTranslation } from "next-i18next";
 import { Toaster } from "react-hot-toast";
 import RouteLoading from "@components/loading/route-loading";

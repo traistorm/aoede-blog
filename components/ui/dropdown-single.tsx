@@ -1,154 +1,132 @@
-import {useEffect, useRef, useState} from 'react';
-import {IoChevronDown, IoChevronUp, IoClose} from 'react-icons/io5';
+import { useEffect, useRef, useState } from "react";
+import { IoChevronDown, IoChevronUp, IoClose } from "react-icons/io5";
 
-interface DropdownProps {
+type Props = {
+    options: any[];
     valueField?: string;
     displayField?: string;
-    options: any[];
-    placeholder: string;
-    errors: any;
-    selectedOption: string | number | null;
-    setSelectedOption: (selectedOption: any) => void;
-    onChange?: (selectedOption: string) => void; // Hàm gọi khi thay đổi
-    onFocus?: () => void; // Hàm gọi khi focus
-    onBlur?: () => void; // Hàm gọi khi blur
-}
+    placeholder?: string;
+    selectedOption: any;
+    setSelectedOption: (v: any) => void;
+    onOpenChange?: (open: boolean) => void;
+};
 
-const DropdownSingle: React.FC<DropdownProps> = ({
-                                                     valueField,
-                                                     displayField,
-                                                     options,
-                                                     placeholder,
-                                                     onChange,
-                                                     onFocus,
-                                                     onBlur,
-                                                     errors,
-                                                     selectedOption,
-                                                     setSelectedOption
-                                                 }) => {
-    const [isOpen, setIsOpen] = useState<boolean>(false);
-    const [displayOptions, setDisplayOptions] = useState<any>([...options]); // Tạo bản sao của options
-    const dropdownRef = useRef<HTMLDivElement | null>(null); // Reference để kiểm tra click ra ngoài
+export default function DropdownSingle({
+                                           options,
+                                           valueField = "id",
+                                           displayField = "name",
+                                           placeholder = "Select",
+                                           selectedOption,
+                                           setSelectedOption,
+                                           onOpenChange,
+                                       }: Props) {
+    const ref = useRef<HTMLDivElement>(null);
+    const [isOpen, setIsOpen] = useState(false);
 
-    const toggleDropdown = () => {
-        setIsOpen((prev) => !prev);
+    const selectedItem = options.find(
+        o => o[valueField] === selectedOption
+    );
+
+    const toggle = () => {
+        setIsOpen(v => {
+            onOpenChange?.(!v);
+            return !v;
+        });
     };
 
-    const handleOptionChange = (value) => {
-        setSelectedOption(value[valueField]); // Cập nhật giá trị đã chọn
-        setIsOpen(false); // Đóng dropdown
-
-        // Gọi onChange nếu có
-        if (onChange) {
-            onChange(value);
-        }
-    };
-
-    const handleClickOutside = (event: MouseEvent) => {
-        if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-            setIsOpen(false);
-            if (onBlur) {
-                onBlur();
-            }
-        }
-    };
-
-    const handleFocus = () => {
-        if (onFocus) {
-            onFocus();
-        }
-    };
-
-    const handleRemoveSelected = () => {
-        setSelectedOption(null); // Xóa lựa chọn đã chọn
-        if (onChange) {
-            onChange(null as any); // Gọi onChange với null
-        }
+    const close = () => {
+        setIsOpen(false);
+        onOpenChange?.(false);
     };
 
     useEffect(() => {
-        // Thêm sự kiện click để kiểm tra click ra ngoài
-        document.addEventListener('mousedown', handleClickOutside);
-        return () => {
-            // Xóa sự kiện khi component unmount
-            document.removeEventListener('mousedown', handleClickOutside);
+        const handler = (e: MouseEvent) => {
+            if (!ref.current?.contains(e.target as Node)) {
+                close();
+            }
         };
+        document.addEventListener("mousedown", handler);
+        return () => document.removeEventListener("mousedown", handler);
     }, []);
 
-    useEffect(() => {
-        // Cập nhật lại displayOptions mỗi khi selectedOption thay đổi
-        console.log(selectedOption)
-        setDisplayOptions(options.filter((option) => option[valueField] !== selectedOption));
-    }, [selectedOption, options]);
-
     return (
-        <div
-            className={`relative w-full border-2 placeholder:text-gray-800 dark:text-white rounded-md outline-none dark:placeholder:text-gray-200 dark:bg-gray-900 focus:ring-4 ${
-                errors?.categories
-                    ? 'border-red-600 focus:border-red-600 ring-red-100 dark:ring-0'
-                    : 'border-gray-300 focus:border-gray-600 ring-gray-100 dark:border-gray-600 dark:focus:border-white dark:ring-0'
-            }`}
-            ref={dropdownRef}
-        >
+        <div ref={ref} className="relative w-full">
+            {/* Trigger */}
             <button
-                onClick={toggleDropdown}
-                onFocus={handleFocus}
-                className="py-2 px-3 flex w-full h-full overflow-x-auto space-x-2 placeholder:text-gray-800 items-center justify-between"
+                type="button"
+                onClick={toggle}
+                className="
+                    w-full px-3 py-2
+                    flex items-center justify-between gap-2
+                    rounded-lg
+                    bg-white/70 backdrop-blur-xl
+                    border border-white/40
+                    shadow-sm
+                    text-sm
+                    transition
+                    hover:bg-white/80
+                "
             >
-                {/* Bên trái: text */}
-                <div className="flex items-center space-x-2">
-                    {selectedOption ? (
-                        <span className="whitespace-nowrap dark:text-white">
-                            {options.find((option) => option?.[valueField] === selectedOption)?.[displayField]}
-                        </span>
-                    ) : (
-                        <span className="text-gray-800 dark:text-gray-200">{placeholder}</span>
-                    )}
-                </div>
+                <span className={selectedItem ? "text-slate-800" : "text-slate-400"}>
+                    {selectedItem
+                        ? selectedItem[displayField]
+                        : placeholder}
+                </span>
 
-                {/* Bên phải: X + Chevron */}
-                <div className="flex items-center space-x-2">
-
-                    {/* Icon clear (X) */}
+                <div className="flex items-center gap-1">
                     {selectedOption && (
                         <IoClose
-                            size={25}
-                            className="text-gray-500 dark:text-white cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600 rounded-full p-1"
+                            size={18}
+                            className="text-slate-400 hover:text-rose-500 cursor-pointer"
                             onClick={(e) => {
                                 e.stopPropagation();
-                                handleRemoveSelected();
+                                setSelectedOption(null);
+                                close();
                             }}
                         />
                     )}
-
-                    {/* Chevron icon */}
-                    {isOpen ? (
-                        <IoChevronUp size={18} className="text-gray-500 dark:text-white transition-all"/>
-                    ) : (
-                        <IoChevronDown size={18} className="text-gray-500 dark:text-white transition-all"/>
-                    )}
+                    {isOpen ? <IoChevronUp size={16} /> : <IoChevronDown size={16} />}
                 </div>
             </button>
-            <div
-                className={`overflow-y-auto dark:bg-gray-200 absolute z-20 w-full mt-1 bg-white border border-gray-300 rounded-md shadow-lg transition-all duration-300 ease-in-out ${
-                    isOpen ? 'max-h-60 opacity-100' : 'max-h-0 opacity-0'
-                }`}
-                style={{
-                    transition: 'max-height 0.3s ease-in-out, opacity 0.3s ease-in-out',
-                }}
-            >
-                {displayOptions.map((option) => (
-                    <label
-                        key={option[valueField]}
-                        className="dark:text-black flex items-center justify-between px-3 py-2 hover:bg-gray-100 cursor-pointer"
-                        onClick={() => handleOptionChange(option)}
-                    >
-                        <span>{option[displayField]}</span>
-                    </label>
-                ))}
+
+            {/* Menu wrapper (luôn tồn tại để animation không gãy) */}
+            <div className="absolute left-0 right-0 mt-2 z-[9999] pointer-events-none">
+                <div
+                    className={`
+                        rounded-xl
+                        bg-white/80 backdrop-blur-xl
+                        border border-white/40
+                        shadow-[0_20px_40px_rgba(0,0,0,0.15)]
+                        overflow-hidden
+                        transform transition-all duration-200 ease-out
+                        ${isOpen
+                        ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
+                        : "opacity-0 scale-95 -translate-y-1"
+                    }
+                    `}
+                >
+                    <ul className="max-h-60 overflow-y-auto">
+                        {options.map(option => (
+                            <li
+                                key={option[valueField]}
+                                onClick={() => {
+                                    setSelectedOption(option[valueField]);
+                                    close();
+                                }}
+                                className="
+                                    px-4 py-2
+                                    text-sm text-slate-700
+                                    hover:bg-indigo-50
+                                    cursor-pointer
+                                    transition
+                                "
+                            >
+                                {option[displayField]}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
             </div>
         </div>
     );
-};
-
-export default DropdownSingle;
+}

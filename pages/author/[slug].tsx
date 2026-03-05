@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React, {useCallback, useEffect, useState} from "react";
-import {getProfile, getProfileByUsername, updateAvatarUser, updateProfileUser} from "../../services/user.api";
+import {getProfile, getProfileByUsername, updateAvatarUser, updateProfileUser} from '@services/user.api';
 import Container from "../../components/container";
 import DefaultLayout from "../../layout/defaultlayout/default-layout";
 import {useRouter} from "next/router";
@@ -10,11 +10,11 @@ import Head from "next/head";
 import {useDispatch, useSelector} from "react-redux";
 import useFormValidate from "../../hook/use-form-validate";
 import {useTranslation} from "next-i18next";
-import {uploadFile} from "../../services/file.api";
+import {uploadFile} from '@services/file.api';
 import {setUser} from "../../redux/action";
 import {Tooltip} from "react-tooltip";
 import GradientCircularProgress from "../../components/loading/gradient-circular-progress";
-import {RootState, User} from "../../model/model";
+import {RootState, User} from '@model/model';
 import {serverSideTranslations} from "next-i18next/serverSideTranslations";
 
 export const getServerSideProps  = async ({ locale }) => ({

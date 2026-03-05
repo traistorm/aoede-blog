@@ -6,7 +6,10 @@ import { FiChevronRight } from "react-icons/fi";
 
 export default function Breadcrumb() {
     const pathname = usePathname();
-    const segments = pathname.split("/").filter(Boolean);
+    const segments = pathname
+        .split("/")
+        .filter(Boolean)
+        .filter((seg, index) => !(index === 0 && seg === "bot"));
 
     return (
         <div className="inline-flex items-center gap-2 rounded-lg bg-white px-3 py-2 shadow-sm border text-sm text-gray-500">
